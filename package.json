@@ -1,0 +1,17 @@
+{
+  "name": "things-of-kaushal",
+  "version": "1.0.0",
+  "description": "Things of Kaushal — Creative Marketing & Strategic Digital Agency Website",
+  "scripts": {
+    "start": "npx serve -l 3000 .",
+    "dev": "npx serve -l 3000 ."
+  },
+  "keywords": [
+    "creative-agency",
+    "digital-marketing",
+    "branding",
+    "things-of-kaushal"
+  ],
+  "author": "Things of Kaushal",
+  "license": "ISC"
+}

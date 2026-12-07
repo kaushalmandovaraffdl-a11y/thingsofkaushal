@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal Information &amp; Policies | Things of Kaushal</title>
+  <meta name="description"
+    content="Read the Privacy Policy, Terms of Service, and Cookie Policy for Things of Kaushal. Transparent, ethical, and secure digital marketing and creative agency.">
+
+  <!-- Preconnect Google Fonts for Maximum Speed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Live Interactive Neural Canvas (Full-Website 60FPS Background) -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="navbar_component" id="main-navbar">
+    <div class="nav_container">
+
+      <!-- Brand Logo -->
+      <a href="index.html" class="nav_brand" aria-label="Things of Kaushal Home">
+        <img src="assets/images/tok-logo.png" alt="Things of Kaushal Official Logo" class="brand-logo-img" width="40"
+          height="37">
+        <span class="brand-text">
+          <span class="brand-name">Things of Kaushal <span class="brand-dot"></span></span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="nav_menu" id="nav-menu" aria-label="Main Navigation">
+        <div class="nav_links_wrap">
+          <a href="index.html" class="nav_link">Home</a>
+                    <!-- About Mega Dropdown -->
+          <div class="nav_dropdown" id="about-dropdown">
+            <button class="nav_dropdown_toggle" type="button" aria-expanded="false" id="about-toggle">
+              <span>About</span>
+              <svg class="dropdown_arrow" width="9" height="6" viewBox="0 0 9 6" fill="none">
+                <path d="M8 1.5L4.5 4.5L1 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav_dropdown_menu is-about" aria-labelledby="about-toggle">
+              <div class="dropdown_inner">
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Who We Are</span>
+                  <a href="about/our-story/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Our Story</strong>
+                      <span>Every business has a story. Discover how we help brands grow through thoughtful digital purpose.</span>
+                    </div>
+                  </a>
+                  <a href="about/why-choose-us/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Why Choose Us</strong>
+                      <span>Beyond visuals: multi-disciplinary creative capabilities with deep business-focused accountability.</span>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Our Approach</span>
+                  <a href="process.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Our Process &amp; Approach</strong>
+                      <span>Clarity before creativity: research, strategy, intelligent execution, and continuous learning.</span>
+                    </div>
+                  </a>
+                  <a href="about/our-creative-philosophy/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                        <path
+                          d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z">
+                        </path>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Our Creative Philosophy</strong>
+                      <span>Design with meaning: simplicity, clarity, brand consistency, and human-led creative judgment.</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Services Mega Dropdown -->
+          <div class="nav_dropdown" id="services-dropdown">
+            <button class="nav_dropdown_toggle" type="button" aria-expanded="false" id="services-toggle">
+              <span>Services</span>
+              <svg class="dropdown_arrow" width="9" height="6" viewBox="0 0 9 6" fill="none">
+                <path d="M8 1.5L4.5 4.5L1 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav_dropdown_menu" aria-labelledby="services-toggle">
+              <div class="dropdown_inner">
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Brand &amp; Creative</span>
+                  <a href="services/graphic-designing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Graphic Designing</strong>
+                      <span>Brand identity, 3D assets &amp; packaging</span>
+                    </div>
+                  </a>
+                  <a href="services/social-media-marketing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Social Media Marketing</strong>
+                      <span>Data-driven community growth &amp; engagement</span>
+                    </div>
+                  </a>
+                  <a href="services/performance-ads/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Performance Ads</strong>
+                      <span>Targeted Meta, Google &amp; LinkedIn campaigns</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Digital &amp; Growth</span>
+                  <a href="services/content-marketing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Content Marketing</strong>
+                      <span>Strategic storytelling &amp; SEO authority</span>
+                    </div>
+                  </a>
+                  <a href="services/web-development/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Web Development</strong>
+                      <span>Ultra-fast, high-converting digital apps</span>
+                    </div>
+                  </a>
+                  <a href="services/video-editing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Video Editing</strong>
+                      <span>High-retention reels &amp; brand films</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="index.html#reviews" class="nav_link">Reviews</a>
+          <a href="process.html" class="nav_link">Process</a>
+          <a href="contact/index.html" class="nav_link">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Nav Action CTAs -->
+      <div class="nav_actions">
+        <button type="button" class="button_primary is-nav" onclick="openDemoModal('Legal Page')">
+          <span>Schedule a Demo</span>
+          <span class="btn_arrow">→</span>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="nav_menu_btn" type="button" aria-expanded="false" aria-label="Toggle navigation menu"
+          id="mobile-menu-btn">
+          <span class="hamburger_line"></span>
+          <span class="hamburger_line"></span>
+          <span class="hamburger_line"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div class="mobile_nav_drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile_nav_links">
+      <a href="index.html" class="mobile_nav_link" onclick="closeMobileMenu()">Home</a>
+      <a href="about/our-story/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">About Us</a>
+      <div class="mobile_services_sublinks" style="margin-bottom: 0.5rem;">
+        <a href="about/our-story/index.html" onclick="closeMobileMenu()">• Our Story</a>
+        <a href="process.html" onclick="closeMobileMenu()">• Our Process</a>
+        <a href="about/why-choose-us/index.html" onclick="closeMobileMenu()">• Why Choose Us</a>
+        <a href="about/our-creative-philosophy/index.html" onclick="closeMobileMenu()">• Our Creative Philosophy</a>
+      </div>
+      <a href="services/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">Services</a>
+      <div class="mobile_services_sublinks">
+        <a href="services/graphic-designing/index.html" onclick="closeMobileMenu()">• Graphic Designing</a>
+        <a href="services/social-media-marketing/index.html" onclick="closeMobileMenu()">• Social Media Marketing</a>
+        <a href="services/performance-ads/index.html" onclick="closeMobileMenu()">• Performance Ads</a>
+        <a href="services/content-marketing/index.html" onclick="closeMobileMenu()">• Content Marketing</a>
+        <a href="services/web-development/index.html" onclick="closeMobileMenu()">• Web Development</a>
+        <a href="services/video-editing/index.html" onclick="closeMobileMenu()">• Video Editing &amp; Motion Graphics</a>
+      </div>
+      <a href="index.html#reviews" class="mobile_nav_link" onclick="closeMobileMenu()">Customer Reviews</a>
+      <a href="https://www.behance.net/kaushalmandova" target="_blank" rel="noopener noreferrer"
+        class="mobile_nav_link" onclick="closeMobileMenu()">Portfolio</a>
+      <a href="contact/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">Contact</a>
+
+      <div class="mobile_drawer_ctas">
+        <button type="button" class="button_primary w-full" onclick="closeMobileMenu(); openDemoModal('Legal Page Mobile');">
+          <span>Schedule a Demo</span>
+          <span class="btn_arrow">→</span>
+        </button>
+        <a href="tel:+918949681812" class="button_secondary w-full" onclick="closeMobileMenu()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Call Now</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="legal_page_wrapper">
+
+    <!-- Hero Section -->
+    <section class="legal_hero">
+      <div class="badge">Legal &amp; Compliance</div>
+      <h1>Legal Terms &amp; Policies</h1>
+      <p>Transparency, trust, and ethical business operations guide everything we build at Things of Kaushal. Please review our policies below.</p>
+      
+      <div class="legal_nav_pills">
+        <a href="#privacy" class="legal_nav_pill">Privacy Policy</a>
+        <a href="#terms" class="legal_nav_pill">Terms of Service</a>
+        <a href="#cookies" class="legal_nav_pill">Cookie Policy</a>
+      </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="legal_container">
+
+      <!-- ==================== PRIVACY POLICY ==================== -->
+      <article class="legal_card" id="privacy">
+        <header class="legal_card_header">
+          <span class="legal_tag">Data Protection &amp; Confidentiality</span>
+          <h2>Privacy Policy</h2>
+          <div class="legal_meta">Last Updated: February 2026 • Things of Kaushal, Udaipur, Rajasthan, India</div>
+        </header>
+
+        <div class="legal_content">
+          <p>At <strong>Things of Kaushal</strong> ("we", "our", or "us"), accessible via <strong>thingsofkaushal.com</strong>, we are committed to respecting and protecting the privacy of our visitors, clients, and partners. This Privacy Policy details how we collect, handle, store, and safeguard your personal information when you use our website or engage our digital and creative services.</p>
+
+          <h3>1. Information We Collect</h3>
+          <p>We only collect personal information that you voluntarily provide to us when communicating, scheduling a demo, or requesting a quote:</p>
+          <ul>
+            <li><strong>Contact Details:</strong> Your full name, business or personal email address, phone number, and company name when you fill out contact or consultation forms.</li>
+            <li><strong>Project Briefs &amp; Inquiries:</strong> Any business objectives, budget ranges, design requirements, or notes you submit through our inquiry forms.</li>
+            <li><strong>Technical &amp; Analytical Data:</strong> Anonymised browsing metrics such as device type, screen resolution, browser version, approximate geographical region, and pages visited, collected through standard server logs and performance monitoring tools.</li>
+          </ul>
+
+          <h3>2. How We Use Your Information</h3>
+          <p>We use the collected information strictly for operational and client communication purposes, including:</p>
+          <ul>
+            <li>Responding directly to your consultation requests and project inquiries.</li>
+            <li>Scheduling strategic demos and providing tailored creative proposals.</li>
+            <li>Delivering contracted design, digital marketing, web development, and content services.</li>
+            <li>Improving website performance, usability, accessibility, and user experience.</li>
+            <li>Sending relevant service updates and transactional notifications with your consent.</li>
+          </ul>
+
+          <h3>3. Data Protection, Storage &amp; Confidentiality</h3>
+          <p>We implement strict administrative, technical, and physical safeguards to prevent unauthorised access, alteration, disclosure, or destruction of your personal data. We treat all client creative assets, project files, trade strategies, and communications under strict professional confidentiality.</p>
+          <p><strong>We do not sell, rent, or trade your personal information to third parties or marketing brokers.</strong> Information is only shared with verified infrastructure providers (e.g., email routing, secure web hosting) essential for delivering our services under bound non-disclosure agreements.</p>
+
+          <h3>4. Your Rights &amp; Choices</h3>
+          <p>Under applicable Indian data protection principles and international privacy standards, you have the right to:</p>
+          <ul>
+            <li>Request a copy of the personal information we hold about you.</li>
+            <li>Request correction or updating of any inaccurate or incomplete details.</li>
+            <li>Request the deletion or anonymisation of your personal records from our communication databases.</li>
+            <li>Opt out of future promotional communications at any time.</li>
+          </ul>
+
+          <div class="legal_contact_box">
+            <strong>Privacy Questions &amp; Data Requests:</strong>
+            <p style="margin-top: 0.5rem; margin-bottom: 0;">For inquiries regarding this Privacy Policy or your data rights, contact us directly at <a href="mailto:thingsofkaushal@gmail.com">thingsofkaushal@gmail.com</a> or message us on WhatsApp at <a href="https://wa.me/918949681812">+91 89496 81812</a>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TERMS OF SERVICE ==================== -->
+      <article class="legal_card" id="terms">
+        <header class="legal_card_header">
+          <span class="legal_tag">Client Agreement &amp; Working Terms</span>
+          <h2>Terms of Service</h2>
+          <div class="legal_meta">Last Updated: February 2026 • Things of Kaushal, Udaipur, Rajasthan, India</div>
+        </header>
+
+        <div class="legal_content">
+          <p>Welcome to <strong>Things of Kaushal</strong>. By accessing our website, booking a demonstration, or contracting our services, you agree to comply with and be bound by the following Terms of Service. Please read them carefully.</p>
+
+          <h3>1. Scope of Services</h3>
+          <p>Things of Kaushal provides professional creative and digital marketing solutions, including Graphic Designing, Social Media Marketing, Performance Advertising, Content Marketing, Web Development, and Video Editing. Each project engagement is defined by an agreed Scope of Work (SOW), service estimate, or written agreement detailing deliverables, timelines, and milestones.</p>
+
+          <h3>2. Intellectual Property Rights</h3>
+          <ul>
+            <li><strong>Client Ownership:</strong> Upon receipt of full payment for completed milestones, the final approved deliverables (such as custom logo files, branding guidelines, custom web code, presentation decks, and video exports) become the property of the client.</li>
+            <li><strong>Agency Portfolio Rights:</strong> Unless explicitly restricted by an executed Non-Disclosure Agreement (NDA), Things of Kaushal retains the standard right to showcase completed project work, case studies, and creative assets in our agency portfolio, website, and promotional materials.</li>
+            <li><strong>Pre-Existing Tools &amp; Frameworks:</strong> Things of Kaushal retains rights to proprietary internal tools, code templates, reusable libraries, and design frameworks developed independently.</li>
+          </ul>
+
+          <h3>3. Project Delivery, Revisions &amp; Approvals</h3>
+          <p>We work iteratively through structured delivery stages (Discovery, Direction, Execution, Testing, and Optimisation). Each project milestone includes a defined round of client revisions as stated in the project proposal. Additional revision cycles or scope expansions beyond the agreed brief will be estimated separately.</p>
+
+          <h3>4. Client Obligations &amp; Content Accuracy</h3>
+          <p>The client is responsible for providing necessary brand materials, high-resolution logos, copy briefs, and prompt feedback within agreed schedules. The client warrants that all text, imagery, and assets supplied to Things of Kaushal for integration do not infringe upon any third-party copyright, trademark, or proprietary rights.</p>
+
+          <h3>5. Limitation of Liability &amp; Governing Law</h3>
+          <p>While Things of Kaushal applies industry-leading best practices to maximize marketing performance, SEO positioning, and creative effectiveness, digital results depend on evolving platform algorithms and market dynamics. In no event shall Things of Kaushal be liable for indirect, incidental, or consequential damages.</p>
+          <p>These terms shall be governed by and construed in accordance with the laws of the State of Rajasthan, India. Any disputes arising shall be subject to the jurisdiction of the courts located in Udaipur, Rajasthan.</p>
+        </div>
+      </article>
+
+      <!-- ==================== COOKIE POLICY ==================== -->
+      <article class="legal_card" id="cookies">
+        <header class="legal_card_header">
+          <span class="legal_tag">Browsing &amp; Preference Management</span>
+          <h2>Cookie Policy</h2>
+          <div class="legal_meta">Last Updated: February 2026 • Things of Kaushal, Udaipur, Rajasthan, India</div>
+        </header>
+
+        <div class="legal_content">
+          <p>This Cookie Policy explains how <strong>Things of Kaushal</strong> uses cookies and similar client-side storage technologies when you browse our website at <strong>thingsofkaushal.com</strong>.</p>
+
+          <h3>1. What Are Cookies?</h3>
+          <p>Cookies are small text files stored on your computer or mobile device when you visit websites. They help websites remember your actions and preferences over a period of time, ensuring smooth navigation, faster page loads, and personalised functionality.</p>
+
+          <h3>2. Cookies We Use</h3>
+          <ul>
+            <li><strong>Strictly Necessary Cookies:</strong> Essential for core website operations, navigation routing, security tokens, and responsive UI rendering. These cannot be disabled as the website cannot function properly without them.</li>
+            <li><strong>Performance &amp; Analytics Cookies:</strong> Allow us to count visits and traffic sources to measure and improve the site's performance. All information collected by these cookies is aggregated and strictly anonymised.</li>
+            <li><strong>Functional Preferences:</strong> Used to recognise returning visitors, remember interaction states (such as closed banners or selected tabs), and maintain smooth animations across sessions.</li>
+          </ul>
+
+          <h3>3. Managing Cookie Preferences</h3>
+          <p>You can choose to accept or decline cookies. Most web browsers automatically accept cookies, but you can usually modify your browser settings to decline cookies or receive alerts when a cookie is sent:</p>
+          <ul>
+            <li><strong>Google Chrome:</strong> Settings → Privacy and Security → Third-party cookies</li>
+            <li><strong>Mozilla Firefox:</strong> Settings → Privacy &amp; Security → Cookies and Site Data</li>
+            <li><strong>Apple Safari:</strong> Preferences → Privacy → Manage Website Data</li>
+            <li><strong>Microsoft Edge:</strong> Settings → Cookies and Site Permissions</li>
+          </ul>
+          <p>Please note that disabling certain cookies may affect the interactive background visuals, smooth page transitions, or modal dialogues on our website.</p>
+
+          <div class="legal_contact_box">
+            <strong>Contact for Policy Clarifications:</strong>
+            <p style="margin-top: 0.5rem; margin-bottom: 0;">If you have any questions regarding our cookie practices, please contact us at <a href="mailto:thingsofkaushal@gmail.com">thingsofkaushal@gmail.com</a>.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ==================== FINAL CALL TO ACTION (APPROVED CTA DESIGN) ==================== -->
+    <section class="cta_banner_section">
+      <div class="container">
+        <div class="cta_banner_card">
+          <div class="cta_banner_content">
+            <span class="cta_banner_badge">LET'S CONNECT</span>
+            <h2 class="cta_banner_heading">Let's Make Smarter Decisions Together?</h2>
+            <p class="cta_banner_subtext">Your Business Deserves Smarter Decisions.</p>
+          </div>
+          <div class="cta_banner_actions">
+            <button type="button" class="button_primary" onclick="openDemoModal('Legal Page Bottom CTA')">
+              <span>Schedule a Demo</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+            <a href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20Legal%20page%20and%20would%20like%20to%20discuss%20our%20growth%20strategy."
+              target="_blank" rel="noopener noreferrer" class="button_whatsapp"
+              aria-label="Chat with Things of Kaushal on WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.55 20.16 9.09 19.76 7.82 19.01L7.52 18.83L4.4 19.65L5.23 16.61L5.03 16.29C4.2 14.98 3.76 13.47 3.76 11.91C3.76 7.35 7.48 3.63 12.04 3.63C14.25 3.63 16.33 4.49 17.89 6.06C19.46 7.62 20.32 9.7 20.32 11.92C20.32 16.47 16.6 20.16 12.04 20.16ZM16.58 14.39C16.33 14.26 15.11 13.66 14.88 13.58C14.65 13.5 14.49 13.46 14.32 13.7C14.16 13.95 13.69 14.5 13.54 14.67C13.4 14.83 13.25 14.85 13 14.73C12.75 14.61 11.94 14.34 10.99 13.49C10.25 12.83 9.75 12.01 9.61 11.76C9.46 11.51 9.59 11.38 9.72 11.25C9.83 11.14 9.97 10.96 10.09 10.82C10.22 10.67 10.26 10.57 10.34 10.41C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.77 8.65 9.57 8.15C9.37 7.67 9.17 7.73 9.02 7.72L8.55 7.71C8.38 7.71 8.12 7.77 7.89 8.02C7.67 8.27 7.03 8.87 7.03 10.08C7.03 11.29 7.91 12.46 8.03 12.62C8.16 12.79 9.77 15.27 12.23 16.33C12.82 16.58 13.27 16.73 13.63 16.85C14.22 17.03 14.76 17.01 15.18 16.94C15.66 16.87 16.64 16.34 16.85 15.76C17.05 15.18 17.05 14.69 16.99 14.59C16.93 14.49 16.76 14.43 16.58 14.39Z" />
+              </svg>
+              <span>WhatsApp Us</span>
+            </a>
+            <a href="tel:+918949681812" class="button_secondary button_call">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer_component">
+    <div class="container">
+      <div class="footer_columns_grid">
+
+        <!-- Column 1: Brand Identity -->
+        <div class="footer_col_brand">
+          <a href="index.html" class="footer_logo_link" aria-label="Things of Kaushal Home">
+            <img src="assets/images/tok-logo.png" alt="Things of Kaushal" class="footer_logo_img" width="54" height="48"
+              loading="lazy">
+          </a>
+          <div class="footer_brand_name">Things of Kaushal</div>
+          <div class="footer_tagline">Every Business Deserves Smarter Decisions.</div>
+          <div class="footer_social_icons">
+            <a href="https://www.instagram.com/thingsofkaushal/?hl=en" target="_blank" rel="noopener noreferrer"
+              class="footer_social_btn is-instagram" aria-label="Follow Things of Kaushal on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20digital%20marketing%20and%20creative%20services."
+              target="_blank" rel="noopener noreferrer" class="footer_social_btn is-whatsapp"
+              aria-label="Chat with Things of Kaushal on WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.55 20.16 9.09 19.76 7.82 19.01L7.52 18.83L4.4 19.65L5.23 16.61L5.03 16.29C4.2 14.98 3.76 13.47 3.76 11.91C3.76 7.35 7.48 3.63 12.04 3.63C14.25 3.63 16.33 4.49 17.89 6.06C19.46 7.62 20.32 9.7 20.32 11.92C20.32 16.47 16.6 20.16 12.04 20.16ZM16.58 14.39C16.33 14.26 15.11 13.66 14.88 13.58C14.65 13.5 14.49 13.46 14.32 13.7C14.16 13.95 13.69 14.5 13.54 14.67C13.4 14.83 13.25 14.85 13 14.73C12.75 14.61 11.94 14.34 10.99 13.49C10.25 12.83 9.75 12.01 9.61 11.76C9.46 11.51 9.59 11.38 9.72 11.25C9.83 11.14 9.97 10.96 10.09 10.82C10.22 10.67 10.26 10.57 10.34 10.41C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.77 8.65 9.57 8.15C9.37 7.67 9.17 7.73 9.02 7.72L8.55 7.71C8.38 7.71 8.12 7.77 7.89 8.02C7.67 8.27 7.03 8.87 7.03 10.08C7.03 11.29 7.91 12.46 8.03 12.62C8.16 12.79 9.77 15.27 12.23 16.33C12.82 16.58 13.27 16.73 13.63 16.85C14.22 17.03 14.76 17.01 15.18 16.94C15.66 16.87 16.64 16.34 16.85 15.76C17.05 15.18 17.05 14.69 16.99 14.59C16.93 14.49 16.76 14.43 16.58 14.39Z"/></svg>
+            </a>
+            <a href="mailto:thingsofkaushal@gmail.com" class="footer_social_btn is-email"
+              aria-label="Send email to Things of Kaushal">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="footer_col_nav">
+          <div class="footer_col_title">NAVIGATION</div>
+          <ul class="footer_links_list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="services/index.html">All Services</a></li>
+            <li><a href="index.html#reviews">Customer Reviews</a></li>
+            <li><a href="contact/index.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services -->
+        <div class="footer_col_services">
+          <div class="footer_col_title">SERVICES</div>
+          <ul class="footer_links_list">
+            <li><a href="services/graphic-designing/index.html">Graphic Designing</a></li>
+            <li><a href="services/social-media-marketing/index.html">Social Media Marketing</a></li>
+            <li><a href="services/performance-ads/index.html">Performance Ads</a></li>
+            <li><a href="services/content-marketing/index.html">Content Marketing</a></li>
+            <li><a href="services/web-development/index.html">Web Development</a></li>
+            <li><a href="services/video-editing/index.html">Video Editing &amp; Motion Graphics</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Location -->
+        <div class="footer_col_contact">
+          <div class="footer_col_title">CONTACT &amp; LOCATION</div>
+          <div class="footer_contact_block">
+            <div class="footer_biz_name">Things of Kaushal</div>
+            <p class="footer_contact_line"><span class="footer_contact_label">Email:</span> <a
+                href="mailto:thingsofkaushal@gmail.com" class="footer_link_blue">thingsofkaushal@gmail.com</a></p>
+            <p class="footer_contact_line"><span class="footer_contact_label">WhatsApp:</span> <a
+                href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20digital%20marketing%20and%20creative%20services."
+                target="_blank" rel="noopener noreferrer" class="footer_link_green">+91 89496 81812</a></p>
+            <p class="footer_contact_line"><span class="footer_contact_label">Location:</span> Udaipur, Rajasthan, India
+            </p>
+            <p class="footer_hours_line">Hours: Mon – Sat, 9:30 AM – 7:00 PM IST</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="footer_bottom_row">
+        <p class="footer_copyright">&copy; 2026 Things of Kaushal. All rights reserved. Built with AI-First
+          Architecture.</p>
+        <div class="footer_legal_links">
+          <a href="legal.html#privacy">Privacy Policy</a>
+          <a href="legal.html#terms">Terms of Service</a>
+          <a href="legal.html#cookies">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DEMO MODAL DIALOG ==================== -->
+  <div class="demo_modal_backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    aria-hidden="true">
+    <div class="demo_modal_card">
+
+      <button type="button" class="modal_close_btn" onclick="closeDemoModal()" aria-label="Close dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal_header">
+        <span class="modal_kicker">THINGS OF KAUSHAL &bull; STRATEGIC DEMO</span>
+        <h3 class="modal_title" id="modal-title">Schedule a Strategic Demo</h3>
+        <p class="modal_subtitle">Discover how creative design and smarter digital decisions can elevate your brand.
+        </p>
+      </div>
+
+      <form class="modal_form" id="demo-form" onsubmit="handleDemoSubmit(event)">
+        <div class="form_group">
+          <label for="client-name">Your Full Name <span class="required">*</span></label>
+          <input type="text" id="client-name" name="name" required placeholder="e.g. Kaushal Sharma" autocomplete="name">
+        </div>
+
+        <div class="form_grid">
+          <div class="form_group">
+            <label for="client-email">Email Address <span class="required">*</span></label>
+            <input type="email" id="client-email" name="email" required placeholder="name@company.com"
+              autocomplete="email">
+          </div>
+          <div class="form_group">
+            <label for="client-phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="client-phone" name="phone" required placeholder="e.g. 9876543210" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form_group">
+          <label for="service-select">Service of Interest <span class="required">*</span></label>
+          <select id="service-select" name="service" required>
+            <option value="" disabled selected>Select a Service</option>
+            <option value="graphic-designing">Graphic Designing (Branding &amp; Assets)</option>
+            <option value="social-media">Social Media Marketing</option>
+            <option value="performance-ads">Performance Ads (Meta &amp; Google)</option>
+            <option value="content-marketing">Content Marketing &amp; SEO</option>
+            <option value="web-development">Web Development</option>
+            <option value="video-editing">Video Editing &amp; Motion Graphics</option>
+            <option value="full-growth">Comprehensive Digital Growth</option>
+          </select>
+        </div>
+
+        <div class="form_group">
+          <label for="client-message">Tell us about your business goals</label>
+          <textarea id="client-message" name="message" rows="3"
+            placeholder="Briefly describe what you'd like to achieve..."></textarea>
+        </div>
+
+        <button type="submit" class="button_primary w-full">
+          <span>Confirm Demo Request</span>
+          <span class="curvy-line">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+              <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </form>
+
+      <!-- Verified Success State -->
+      <div class="modal_success_state" id="modal-success" style="display: none;">
+        <div class="success_icon">✓</div>
+        <h4>Request Received!</h4>
+        <p>Thank you. Our team from <strong>Things of Kaushal (Udaipur, Rajasthan)</strong> will review your request and
+          contact you directly via email at <strong>thingsofkaushal@gmail.com</strong> within 24 hours.</p>
+        <button type="button" class="button_secondary" style="margin-top: 1.5rem;" onclick="closeDemoModal()">Close
+          Window</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <aside class="floating_whatsapp_wrapper" aria-label="WhatsApp Contact">
+    <a href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20Legal%20page%20and%20would%20like%20to%20know%20more."
+      class="floating_whatsapp_btn" target="_blank" rel="noopener noreferrer"
+      aria-label="Chat with Things of Kaushal on WhatsApp">
+      <span class="whatsapp_tooltip">Chat with us</span>
+      <span class="whatsapp_pulse_ring" aria-hidden="true"></span>
+      <svg class="whatsapp_icon" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.55 20.16 9.09 19.76 7.82 19.01L7.52 18.83L4.4 19.65L5.23 16.61L5.03 16.29C4.2 14.98 3.76 13.47 3.76 11.91C3.76 7.35 7.48 3.63 12.04 3.63C14.25 3.63 16.33 4.49 17.89 6.06C19.46 7.62 20.32 9.7 20.32 11.92C20.32 16.47 16.6 20.16 12.04 20.16ZM16.58 14.39C16.33 14.26 15.11 13.66 14.88 13.58C14.65 13.5 14.49 13.46 14.32 13.7C14.16 13.95 13.69 14.5 13.54 14.67C13.4 14.83 13.25 14.85 13 14.73C12.75 14.61 11.94 14.34 10.99 13.49C10.25 12.83 9.75 12.01 9.61 11.76C9.46 11.51 9.59 11.38 9.72 11.25C10.22 10.67 10.26 10.57 10.34 10.41C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.77 8.65 9.57 8.15C9.37 7.67 9.17 7.73 9.02 7.72L8.55 7.71C8.38 7.71 8.12 7.77 7.89 8.02C7.67 8.27 7.03 8.87 7.03 10.08C7.03 11.29 7.91 12.46 8.03 12.62C8.16 12.79 9.77 15.27 12.23 16.33C12.82 16.58 13.27 16.73 13.63 16.85C14.22 17.03 14.76 17.01 15.18 16.94C15.66 16.87 16.64 16.34 16.85 15.76C17.05 15.18 17.05 14.69 16.99 14.59C16.93 14.49 16.76 14.43 16.58 14.39Z" />
+      </svg>
+    </a>
+  </aside>
+
+  <!-- External Modular JavaScript -->
+  <script src="main.js" defer></script>
+</body>
+
+</html>

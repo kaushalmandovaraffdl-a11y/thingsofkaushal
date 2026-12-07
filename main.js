@@ -1,0 +1,1873 @@
+/**
+ * THINGS OF KAUSHAL — NEXT-GEN AI AGENCY ENGINE
+ * High-performance Vanilla JavaScript • 60FPS Neural Canvas • Interactive AI Simulator • Modal System
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTokLoadingScreen();
+  initNeuralCanvas();
+  initNavbarScroll();
+  initMobileMenu();
+  initServicesDropdown();
+  initCustomerTabs();
+  initModalSystem();
+  initAboutMenu();
+  initFaqSystem();
+  initMoneyPlaneCursor();
+  initFormValidation();
+  initScrollAnimations();
+  initMagneticButtons();
+  initPageTransitions();
+});
+
+/* ==========================================================================
+   1. PRO LIVE VISUAL: INTERACTIVE NEURAL NETWORK CANVAS (HIGH-PERFORMANCE 60FPS)
+   ========================================================================== */
+function initNeuralCanvas() {
+  // Ensure single shared canvas attached directly to document.body
+  let canvas = document.getElementById('neural-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'neural-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+  } else if (canvas.parentElement !== document.body) {
+    document.body.prepend(canvas);
+  }
+
+  // Deduplicate if multiple canvases exist
+  const allCanvases = document.querySelectorAll('#neural-canvas');
+  if (allCanvases.length > 1) {
+    for (let i = 1; i < allCanvases.length; i++) {
+      allCanvases[i].remove();
+    }
+  }
+
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let mouse = { x: null, y: null, radius: 180 };
+  let animationFrameId = null;
+  let isRunning = false;
+  let resizeTimeout = null;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Pre-render soft glowing particle textures to offscreen canvases
+  // Eliminates expensive ctx.shadowBlur calls in the 60FPS render loop
+  function createParticleSprite(r, g, b) {
+    const size = 32;
+    const off = document.createElement('canvas');
+    off.width = size;
+    off.height = size;
+    const octx = off.getContext('2d');
+    const center = size / 2;
+    const grad = octx.createRadialGradient(center, center, 0, center, center, center);
+    grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
+    grad.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, 0.8)`);
+    grad.addColorStop(0.7, `rgba(${r}, ${g}, ${b}, 0.25)`);
+    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+    octx.fillStyle = grad;
+    octx.beginPath();
+    octx.arc(center, center, center, 0, Math.PI * 2);
+    octx.fill();
+    return off;
+  }
+
+  const spriteFern = createParticleSprite(86, 168, 57);
+  const spriteLightFern = createParticleSprite(104, 198, 71);
+  const spriteImperial = createParticleSprite(3, 38, 96);
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    createParticles();
+  }
+
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      resize();
+      if (prefersReducedMotion) {
+        drawStaticFrame();
+      }
+    }, 120);
+  }, { passive: true });
+
+  // Viewport-wide mouse tracking across all sections and scrolling
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  }, { passive: true });
+
+  window.addEventListener('mouseout', (e) => {
+    if (!e.relatedTarget && !e.toElement) {
+      mouse.x = null;
+      mouse.y = null;
+    }
+  });
+
+  // Touch tracking for mobile/touch screens
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches.length > 0) {
+      mouse.x = e.touches[0].clientX;
+      mouse.y = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.65;
+      this.vy = (Math.random() - 0.5) * 0.65;
+      const randColor = Math.random();
+      if (randColor > 0.45) {
+        this.sprite = spriteFern;
+      } else if (randColor > 0.3) {
+        this.sprite = spriteLightFern;
+      } else {
+        this.sprite = spriteImperial;
+      }
+      this.radius = Math.random() * 2 + 1.2;
+      this.spriteSize = this.radius * 7;
+      this.halfSize = this.spriteSize / 2;
+      this.pulseSpeed = Math.random() * 0.03 + 0.01;
+      this.pulseVal = Math.random() * Math.PI;
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+
+      // Subtle mouse magnetic repulsion
+      if (mouse.x !== null && mouse.y !== null) {
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        if (dx > -180 && dx < 180 && dy > -180 && dy < 180) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 32400 && distSq > 0) {
+            const dist = Math.sqrt(distSq);
+            const force = (180 - dist) / 180;
+            this.x -= (dx / dist) * force * 1.4;
+            this.y -= (dy / dist) * force * 1.4;
+          }
+        }
+      }
+
+      this.pulseVal += this.pulseSpeed;
+    }
+
+    draw() {
+      const alpha = 0.35 + Math.sin(this.pulseVal) * 0.35;
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.drawImage(this.sprite, this.x - this.halfSize, this.y - this.halfSize, this.spriteSize, this.spriteSize);
+    }
+  }
+
+  function createParticles() {
+    particles = [];
+    const isMobile = window.innerWidth <= 768;
+    const maxParticles = isMobile ? 38 : 75;
+    const count = Math.min(Math.floor((width * height) / (isMobile ? 18000 : 15000)), maxParticles);
+    for (let i = 0; i < count; i++) {
+      particles.push(new Particle());
+    }
+  }
+
+  function connectParticles() {
+    const maxDist = 120;
+    const maxDistSq = 14400;
+    const len = particles.length;
+
+    // Batched single-path stroke for all inter-particle connections (drastically cuts draw calls)
+    ctx.beginPath();
+    for (let i = 0; i < len; i++) {
+      const pi = particles[i];
+      for (let j = i + 1; j < len; j++) {
+        const pj = particles[j];
+        const dx = pi.x - pj.x;
+        if (dx > maxDist || dx < -maxDist) continue;
+        const dy = pi.y - pj.y;
+        if (dy > maxDist || dy < -maxDist) continue;
+
+        const distSq = dx * dx + dy * dy;
+        if (distSq < maxDistSq) {
+          ctx.moveTo(pi.x, pi.y);
+          ctx.lineTo(pj.x, pj.y);
+        }
+      }
+    }
+    ctx.globalAlpha = 0.16;
+    ctx.strokeStyle = '#56A839';
+    ctx.lineWidth = 0.85;
+    ctx.stroke();
+
+    // Batched mouse connecting lines
+    if (mouse.x !== null && mouse.y !== null) {
+      const mMaxDist = 140;
+      const mMaxDistSq = 19600;
+      ctx.beginPath();
+      for (let i = 0; i < len; i++) {
+        const p = particles[i];
+        const dx = p.x - mouse.x;
+        if (dx > mMaxDist || dx < -mMaxDist) continue;
+        const dy = p.y - mouse.y;
+        if (dy > mMaxDist || dy < -mMaxDist) continue;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < mMaxDistSq) {
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+        }
+      }
+      ctx.globalAlpha = 0.35;
+      ctx.strokeStyle = '#76df4e';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+  }
+
+  function drawStaticFrame() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].draw();
+    }
+    connectParticles();
+  }
+
+  function animate() {
+    if (!isRunning) return;
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].update();
+      particles[i].draw();
+    }
+    connectParticles();
+    animationFrameId = requestAnimationFrame(animate);
+  }
+
+  function startAnimation() {
+    if (isRunning) return;
+    isRunning = true;
+    animate();
+  }
+
+  function stopAnimation() {
+    isRunning = false;
+    if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+  }
+
+  // Setup and Initial Sizing
+  resize();
+
+  if (prefersReducedMotion) {
+    drawStaticFrame();
+    return;
+  }
+
+  // Page Visibility: Pause when tab is inactive / hidden to conserve GPU/battery
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAnimation();
+    } else if (!document.body.classList.contains('tok-loader-active')) {
+      startAnimation();
+    }
+  });
+
+  // Defer animation during loading screen sequence to keep loader at solid 60FPS
+  if (document.body.classList.contains('tok-loader-active')) {
+    setTimeout(() => {
+      if (!document.hidden) startAnimation();
+    }, 4400);
+
+    window.addEventListener('tok:loaderDone', () => {
+      if (!document.hidden) startAnimation();
+    }, { once: true });
+  } else {
+    startAnimation();
+  }
+}
+
+/* ==========================================================================
+   2. NAVBAR SCROLL & MOBILE MENU
+   ========================================================================== */
+function initNavbarScroll() {
+  const navbar = document.getElementById('main-navbar');
+  if (!navbar) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      navbar.classList.add('is-scrolled');
+    } else {
+      navbar.classList.remove('is-scrolled');
+    }
+  }, { passive: true });
+}
+
+function initMobileMenu() {
+  const menuBtn = document.getElementById('mobile-menu-btn') ||
+    document.getElementById('mobile-toggle') ||
+    document.getElementById('menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer') ||
+    document.getElementById('mobile-nav');
+  if (!menuBtn || !drawer) return;
+
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = drawer.classList.contains('is-open');
+    if (isOpen) {
+      drawer.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    } else {
+      drawer.classList.add('is-open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  const closeBtn = document.getElementById('mobile-close') || drawer.querySelector('.mobile_drawer_close');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeMobileMenu();
+    });
+  }
+
+  // Automatically close drawer when clicking any navigation link inside it
+  drawer.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (link) {
+      closeMobileMenu();
+    }
+  });
+
+  // Close when clicking outside drawer
+  document.addEventListener('click', (e) => {
+    if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  // Close drawer on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMobileMenu();
+    }
+  });
+}
+
+function closeMobileMenu() {
+  const drawer = document.getElementById('mobile-nav-drawer') || document.getElementById('mobile-nav');
+  const menuBtn = document.getElementById('mobile-menu-btn') ||
+    document.getElementById('mobile-toggle') ||
+    document.getElementById('menu-toggle');
+  if (drawer) drawer.classList.remove('is-open');
+  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+/* ==========================================================================
+   3. CUSTOMER STORIES AUTO-TABS
+   ========================================================================== */
+function initCustomerTabs() {
+  const tabLinks = document.querySelectorAll('.at_link');
+  const panes = document.querySelectorAll('.at_tab-pane');
+  const prevBtn = document.getElementById('tab-prev');
+  const nextBtn = document.getElementById('tab-next');
+
+  if (!tabLinks.length || !panes.length) return;
+
+  let currentIndex = 0;
+  let autoplayTimer;
+  let isHovered = false;
+  const AUTOPLAY_DURATION = 6500;
+
+  function switchTab(index) {
+    if (index < 0) index = tabLinks.length - 1;
+    if (index >= tabLinks.length) index = 0;
+
+    currentIndex = index;
+
+    tabLinks.forEach((link, i) => {
+      if (i === currentIndex) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+
+    panes.forEach((pane, i) => {
+      if (i === currentIndex) {
+        pane.classList.add('active');
+      } else {
+        pane.classList.remove('active');
+      }
+    });
+
+    resetAutoplay();
+  }
+
+  tabLinks.forEach((link, i) => {
+    link.addEventListener('click', () => switchTab(i));
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => switchTab(currentIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => switchTab(currentIndex + 1));
+  }
+
+  function startAutoplay() {
+    clearInterval(autoplayTimer);
+    if (isHovered) return;
+    autoplayTimer = setInterval(() => {
+      switchTab(currentIndex + 1);
+    }, AUTOPLAY_DURATION);
+  }
+
+  function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    startAutoplay();
+  }
+
+  // Problem 6: Pause on hover
+  const tabsContainer = document.querySelector('.at_tabs') || document.querySelector('.feedback_section');
+  if (tabsContainer) {
+    tabsContainer.addEventListener('mouseenter', () => {
+      isHovered = true;
+      clearInterval(autoplayTimer);
+    });
+    tabsContainer.addEventListener('mouseleave', () => {
+      isHovered = false;
+      startAutoplay();
+    });
+  }
+
+  // Problem 8: Mobile tab navigation scroll-end detector
+  const tabsMenu = document.querySelector('.at_tabs-menu');
+  const tabsNavWrapper = document.querySelector('.at_tabs_nav_wrapper');
+  if (tabsMenu && tabsNavWrapper) {
+    const checkScrollEnd = () => {
+      const maxScroll = tabsMenu.scrollWidth - tabsMenu.clientWidth;
+      if (maxScroll <= 5 || tabsMenu.scrollLeft >= maxScroll - 15) {
+        tabsNavWrapper.classList.add('is-scrolled-end');
+      } else {
+        tabsNavWrapper.classList.remove('is-scrolled-end');
+      }
+    };
+    tabsMenu.addEventListener('scroll', checkScrollEnd, { passive: true });
+    window.addEventListener('resize', checkScrollEnd, { passive: true });
+    checkScrollEnd();
+  }
+
+  startAutoplay();
+}
+
+/* ==========================================================================
+   5. SCHEDULE A DEMO MODAL DIALOG
+   ========================================================================== */
+function initModalSystem() {
+  const modal = document.getElementById('demo-modal');
+  if (!modal) return;
+
+  // Close when clicking outside dialog
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeDemoModal();
+    }
+  });
+
+  // Close on Escape key
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeDemoModal();
+    }
+  });
+}
+
+function openDemoModal(serviceName = '') {
+  const modal = document.getElementById('demo-modal');
+  const serviceSelect = document.getElementById('service-interest');
+  const form = document.getElementById('demo-form');
+  const successState = document.getElementById('modal-success');
+
+  if (!modal) return;
+
+  // Reset form views and validation states
+  if (form) {
+    form.style.display = 'flex';
+    resetFormValidation(form);
+  }
+  if (successState) successState.style.display = 'none';
+
+  // Prefill service if provided, or reset to placeholder
+  if (serviceSelect) {
+    if (serviceName) {
+      let matched = false;
+      for (let i = 0; i < serviceSelect.options.length; i++) {
+        if (serviceSelect.options[i].text.toLowerCase().includes(serviceName.toLowerCase()) ||
+          serviceSelect.options[i].value.toLowerCase().includes(serviceName.toLowerCase())) {
+          serviceSelect.selectedIndex = i;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        serviceSelect.selectedIndex = 0;
+      }
+    } else {
+      serviceSelect.selectedIndex = 0;
+    }
+  }
+
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  const firstInput = document.getElementById('client-name') || (form && form.querySelector('input:not([type="hidden"])'));
+  if (firstInput) {
+    setTimeout(() => firstInput.focus(), 150);
+  }
+}
+
+function closeDemoModal() {
+  const modal = document.getElementById('demo-modal');
+  if (!modal) return;
+
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+
+  // Reset form and state after closing animation finishes
+  setTimeout(() => {
+    const form = document.getElementById('demo-form');
+    const successState = document.getElementById('modal-success');
+    if (form) {
+      form.reset();
+      resetFormValidation(form);
+      form.style.display = 'flex';
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <span>Confirm Demo Request</span>
+          <span class="curvy-line">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+              <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>`;
+      }
+    }
+    if (successState) {
+      successState.style.display = 'none';
+    }
+  }, 300);
+}
+
+// ==========================================================================
+// GOOGLE SHEETS WEBHOOK CONFIGURATION
+// Replace the URL below with your Google Apps Script Web App URL:
+// e.g. 'https://script.google.com/macros/s/AKfycb.../exec'
+// ==========================================================================
+const GOOGLE_SHEETS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYZabBFgWLRm7e91E8pZJzATdp1FbCU6IEVUUxWQrisxpPaM9FvGypvhuhKHTY1XPs/exec';
+
+/* ==========================================================================
+   PROFESSIONAL FORM VALIDATION SYSTEM (GRAVITY FORMS PATTERN)
+   ========================================================================== */
+
+/**
+ * Normalizes Indian mobile numbers:
+ * Cleans spaces, dashes, brackets, periods.
+ * Removes country code (+91, 91) or leading 0 when followed by a 10-digit number.
+ * Returns the normalized 10-digit number.
+ */
+function normalizeIndianPhone(raw) {
+  if (!raw) return '';
+  let cleaned = String(raw).trim().replace(/[\s\-\(\)\.]/g, '');
+  if (cleaned.startsWith('+91')) {
+    cleaned = cleaned.slice(3);
+  } else if (cleaned.startsWith('0') && cleaned.length === 11) {
+    cleaned = cleaned.slice(1);
+  } else if (cleaned.startsWith('91') && cleaned.length === 12 && /^[6-9]/.test(cleaned.slice(2))) {
+    cleaned = cleaned.slice(2);
+  }
+  return cleaned;
+}
+
+/**
+ * Validates an individual input/select field against business criteria.
+ * Returns { valid: boolean, message: string, normalized?: string }
+ */
+function validateField(input) {
+  if (!input) return { valid: true, message: '' };
+  const name = input.getAttribute('name') || input.id || '';
+  const value = input.value !== undefined ? input.value : '';
+
+  // 1. FULL NAME VALIDATION
+  if (name === 'name' || input.id === 'client-name' || input.id === 'lead-name') {
+    const trimmed = value.trim();
+    if (!trimmed) {
+      return { valid: false, message: 'Please enter your full name.' };
+    }
+    // Must contain letters, not only numbers or special chars. Support Indian and international names.
+    const hasLetters = /[\p{L}]/u.test(trimmed);
+    const onlyNumbers = /^[\d\s]+$/.test(trimmed);
+    const validChars = /^[\p{L}\p{M}\s.'\-]+$/u.test(trimmed);
+
+    if (!hasLetters || onlyNumbers || !validChars || trimmed.length < 2) {
+      return { valid: false, message: 'Please enter your full name.' };
+    }
+    return { valid: true, message: '' };
+  }
+
+  // 2. EMAIL VALIDATION
+  if (name === 'email' || input.id === 'client-email' || input.id === 'lead-email') {
+    const trimmed = value.trim();
+    if (!trimmed) {
+      return { valid: false, message: 'Please enter a valid email address.' };
+    }
+    // Rejects missing @, missing domain, missing TLD, incomplete emails
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(trimmed)) {
+      return { valid: false, message: 'Please enter a valid email address.' };
+    }
+    return { valid: true, message: '' };
+  }
+
+  // 3. PHONE NUMBER VALIDATION (INDIAN MOBILE 10-DIGIT)
+  if (name === 'phone' || input.id === 'client-phone' || input.id === 'lead-phone') {
+    const trimmed = value.trim();
+    if (!trimmed) {
+      return { valid: false, message: 'Please enter a valid 10-digit Indian mobile number.' };
+    }
+    // Reject invalid characters like letters
+    if (!/^[0-9+\s\-().]+$/.test(trimmed)) {
+      return { valid: false, message: 'Please enter a valid 10-digit Indian mobile number.' };
+    }
+    const normalized = normalizeIndianPhone(trimmed);
+    // Exactly 10 digits, starts with 6, 7, 8, or 9, not all repeated digits
+    const isValidIndianMobile = /^[6-9]\d{9}$/.test(normalized);
+    const isRepeatedDigits = /^(\d)\1{9}$/.test(normalized);
+
+    if (!isValidIndianMobile || isRepeatedDigits) {
+      return { valid: false, message: 'Please enter a valid 10-digit Indian mobile number.' };
+    }
+    return { valid: true, message: '', normalized: normalized };
+  }
+
+  // 4. SERVICE SELECTION VALIDATION
+  if (name === 'service' || input.id === 'service-interest' || input.id === 'lead-service') {
+    const val = value.trim();
+    if (!val || val === '' || val === 'disabled') {
+      return { valid: false, message: 'Please select a service of interest.' };
+    }
+    return { valid: true, message: '' };
+  }
+
+  return { valid: true, message: '' };
+}
+
+/**
+ * Sets error state on an input element and renders the inline message.
+ */
+function setFieldError(field, message) {
+  if (!field) return;
+  field.classList.add('is-invalid');
+  field.setAttribute('aria-invalid', 'true');
+
+  const parent = field.closest('.form_group') || field.parentElement;
+  let errorEl = parent.querySelector('.form-error-msg');
+  if (!errorEl) {
+    errorEl = document.createElement('span');
+    errorEl.className = 'form-error-msg';
+    errorEl.setAttribute('role', 'alert');
+    parent.appendChild(errorEl);
+  }
+  errorEl.textContent = message;
+  errorEl.style.display = 'block';
+}
+
+/**
+ * Clears error state from an input element and hides the inline message.
+ */
+function clearFieldError(field) {
+  if (!field) return;
+  field.classList.remove('is-invalid');
+  field.removeAttribute('aria-invalid');
+
+  const parent = field.closest('.form_group') || field.parentElement;
+  const errorEl = parent.querySelector('.form-error-msg');
+  if (errorEl) {
+    errorEl.textContent = '';
+    errorEl.style.display = 'none';
+  }
+}
+
+/**
+ * Updates or renders the top Gravity Forms validation summary alert.
+ */
+function updateValidationSummary(form, errorItems) {
+  if (!form) return;
+  let summary = form.parentElement.querySelector('.form_validation_summary') || form.querySelector('.form_validation_summary');
+
+  if (!errorItems || errorItems.length === 0) {
+    if (summary) {
+      summary.style.display = 'none';
+      summary.innerHTML = '';
+    }
+    return;
+  }
+
+  if (!summary) {
+    summary = document.createElement('div');
+    summary.className = 'form_validation_summary';
+    summary.setAttribute('role', 'alert');
+    form.parentNode.insertBefore(summary, form);
+  }
+
+  const listItems = errorItems.map(item => {
+    return `<li><a href="javascript:void(0)" data-target-id="${item.id}" data-target-name="${item.name}">${item.label}: ${item.message}</a></li>`;
+  }).join('');
+
+  summary.innerHTML = `
+    <div class="form_validation_summary_header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>There was a problem with your submission. Please review the fields below.</span>
+    </div>
+    <ul class="form_validation_summary_list">${listItems}</ul>
+  `;
+  summary.style.display = 'block';
+
+  // Bind clickable error items to focus respective fields
+  summary.querySelectorAll('a[data-target-id]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-target-id');
+      const targetName = link.getAttribute('data-target-name');
+      const targetField = (targetId && document.getElementById(targetId)) ||
+        (targetName && form.querySelector(`[name="${targetName}"]`));
+      if (targetField) {
+        targetField.focus();
+        targetField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+}
+
+function showSubmissionError(form, message) {
+  if (!form) return;
+  let errBanner = form.parentElement.querySelector('.form_submission_error') || form.querySelector('.form_submission_error');
+  if (!errBanner) {
+    errBanner = document.createElement('div');
+    errBanner.className = 'form_submission_error';
+    errBanner.setAttribute('role', 'alert');
+    form.parentNode.insertBefore(errBanner, form);
+  }
+  errBanner.innerHTML = `
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <span>${message}</span>
+  `;
+  errBanner.style.display = 'flex';
+}
+
+function clearSubmissionError(form) {
+  if (!form) return;
+  const errBanner = form.parentElement.querySelector('.form_submission_error') || form.querySelector('.form_submission_error');
+  if (errBanner) {
+    errBanner.style.display = 'none';
+  }
+}
+
+function resetFormValidation(form) {
+  if (!form) return;
+  form.dataset.submitting = 'false';
+  form.querySelectorAll('.is-invalid').forEach(el => clearFieldError(el));
+  updateValidationSummary(form, []);
+  clearSubmissionError(form);
+}
+
+function refreshFormSummary(form) {
+  if (!form) return;
+  const invalidFields = form.querySelectorAll('.is-invalid');
+  if (invalidFields.length === 0) {
+    updateValidationSummary(form, []);
+    return;
+  }
+  const errors = [];
+  invalidFields.forEach(f => {
+    const res = validateField(f);
+    if (!res.valid) {
+      const label = f.closest('.form_group')?.querySelector('label')?.textContent?.replace(/\*/g, '')?.trim() || f.name;
+      errors.push({
+        id: f.id || f.name,
+        name: f.name,
+        label: label,
+        message: res.message
+      });
+    }
+  });
+  updateValidationSummary(form, errors);
+}
+
+/**
+ * Initializes automatic real-time validation and input restrictions.
+ */
+function initFormValidation() {
+  // Input event: clear errors immediately as user types valid characters
+  document.addEventListener('input', (e) => {
+    const target = e.target;
+    if (!target) return;
+    const name = target.getAttribute('name');
+
+    // Phone character filtering: only allow numbers, +, -, (, ), ., and spaces
+    if (name === 'phone' || target.type === 'tel') {
+      const filtered = target.value.replace(/[^0-9+\s\-().]/g, '');
+      if (filtered !== target.value) {
+        target.value = filtered;
+      }
+    }
+
+    if (['name', 'email', 'phone'].includes(name) || target.classList.contains('is-invalid')) {
+      if (target.classList.contains('is-invalid')) {
+        const res = validateField(target);
+        if (res.valid) {
+          clearFieldError(target);
+          const form = target.closest('form');
+          if (form) refreshFormSummary(form);
+        }
+      }
+    }
+  });
+
+  // Change event: for select dropdowns and autofill changes
+  document.addEventListener('change', (e) => {
+    const target = e.target;
+    if (!target) return;
+    const name = target.getAttribute('name');
+    if (name === 'service' || target.classList.contains('is-invalid')) {
+      const res = validateField(target);
+      if (res.valid) {
+        clearFieldError(target);
+        const form = target.closest('form');
+        if (form) refreshFormSummary(form);
+      }
+    }
+  });
+}
+
+/**
+ * Main form submission handler with complete Gravity Forms style validation.
+ */
+function handleDemoSubmit(event) {
+  event.preventDefault();
+
+  const form = event.target || document.getElementById('demo-form');
+  if (!form) return;
+
+  const successState = document.getElementById('modal-success') ||
+    (form.parentElement && form.parentElement.querySelector('.modal_success_state, .modal_success'));
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnContent = submitBtn ? submitBtn.innerHTML : '';
+
+  // Clear previous submission errors
+  clearSubmissionError(form);
+
+  // Identify mandatory fields
+  const nameField = form.querySelector('[name="name"]') || form.querySelector('#client-name, #lead-name');
+  const emailField = form.querySelector('[name="email"]') || form.querySelector('#client-email, #lead-email');
+  const phoneField = form.querySelector('[name="phone"]') || form.querySelector('#client-phone, #lead-phone');
+  const serviceField = form.querySelector('[name="service"]') || form.querySelector('#service-interest, #lead-service');
+
+  const fieldsToValidate = [
+    { field: nameField, label: 'Full Name' },
+    { field: emailField, label: 'Email Address' },
+    { field: phoneField, label: 'Phone Number' },
+    { field: serviceField, label: 'Service of Interest' }
+  ];
+
+  const errors = [];
+  let firstInvalidField = null;
+
+  fieldsToValidate.forEach(item => {
+    if (!item.field) return;
+    const result = validateField(item.field);
+    if (!result.valid) {
+      setFieldError(item.field, result.message);
+      errors.push({
+        id: item.field.id || item.field.name,
+        name: item.field.name,
+        label: item.label,
+        message: result.message
+      });
+      if (!firstInvalidField) {
+        firstInvalidField = item.field;
+      }
+    } else {
+      clearFieldError(item.field);
+    }
+  });
+
+  // Display top validation summary if any errors exist
+  updateValidationSummary(form, errors);
+
+  // If any field is invalid, STOP submission immediately!
+  if (errors.length > 0) {
+    if (firstInvalidField) {
+      firstInvalidField.focus();
+      firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return false;
+  }
+
+  // Prevent duplicate submissions while form is processing
+  if (form.dataset.submitting === 'true') {
+    return false;
+  }
+  form.dataset.submitting = 'true';
+
+  // Set loading state on submit button
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <span style="display:inline-flex; align-items:center; gap:0.5rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1s linear infinite;">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+          <path d="M12 2a10 10 0 0 1 10 10"></path>
+        </svg>
+        Sending Request...
+      </span>`;
+  }
+
+  // Collect form data and normalize fields
+  const formData = new FormData(form);
+  const rawClientName = (formData.get('name') || '').trim();
+  const clientName = rawClientName || 'Client';
+  const clientEmail = (formData.get('email') || '').trim().toLowerCase();
+  const normalizedPhone = normalizeIndianPhone(formData.get('phone'));
+
+  // Ensure normalized and trimmed values are passed
+  formData.set('name', rawClientName);
+  formData.set('email', clientEmail);
+  formData.set('phone', normalizedPhone);
+
+  // Add metadata for Google Sheets
+  formData.append('submissionDate', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
+  formData.append('pageSource', window.location.href);
+
+  const showSuccess = () => {
+    form.dataset.submitting = 'false';
+    form.reset();
+    resetFormValidation(form);
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnContent;
+    }
+
+    if (successState) {
+      form.style.display = 'none';
+      successState.style.display = 'block';
+
+      const successHeader = successState.querySelector('h4');
+      if (successHeader) {
+        successHeader.textContent = `Demo Request Received, ${clientName}!`;
+      }
+    }
+  };
+
+  // Convert to URLSearchParams for 100% reliable Google Apps Script parsing
+  const urlParams = new URLSearchParams();
+  for (const [key, value] of formData.entries()) {
+    urlParams.append(key, value);
+  }
+
+  // If Google Sheets Web App URL is configured, POST to Google Sheets
+  if (GOOGLE_SHEETS_SCRIPT_URL && GOOGLE_SHEETS_SCRIPT_URL.trim().startsWith('http')) {
+    fetch(GOOGLE_SHEETS_SCRIPT_URL.trim(), {
+      method: 'POST',
+      body: urlParams,
+      mode: 'no-cors' // Crucial for Google Apps Script Web App redirects
+    })
+      .then(() => {
+        showSuccess();
+      })
+      .catch((error) => {
+        console.error('Error submitting to Google Sheets:', error);
+        form.dataset.submitting = 'false';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnContent;
+        }
+        showSubmissionError(form, 'We could not submit your request due to a network connection issue. Please check your connection or contact us directly on WhatsApp.');
+      });
+  } else {
+    // Demonstration / Preview mode when URL is not configured
+    console.info('Google Sheets URL not configured yet. Form submitted in preview mode.');
+    setTimeout(() => {
+      showSuccess();
+    }, 600);
+  }
+}
+
+// Expose modal functions to window for inline HTML onclick handlers
+window.openDemoModal = openDemoModal;
+window.closeDemoModal = closeDemoModal;
+window.handleDemoSubmit = handleDemoSubmit;
+window.closeMobileMenu = closeMobileMenu;
+
+/* ==========================================================================
+   6. ABOUT MEGA MENU SYSTEM (UNIFIED SITE-WIDE DROPDOWN)
+   ========================================================================== */
+function initAboutMenu() {
+  // Legacy full-screen modal system is disabled site-wide in favor of the unified About dropdown
+}
+
+function openAboutMenu() {
+  const aboutDropdown = document.getElementById('about-dropdown');
+  const aboutToggle = document.getElementById('about-toggle');
+  if (aboutDropdown && aboutToggle && window.innerWidth > 900) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    aboutDropdown.classList.add('is-open');
+    aboutToggle.setAttribute('aria-expanded', 'true');
+    return;
+  }
+  const ourStoryLink = document.querySelector('a[href*="our-story"]');
+  if (ourStoryLink) {
+    window.location.href = ourStoryLink.getAttribute('href');
+  }
+}
+
+function closeAboutMenu() {
+  const aboutDropdown = document.getElementById('about-dropdown');
+  const aboutToggle = document.getElementById('about-toggle');
+  if (aboutDropdown && aboutToggle) {
+    aboutDropdown.classList.remove('is-open');
+    aboutToggle.setAttribute('aria-expanded', 'false');
+  }
+}
+
+window.openAboutMenu = openAboutMenu;
+window.closeAboutMenu = closeAboutMenu;
+window.initAboutMenu = initAboutMenu;
+
+/* ==========================================================================
+   8. FAQ ACCORDION SYSTEM
+   ========================================================================== */
+function initFaqSystem() {
+  const faqItems = document.querySelectorAll('.faq_item');
+  if (!faqItems.length) return;
+
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq_question');
+    if (!question) return;
+
+    question.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+
+      // Close all other accordion items for clean UX
+      faqItems.forEach(other => {
+        if (other !== item) {
+          other.classList.remove('is-open');
+          const btn = other.querySelector('.faq_question');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove('is-open');
+        question.setAttribute('aria-expanded', 'false');
+      } else {
+        item.classList.add('is-open');
+        question.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+window.initFaqSystem = initFaqSystem;
+
+/* ==========================================================================
+   9. THE MONEY PLANE CURSOR & MULTI-STATE ANIMATION ENGINE
+   ========================================================================== */
+function initMoneyPlaneCursor() {
+  // Prevent duplicate initialization
+  if (document.getElementById('tok-money-cursor')) return;
+
+  // 1. Accessibility & Device Detection
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!hasFinePointer) {
+    // Touch or mobile device - preserve standard OS cursor
+    return;
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 2. Inject Cursor Element
+  const cursor = document.createElement('div');
+  cursor.id = 'tok-money-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML = `
+    <div class="plane-inner">
+      <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tokJet" x1="65" y1="50" x2="98" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="35%" stop-color="#7bf34d" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#56A839" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="wingTop" x1="8" y1="35" x2="82" y2="35" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a4dca0" />
+            <stop offset="50%" stop-color="#78ba70" />
+            <stop offset="100%" stop-color="#5a9852" />
+          </linearGradient>
+          <linearGradient id="wingBottom" x1="8" y1="65" x2="82" y2="65" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#64a55c" />
+            <stop offset="60%" stop-color="#468040" />
+            <stop offset="100%" stop-color="#32632b" />
+          </linearGradient>
+          <linearGradient id="underFold" x1="8" y1="50" x2="82" y2="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2a5323" />
+            <stop offset="100%" stop-color="#193814" />
+          </linearGradient>
+        </defs>
+
+        <!-- Thruster Jet Flame Trails (Pointing Right from rear) -->
+        <path d="M72 49 L96 46 L92 50 L96 54 L72 51 Z" fill="url(#tokJet)" opacity="0.85" />
+        <circle cx="73" cy="50" r="2.5" fill="#ffffff" />
+        <circle cx="82" cy="50" r="1.5" fill="#7bf34d" />
+
+        <!-- Underbody Keel Shadow Fold -->
+        <polygon points="6,50 82,78 68,50" fill="url(#underFold)" />
+
+        <!-- Top Wing (Upper Fold) -->
+        <polygon points="6,50 82,20 64,48" fill="url(#wingTop)" stroke="#234a1d" stroke-width="0.75" stroke-linejoin="round" />
+
+        <!-- Bottom Wing (Lower Fold) -->
+        <polygon points="6,50 64,52 82,78" fill="url(#wingBottom)" stroke="#234a1d" stroke-width="0.75" stroke-linejoin="round" />
+
+        <!-- Center Spine Fold / High-gloss Keel -->
+        <polygon points="6,50 64,48 76,50 64,52" fill="#d8f5d2" />
+
+        <!-- Security Thread / Banknote Strip -->
+        <line x1="36" y1="34" x2="44" y2="48" stroke="#173e13" stroke-width="1.8" stroke-dasharray="2 1.5" />
+
+        <!-- Indian Rupee (₹) Symbol on Top Wing -->
+        <g transform="translate(42, 28) scale(0.85) rotate(14)">
+          <text x="0" y="11" font-family="'Segoe UI', Roboto, -apple-system, sans-serif" font-weight="900" font-size="14" fill="#0c2609" letter-spacing="-0.5">₹</text>
+        </g>
+
+        <!-- ₹500 Denomination on Rear Edge -->
+        <g transform="translate(58, 25) scale(0.7) rotate(18)">
+          <text x="0" y="9" font-family="'Segoe UI', Roboto, -apple-system, sans-serif" font-weight="800" font-size="10.5" fill="#143610">500</text>
+        </g>
+
+        <!-- Rupee Banknote Geometric Guilloche Arc Lines -->
+        <circle cx="30" cy="40" r="5" stroke="#366b30" stroke-width="0.8" fill="none" opacity="0.75" />
+        <line x1="20" y1="46" x2="74" y2="26" stroke="#33662c" stroke-width="0.75" opacity="0.7" />
+        <line x1="24" y1="48" x2="80" y2="29" stroke="#b6ecb2" stroke-width="0.5" opacity="0.8" />
+
+        <!-- Crisp White Crease Edge Highlights -->
+        <line x1="6" y1="50" x2="82" y2="20" stroke="#ebfae8" stroke-width="1" opacity="0.8" />
+        <line x1="6" y1="50" x2="76" y2="50" stroke="#ffffff" stroke-width="1.2" opacity="0.95" />
+      </svg>
+    </div>
+  `;
+  document.body.appendChild(cursor);
+
+  // 3. Mouse Tracking & State Management
+  let mouseX = -100;
+  let mouseY = -100;
+  let targetX = -100;
+  let targetY = -100;
+
+  // Track Mouse Position
+  window.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+
+    if (!cursor.classList.contains('is-visible')) {
+      cursor.classList.add('is-visible');
+      mouseX = targetX;
+      mouseY = targetY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('mouseleave', () => {
+    cursor.classList.remove('is-visible');
+  });
+
+  window.addEventListener('mouseenter', () => {
+    cursor.classList.add('is-visible');
+  });
+
+  // Hover detection for interactive elements
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target.closest('a, button, input, select, textarea, [role="button"], .service_card, .sol_tile_card, .about_menu_item');
+    if (target) {
+      cursor.classList.add('is-hovering');
+    } else {
+      cursor.classList.remove('is-hovering');
+    }
+  }, { passive: true });
+
+  // Mousedown & Mouseup interaction
+  window.addEventListener('mousedown', () => {
+    cursor.classList.add('is-clicking');
+  });
+
+  window.addEventListener('mouseup', () => {
+    cursor.classList.remove('is-clicking');
+  });
+
+  // 4. Smooth Cursor Animation Loop (requestAnimationFrame)
+  function animate() {
+    requestAnimationFrame(animate);
+
+    if (document.hidden) return;
+
+    // Smooth cursor interpolation
+    mouseX += (targetX - mouseX) * 0.65;
+    mouseY += (targetY - mouseY) * 0.65;
+
+    // Hotspot aligned at the sharp tip of the nose
+    cursor.style.transform = `translate3d(${mouseX - 6}px, ${mouseY - 18}px, 0)`;
+  }
+
+  requestAnimationFrame(animate);
+}
+
+window.initMoneyPlaneCursor = initMoneyPlaneCursor;
+
+/* ==========================================================================
+   TOK CINEMATIC LOADING SCREEN SYSTEM (5.8s DURATION)
+   ========================================================================== */
+function initTokLoadingScreen() {
+  const overlay = document.getElementById('tok-loader-overlay');
+  if (!overlay) {
+    window.__tokLoaderDone = true;
+    return;
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const forceIntro = urlParams.has('intro') || urlParams.has('replay');
+  const hasViewed = sessionStorage.getItem('tok_loader_viewed');
+
+  function finishLoader() {
+    window.__tokLoaderDone = true;
+    document.body.classList.remove('tok-loader-active');
+    document.body.style.overflow = '';
+    sessionStorage.setItem('tok_loader_viewed', 'true');
+    window.dispatchEvent(new CustomEvent('tok:loaderDone'));
+  }
+
+  // If already viewed in this browsing session and not forcing replay, immediately remove
+  if (hasViewed && !forceIntro) {
+    overlay.remove();
+    finishLoader();
+    return;
+  }
+
+  // Active state for initial entry
+  document.body.classList.add('tok-loader-active');
+  document.body.style.overflow = 'hidden';
+
+  // Total cinematic animation duration is ~5.8s
+  const revealTimer = setTimeout(() => {
+    finishLoader();
+  }, 5200);
+
+  const cleanupTimer = setTimeout(() => {
+    if (overlay && overlay.parentNode) {
+      overlay.remove();
+    }
+  }, 6000);
+
+  // Safety shortcut: Esc clears loader if needed during review
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay && overlay.parentNode) {
+      clearTimeout(revealTimer);
+      clearTimeout(cleanupTimer);
+      finishLoader();
+      overlay.remove();
+    }
+  }, { once: true });
+}
+
+window.initTokLoadingScreen = initTokLoadingScreen;
+
+
+
+
+
+
+
+/**
+ * Navigation Mega Dropdowns — Smooth Hover, Debounced Transit, Touch & Keyboard Support
+ */
+function initServicesDropdown() {
+  const dropdowns = document.querySelectorAll('.nav_dropdown');
+  if (!dropdowns.length) return;
+
+  dropdowns.forEach(dropdown => {
+    if (dropdown.dataset.dropdownInitialized === 'true') return;
+    dropdown.dataset.dropdownInitialized = 'true';
+
+    const toggle = dropdown.querySelector('.nav_dropdown_toggle');
+    const menu = dropdown.querySelector('.nav_dropdown_menu');
+    if (!toggle || !menu) return;
+
+    let closeTimer = null;
+
+    function openDropdown() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      dropdowns.forEach(other => {
+        if (other !== dropdown && other.classList.contains('is-open')) {
+          other.classList.remove('is-open');
+          const otherToggle = other.querySelector('.nav_dropdown_toggle');
+          if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      dropdown.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function scheduleClose() {
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        dropdown.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        closeTimer = null;
+      }, 180); // 180ms grace period prevents closing during quick diagonal cursor transit
+    }
+
+    function closeImmediately() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      dropdown.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    // Desktop hover with debounce
+    dropdown.addEventListener('mouseenter', openDropdown);
+    dropdown.addEventListener('mouseleave', scheduleClose);
+
+    // Focus within for keyboard accessibility
+    dropdown.addEventListener('focusin', openDropdown);
+    dropdown.addEventListener('focusout', (e) => {
+      if (!dropdown.contains(e.relatedTarget)) {
+        closeImmediately();
+      }
+    });
+
+    // Touch and click toggle support
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = dropdown.classList.contains('is-open');
+      if (isOpen) {
+        closeImmediately();
+      } else {
+        openDropdown();
+      }
+    });
+
+    // Clicking outside closes the dropdown
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        closeImmediately();
+      }
+    });
+
+    // Escape key closes the dropdown
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
+        closeImmediately();
+        toggle.focus();
+      }
+    });
+
+    // Clicking any dropdown link closes dropdown
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        closeImmediately();
+      });
+    });
+  });
+}
+
+/* ==========================================================================
+   10. TOK MASTER DIRECTION-AWARE CURVED KINETIC SCROLL ENGINE
+   ========================================================================== */
+function initScrollAnimations() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('tok-animations-active');
+
+  // 1. High-Precision Scroll Direction Detection
+  let lastScrollY = (window.scrollY !== undefined ? window.scrollY : window.pageYOffset) || 0;
+  let scrollDir = 'down';
+  document.documentElement.setAttribute('data-scroll-dir', 'down');
+
+  const onScroll = () => {
+    const currentY = (window.scrollY !== undefined ? window.scrollY : window.pageYOffset) || 0;
+    const delta = currentY - lastScrollY;
+    if (Math.abs(delta) > 3) {
+      scrollDir = delta > 0 ? 'down' : 'up';
+      document.documentElement.setAttribute('data-scroll-dir', scrollDir);
+      lastScrollY = currentY;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 2. Recursive Kinetic Text Splitter (Preserves nested tags, accessibility, words & characters)
+  function splitElementText(el, mode) {
+    if (el.getAttribute('data-tok-split')) return;
+    el.setAttribute('data-tok-split', 'true');
+
+    const cleanText = el.textContent.trim().replace(/\s+/g, ' ');
+    if (!el.hasAttribute('aria-label') && cleanText) {
+      el.setAttribute('aria-label', cleanText);
+    }
+
+    let charCount = 0;
+    let wordCount = 0;
+
+    function processNode(node) {
+      if (node.nodeType === 3) { // TEXT_NODE
+        const text = node.nodeValue;
+        if (!text) return document.createTextNode('');
+        if (/^\s+$/.test(text)) return document.createTextNode(text);
+
+        const fragment = document.createDocumentFragment();
+        const tokens = text.split(/(\s+)/);
+
+        tokens.forEach(token => {
+          if (!token) return;
+          if (/^\s+$/.test(token)) {
+            fragment.appendChild(document.createTextNode(token));
+          } else {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'tok-word';
+            wordSpan.setAttribute('aria-hidden', 'true');
+            wordSpan.style.setProperty('--word-index', wordCount++);
+
+            if (mode === 'chars') {
+              for (const ch of token) {
+                const charSpan = document.createElement('span');
+                charSpan.className = 'tok-char';
+                charSpan.setAttribute('aria-hidden', 'true');
+                charSpan.textContent = ch;
+                charSpan.style.setProperty('--char-index', charCount++);
+                wordSpan.appendChild(charSpan);
+              }
+            } else {
+              const innerSpan = document.createElement('span');
+              innerSpan.className = 'tok-word-inner';
+              innerSpan.setAttribute('aria-hidden', 'true');
+              innerSpan.textContent = token;
+              wordSpan.className = 'tok-word-wrap';
+              wordSpan.appendChild(innerSpan);
+            }
+            fragment.appendChild(wordSpan);
+          }
+        });
+        return fragment;
+      } else if (node.nodeType === 1) { // ELEMENT_NODE
+        if (
+          node.tagName === 'SCRIPT' ||
+          node.tagName === 'STYLE' ||
+          node.tagName === 'SVG' ||
+          node.tagName === 'BUTTON' ||
+          node.classList.contains('tok-word') ||
+          node.classList.contains('tok-char')
+        ) {
+          return node.cloneNode(true);
+        }
+        const clone = node.cloneNode(false);
+        for (const child of Array.from(node.childNodes)) {
+          clone.appendChild(processNode(child));
+        }
+        return clone;
+      }
+      return node.cloneNode(true);
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (const child of Array.from(el.childNodes)) {
+      fragment.appendChild(processNode(child));
+    }
+    el.innerHTML = '';
+    el.appendChild(fragment);
+  }
+
+  // 3. Selective Content Discovery & Text Reveal Tagging
+  // Major Headings -> Split into words with masked upward reveal (500–800ms, ~85ms word stagger)
+  const headings = document.querySelectorAll(
+    'h1, h2, .hero_headline, .section_title, .page_hero_title, .about_hero_title, .service_hero_title, .about_feature_title, .principles_title, .capabilities_card_title, .cta_heading, .cta_banner_heading, .contact_form_title, .feedback_quote'
+  );
+  headings.forEach(h => {
+    if (h.closest('.nav_dropdown_menu') || h.closest('.demo_modal_dialog')) return;
+    h.classList.add('tok-anim', 'tok-anim-heading');
+    splitElementText(h, 'words');
+  });
+
+  // Selected Short Supporting Subheadings -> Subtle fade-in (300–500ms); normal paragraphs remain static
+  const subtitles = document.querySelectorAll(
+    '.hero_description, .hero_tagline, .service_hero_desc, .page_hero_subtitle, .about_hero_subtitle, .service_hero_subtitle, .section_desc, .process_preview_section .section-header p'
+  );
+  subtitles.forEach(sub => {
+    if (sub.closest('.nav_dropdown_menu') || sub.closest('.demo_modal_dialog')) return;
+    sub.classList.add('tok-anim', 'tok-anim-subtitle');
+  });
+
+  // Cards & Multi-item Grids -> Curved circular arc movement
+  const gridSelectors = [
+    '.services_grid',
+    '.feedback_cards_grid',
+    '.tools_grid',
+    '.process_steps_grid',
+    '.process_preview_grid',
+    '.review_cards_grid',
+    '.tp_cards_grid',
+    '.sol_grid',
+    '.about_features_grid',
+    '.about_principles_grid',
+    '.contact_cards_grid',
+    '.service_steps_grid'
+  ];
+
+  gridSelectors.forEach(gridSel => {
+    document.querySelectorAll(gridSel).forEach(grid => {
+      const children = Array.from(grid.children);
+      children.forEach((card, idx) => {
+        card.classList.add('tok-anim', 'tok-anim-card');
+        card.setAttribute('data-curve', idx % 2 === 0 ? 'left' : 'right');
+        const stagger = Math.min(idx * 0.08, 0.48);
+        card.style.setProperty('--tok-stagger', `${stagger.toFixed(2)}s`);
+      });
+    });
+  });
+
+  // Loose cards
+  const looseCards = document.querySelectorAll(
+    '.service_card:not(.tok-anim), .feedback_card:not(.tok-anim), .process_step_card:not(.tok-anim), .review_card:not(.tok-anim), .about_feature_card:not(.tok-anim), .about_principle_card:not(.tok-anim), .contact_info_card:not(.tok-anim), .contact_hero_card:not(.tok-anim), .tp_component:not(.tok-anim), .legal_card:not(.tok-anim)'
+  );
+  looseCards.forEach((card, idx) => {
+    card.classList.add('tok-anim', 'tok-anim-card');
+    card.setAttribute('data-curve', idx % 2 === 0 ? 'left' : 'right');
+  });
+
+  // Images & visual showcase containers
+  const images = document.querySelectorAll(
+    '.hero_photo_card, .hero_visual_wrapper, .service_hero_placeholder, .about_feature_visual, .process_feature_img, .contact_hero_visual, .tp_image-wrapper'
+  );
+  images.forEach(img => {
+    img.classList.add('tok-anim', 'tok-anim-image');
+  });
+
+  // Badges & Pills
+  const badges = document.querySelectorAll(
+    '.ai-pill-badge, .subheading_pill, .section_badge, .hero_badge, .dropdown_category, .service_badge, .faq_badge, .ai-logo-pill'
+  );
+  badges.forEach((b, idx) => {
+    b.classList.add('tok-anim', 'tok-anim-badge');
+    b.style.setProperty('--tok-stagger', `${(idx % 6 * 0.06).toFixed(2)}s`);
+  });
+
+  // Icons & SVGs (standalone feature icons only; button arrows are driven by hover & magnetic pull)
+  const icons = document.querySelectorAll(
+    '.item_icon, .service_icon, .contact_card_icon, .floating_whatsapp_btn'
+  );
+  icons.forEach(ico => {
+    ico.classList.add('tok-anim', 'tok-anim-icon');
+  });
+
+  // Buttons & CTAs
+  const buttons = document.querySelectorAll(
+    '.button_primary, .button_secondary, .button_whatsapp, .button_call, .hero_cta_group, .section_cta_wrap, .services_cta_actions, .feedback_button_group'
+  );
+  buttons.forEach(btn => {
+    btn.classList.add('tok-anim', 'tok-anim-button');
+  });
+
+  // Section Dividers & Accent Lines
+  const dividers = document.querySelectorAll(
+    '.section_divider, .about_hero_divider, hr'
+  );
+  dividers.forEach(d => {
+    d.classList.add('tok-anim', 'tok-anim-divider');
+  });
+
+  // Instant display for prefers-reduced-motion
+  if (prefersReducedMotion) {
+    document.querySelectorAll('.tok-anim').forEach(el => {
+      el.setAttribute('data-state', 'in-view');
+    });
+    return;
+  }
+
+  // 4. Bidirectional IntersectionObserver Engine
+  const animElements = document.querySelectorAll('.tok-anim');
+  if (!animElements.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const el = entry.target;
+      if (entry.isIntersecting) {
+        // Element enters viewport: trigger entrance matching scroll direction
+        el.setAttribute('data-state', 'in-view');
+        el.setAttribute('data-dir', scrollDir);
+        // One-time reveal for headings and supporting subheadings
+        if (el.classList.contains('tok-anim-heading') || el.classList.contains('tok-anim-subtitle')) {
+          observer.unobserve(el);
+        }
+        if (el.classList.contains('tok-anim-card') && !el.classList.contains('tok-card-ready')) {
+          setTimeout(() => el.classList.add('tok-card-ready'), 950);
+        }
+      } else {
+        if (el.classList.contains('tok-anim-heading') || el.classList.contains('tok-anim-subtitle')) {
+          return;
+        }
+        // Element left viewport: track whether it is above or below for seamless re-entry
+        const rect = entry.boundingClientRect;
+        if (rect.bottom < 0) {
+          el.setAttribute('data-state', 'above');
+        } else if (rect.top > window.innerHeight) {
+          el.setAttribute('data-state', 'below');
+        }
+      }
+    });
+  }, {
+    root: null,
+    rootMargin: '20px 0px -40px 0px',
+    threshold: [0, 0.12]
+  });
+
+  // Initial Viewport State Setup
+  const vh = window.innerHeight;
+  const revealElement = (el, delayMs) => {
+    setTimeout(() => {
+      el.setAttribute('data-state', 'in-view');
+      el.setAttribute('data-dir', 'down');
+      if (el.classList.contains('tok-anim-heading') || el.classList.contains('tok-anim-subtitle')) {
+        observer.unobserve(el);
+      }
+      if (el.classList.contains('tok-anim-card') && !el.classList.contains('tok-card-ready')) {
+        setTimeout(() => el.classList.add('tok-card-ready'), 950);
+      }
+    }, delayMs);
+  };
+
+  animElements.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh && rect.bottom > 0) {
+      el.setAttribute('data-state', 'below');
+      if (document.body.classList.contains('tok-loader-active')) {
+        window.addEventListener('tok:loaderDone', () => revealElement(el, 80), { once: true });
+      } else {
+        revealElement(el, 60);
+      }
+    } else if (rect.top >= vh) {
+      el.setAttribute('data-state', 'below');
+    } else {
+      // Already scrolled above initial viewport on load/reload: keep visible immediately
+      el.setAttribute('data-state', 'in-view');
+      if (el.classList.contains('tok-anim-card')) {
+        el.classList.add('tok-card-ready');
+      }
+    }
+    observer.observe(el);
+  });
+}
+
+/* ==========================================================================
+   10B. SUBTLE MAGNETIC CTA BUTTON SYSTEM (POINTER DEVICES ONLY)
+   ========================================================================== */
+function initMagneticButtons() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const candidates = document.querySelectorAll(
+    '.button_primary, .button_secondary, .service_explore_btn, .button_whatsapp, .button_call, .instagram_btn'
+  );
+  const magneticButtons = [];
+
+  candidates.forEach(btn => {
+    if (
+      btn.closest('.nav_dropdown_menu') ||
+      btn.closest('.mobile_nav_drawer') ||
+      btn.closest('.demo_modal_backdrop')
+    ) {
+      return;
+    }
+
+    btn.classList.add('tok-magnetic');
+    const icon = btn.querySelector('.btn_arrow, .btn_play_icon, .curvy-line, svg');
+    if (icon) {
+      icon.classList.add('tok-magnetic-icon');
+    }
+
+    const isNav = btn.classList.contains('is-nav');
+    magneticButtons.push({
+      el: btn,
+      icon,
+      maxShift: isNav ? 3.5 : 6.5,
+      iconFactor: 1.45,
+      proximity: isNav ? 14 : 26,
+      active: false
+    });
+  });
+
+  if (!magneticButtons.length) return;
+
+  let mouseX = -9999;
+  let mouseY = -9999;
+  let rafPending = false;
+
+  function resetButton(item) {
+    if (!item.active) return;
+    item.active = false;
+    item.el.classList.remove('is-magnetic-active');
+    item.el.style.setProperty('--mag-x', '0px');
+    item.el.style.setProperty('--mag-y', '0px');
+    if (item.icon) {
+      item.el.style.setProperty('--mag-icon-x', '0px');
+      item.el.style.setProperty('--mag-icon-y', '0px');
+    }
+  }
+
+  function updateMagnetic() {
+    rafPending = false;
+    magneticButtons.forEach(item => {
+      const rect = item.el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) {
+        resetButton(item);
+        return;
+      }
+
+      const pad = item.proximity;
+      const withinX = mouseX >= rect.left - pad && mouseX <= rect.right + pad;
+      const withinY = mouseY >= rect.top - pad && mouseY <= rect.bottom + pad;
+
+      if (withinX && withinY) {
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const halfW = rect.width / 2 + pad;
+        const halfH = rect.height / 2 + pad;
+
+        const normX = Math.max(-1, Math.min(1, (mouseX - cx) / halfW));
+        const normY = Math.max(-1, Math.min(1, (mouseY - cy) / halfH));
+
+        const shiftX = (normX * item.maxShift).toFixed(2);
+        const shiftY = (normY * item.maxShift).toFixed(2);
+
+        item.active = true;
+        item.el.classList.add('is-magnetic-active');
+        item.el.style.setProperty('--mag-x', `${shiftX}px`);
+        item.el.style.setProperty('--mag-y', `${shiftY}px`);
+
+        if (item.icon) {
+          const iconX = (normX * item.maxShift * item.iconFactor).toFixed(2);
+          const iconY = (normY * item.maxShift * item.iconFactor).toFixed(2);
+          item.el.style.setProperty('--mag-icon-x', `${iconX}px`);
+          item.el.style.setProperty('--mag-icon-y', `${iconY}px`);
+        }
+      } else {
+        resetButton(item);
+      }
+    });
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(updateMagnetic);
+    }
+  }, { passive: true });
+
+  const resetAll = () => {
+    mouseX = -9999;
+    mouseY = -9999;
+    magneticButtons.forEach(resetButton);
+  };
+
+  document.addEventListener('mouseleave', resetAll);
+  window.addEventListener('blur', resetAll);
+  window.addEventListener('scroll', resetAll, { passive: true });
+}
+
+/* ==========================================================================
+   11. SUBTLE SMOOTH PAGE TRANSITION SYSTEM
+   ========================================================================== */
+function initPageTransitions() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href) return;
+    if (
+      href.startsWith('#') ||
+      href.startsWith('javascript:') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('https://wa.me') ||
+      link.target === '_blank' ||
+      link.hasAttribute('download') ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey
+    ) {
+      return;
+    }
+
+    try {
+      const targetUrl = new URL(link.href, window.location.href);
+      if (targetUrl.origin !== window.location.origin) return;
+      if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) {
+        return;
+      }
+
+      e.preventDefault();
+      document.body.classList.add('tok-page-leaving');
+      setTimeout(() => {
+        window.location.href = link.href;
+      }, 150);
+    } catch (err) {
+      // Fallback: standard link navigation
+    }
+  });
+}
+
+window.initScrollAnimations = initScrollAnimations;
+window.initMagneticButtons = initMagneticButtons;
+window.initPageTransitions = initPageTransitions;
+

@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Things of Kaushal | Next-Gen AI Creative Design & Performance Marketing</title>
+  <meta name="description"
+    content="Things of Kaushal helps businesses scale through AI-driven creative design, distinctive branding, high-ROAS performance marketing, and high-conversion web development. Based in Udaipur, Rajasthan, India.">
+
+  <!-- Preconnect Google Fonts for Maximum Speed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- External Modular Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Immediate Session Check (Prevents Flash on Internal Navigation) -->
+  <script>
+    if (sessionStorage.getItem('tok_loader_viewed') && !window.location.search.includes('intro=1') && !window.location.search.includes('replay=1')) {
+      document.documentElement.classList.add('tok-loader-done');
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- ==================== CINEMATIC TOK LOADING SCREEN (5.8s) ==================== -->
+  <div class="tok-loader-overlay" id="tok-loader-overlay" aria-hidden="true">
+    <!-- Deep Navy & Imperial Blue Backdrop -->
+    <div class="tok-loader-bg"></div>
+
+    <!-- Center Stage -->
+    <div class="tok-loader-stage">
+      <div class="tok-logo-box">
+        <!-- Portal Ring (The Green O that punches hole through to homepage) -->
+        <div class="tok-portal-ring">
+          <div class="tok-portal-cap"></div>
+        </div>
+
+        <!-- Circular Green Energy Ring (Stage 3) -->
+        <svg class="tok-energy-ring" viewBox="0 0 190 190" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#56A839" stop-opacity="1" />
+              <stop offset="50%" stop-color="#76df4e" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#56A839" stop-opacity="0.1" />
+            </linearGradient>
+            <filter id="ringGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <circle cx="95" cy="95" r="88" fill="none" stroke="url(#ringGrad)" stroke-width="3.5" filter="url(#ringGlow)"
+            stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="75" />
+        </svg>
+
+        <!-- TOK Brand Vector Logo -->
+        <svg class="tok-svg-canvas" viewBox="0 0 280 120" aria-label="TOK Logo">
+          <defs>
+            <filter id="greenGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Letter T (Left) -->
+          <g class="tok-letter-t">
+            <path d="M 38 32 L 98 32 L 98 46 L 75 46 L 75 88 L 61 88 L 61 46 L 38 46 Z" />
+          </g>
+
+          <!-- Letter O (Center Portal Anchor) -->
+          <g class="tok-letter-o">
+            <circle cx="140" cy="60" r="28" fill="none" />
+          </g>
+
+          <!-- Letter K (Right) -->
+          <g class="tok-letter-k">
+            <path d="M 182 32 L 196 32 L 196 88 L 182 88 Z" />
+            <path d="M 196 62 L 226 32 L 244 32 L 208 68 Z" />
+            <path d="M 204 64 L 244 88 L 226 88 L 192 67 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Loading Progress Indicator (Stage 1 - 3) -->
+      <div class="tok-progress-wrapper" aria-hidden="true">
+        <div class="tok-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Live Interactive Neural Canvas (Full-Website 60FPS Background) -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="navbar_component" id="main-navbar">
+    <div class="nav_container">
+
+      <!-- Brand Logo -->
+      <a href="#hero" class="nav_brand" aria-label="Things of Kaushal Home">
+        <img src="assets/images/tok-logo.png" alt="Things of Kaushal Official Logo" class="brand-logo-img" width="40"
+          height="37">
+        <span class="brand-text">
+          <span class="brand-name">Things of Kaushal <span class="brand-dot"></span></span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="nav_menu" id="nav-menu" aria-label="Main Navigation">
+        <div class="nav_links_wrap">
+          <a href="#hero" class="nav_link active">Home</a>
+          <!-- About Mega Dropdown -->
+          <div class="nav_dropdown" id="about-dropdown">
+            <button class="nav_dropdown_toggle" type="button" aria-expanded="false" id="about-toggle">
+              <span>About</span>
+              <svg class="dropdown_arrow" width="9" height="6" viewBox="0 0 9 6" fill="none">
+                <path d="M8 1.5L4.5 4.5L1 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav_dropdown_menu is-about" aria-labelledby="about-toggle">
+              <div class="dropdown_inner">
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Who We Are</span>
+                  <a href="about/our-story/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Our Story</strong>
+                      <span>Every business has a story. Discover how we help brands grow through thoughtful digital
+                        purpose.</span>
+                    </div>
+                  </a>
+                  <a href="about/why-choose-us/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Why Choose Us</strong>
+                      <span>Beyond visuals: multi-disciplinary creative capabilities with deep business-focused
+                        accountability.</span>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Our Approach</span>
+                  <a href="process.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Our Process &amp; Approach</strong>
+                      <span>Clarity before creativity: research, strategy, intelligent execution, and continuous
+                        learning.</span>
+                    </div>
+                  </a>
+                  <a href="about/our-creative-philosophy/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                        <path
+                          d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z">
+                        </path>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Our Creative Philosophy</strong>
+                      <span>Design with meaning: simplicity, clarity, brand consistency, and human-led creative
+                        judgment.</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Services Mega Dropdown -->
+          <div class="nav_dropdown" id="services-dropdown">
+            <button class="nav_dropdown_toggle" type="button" aria-expanded="false" id="services-toggle">
+              <span>Services</span>
+              <svg class="dropdown_arrow" width="9" height="6" viewBox="0 0 9 6" fill="none">
+                <path d="M8 1.5L4.5 4.5L1 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav_dropdown_menu" aria-labelledby="services-toggle">
+              <div class="dropdown_inner">
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Brand & Creative</span>
+                  <a href="services/graphic-designing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Graphic Designing</strong>
+                      <span>Brand identity, 3D assets & packaging</span>
+                    </div>
+                  </a>
+                  <a href="services/social-media-marketing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Social Media Marketing</strong>
+                      <span>Viral content, reels & community growth</span>
+                    </div>
+                  </a>
+                  <a href="services/performance-ads/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                        <polyline points="17 6 23 6 23 12"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Performance Ads</strong>
+                      <span>Precision targeting on Meta & Google</span>
+                    </div>
+                  </a>
+                </div>
+
+                <div class="dropdown_column">
+                  <span class="dropdown_category">Growth & Scaling</span>
+                  <a href="services/content-marketing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Content Marketing</strong>
+                      <span>Strategic storytelling & SEO authority</span>
+                    </div>
+                  </a>
+                  <a href="services/web-development/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Web Development</strong>
+                      <span>Ultra-fast, high-converting digital apps</span>
+                    </div>
+                  </a>
+                  <a href="services/video-editing/index.html" class="dropdown_item">
+                    <div class="item_icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Video Editing</strong>
+                      <span>High-retention reels & brand films</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#reviews" class="nav_link">Reviews</a>
+          <a href="https://www.behance.net/kaushalmandova" target="_blank" rel="noopener noreferrer"
+            class="nav_link">Portfolio</a>
+          <a href="contact/index.html" class="nav_link">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Nav Action CTAs -->
+      <div class="nav_actions">
+        <button type="button" class="button_primary is-nav" onclick="openDemoModal()">
+          <span>Schedule a Demo</span>
+          <span class="btn_arrow">→</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-button-3" id="mobile-menu-btn" aria-label="Toggle Navigation">
+          <svg class="menu-icon" width="28" height="28" viewBox="0 0 28 28">
+            <rect width="28" height="28" rx="6" />
+            <path d="M6 8L22 8" stroke-width="2" stroke-linecap="round" />
+            <path d="M6 14L22 14" stroke-width="2" stroke-linecap="round" />
+            <path d="M6 20L22 20" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile_nav_drawer" id="mobile-nav-drawer">
+      <div class="mobile_nav_links">
+        <a href="#hero" class="mobile_nav_link" onclick="closeMobileMenu()">Home</a>
+        <a href="about/our-story/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">About Us</a>
+        <div class="mobile_services_sublinks" style="margin-bottom: 0.5rem;">
+          <a href="about/our-story/index.html" onclick="closeMobileMenu()">•
+            Our Story</a>
+          <a href="process.html" onclick="closeMobileMenu()">• Our Process</a>
+          <a href="about/why-choose-us/index.html" onclick="closeMobileMenu()">• Why Choose Us</a>
+          <a href="about/our-creative-philosophy/index.html" onclick="closeMobileMenu()">• Our Creative Philosophy</a>
+        </div>
+        <a href="services/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">Services</a>
+        <div class="mobile_services_sublinks">
+          <a href="services/graphic-designing/index.html" onclick="closeMobileMenu()">• Graphic Designing</a>
+          <a href="services/social-media-marketing/index.html" onclick="closeMobileMenu()">• Social Media Marketing</a>
+          <a href="services/performance-ads/index.html" onclick="closeMobileMenu()">• Performance Ads</a>
+          <a href="services/content-marketing/index.html" onclick="closeMobileMenu()">• Content Marketing</a>
+          <a href="services/web-development/index.html" onclick="closeMobileMenu()">• Web Development</a>
+          <a href="services/video-editing/index.html" onclick="closeMobileMenu()">• Video Editing & Motion Graphics</a>
+        </div>
+        <a href="#reviews" class="mobile_nav_link" onclick="closeMobileMenu()">Customer Reviews</a>
+        <a href="https://www.behance.net/kaushalmandova" target="_blank" rel="noopener noreferrer"
+          class="mobile_nav_link" onclick="closeMobileMenu()">Portfolio</a>
+        <a href="contact/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">Contact</a>
+
+        <div class="mobile_drawer_ctas">
+          <button type="button" class="button_primary w-full" onclick="closeMobileMenu(); openDemoModal();">
+            <span>Schedule a Demo</span>
+            <span class="btn_arrow">→</span>
+          </button>
+          <a href="tel:+918949681812" class="button_secondary w-full" onclick="closeMobileMenu()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Call Now</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+
+    <!-- ==================== HERO SECTION & PRO LIVE VISUAL (NEURAL CANVAS) ==================== -->
+    <section class="hero_section" id="hero">
+      <div class="hero_cyber_grid"></div>
+
+      <div class="container">
+        <div class="hero_content_grid">
+
+          <!-- Left Hero Narrative -->
+          <div class="hero_left_content">
+
+            <h1 class="h1 hero_headline">
+              Every Business Deserves <span class="highlight-fern">Smart Growth</span>
+            </h1>
+
+            <div class="hero_tagline">
+
+            </div>
+
+            <p class="hero_description">
+              We help businesses build their online presence through creative design, digital marketing, and websites
+              that bring more customers.
+            </p>
+
+            <div class="hero_button_group">
+              <button type="button" class="button_primary" onclick="openDemoModal('Hero CTA')">
+                <span>Schedule a Demo</span>
+                <span class="btn_arrow">→</span>
+              </button>
+
+              <a href="https://www.behance.net/kaushalmandova" target="_blank" rel="noopener noreferrer"
+                class="button_secondary">
+                <span class="btn_play_icon">►</span>
+                <span>See Our Work</span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Human-Focused Collaboration Photograph -->
+          <div class="hero_photo_container">
+            <div class="hero_photo_backdrop"></div>
+            <div class="hero_photo_card">
+              <img src="assets/images/hero-team-reference.jpg" alt="Things of Kaushal Creative Strategy Team"
+                class="hero_photo_img" width="600" height="380" fetchpriority="high">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLATFORMS & PARTNERS MARQUEE ==================== -->
+    <section class="marquee_section">
+      <div class="container">
+        <div class="marquee_title">Tools and Technology We Use</div>
+      </div>
+      <div class="logo-parade-track">
+        <div class="logo-parade-inner">
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
+            <span>Canva</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+            <span>Photoshop</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>CapCut</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z" />
+              <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z" />
+              <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z" />
+              <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z" />
+              <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
+            </svg>
+            <span>Antigravity</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>Google AI Studio</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Chat GPT</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Claude</span>
+          </div>
+
+          <!-- Seamless Marquee Clones -->
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
+            <span>Codex</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+            <span>WordPress</span>
+          </div>
+          <div class="ai-logo-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>Meta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLIENT VERIFICATION SPOTLIGHT ==================== -->
+    <section class="section-spacing feedback_section">
+      <div class="container">
+        <div class="section-header feedback_header">
+          <div class="ai-pill-badge feedback_badge">
+            <span class="text-cyan">★★★★★</span>
+            <span>Sample Verified Client Feedback</span>
+          </div>
+          <h2 class="h2 feedback_quote">
+            “Things of Kaushal has been <span class="text-ai-gradient">one of the best creative partners</span> we’ve
+            worked with — helping us eliminate guesswork and make smarter digital marketing decisions.”
+          </h2>
+          <div class="feedback_button_group">
+            <button type="button" class="button_secondary feedback_btn_discuss"
+              onclick="openDemoModal('Client Growth Discussion')">
+              <span class="btn_play_icon">►</span>
+              <span>Discuss Your Brand's Growth</span>
+            </button>
+            <button type="button" class="button_primary feedback_btn_about" onclick="openAboutMenu()">
+              <span>About Us</span>
+              <span class="btn_arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OUR PROCESS PREVIEW SECTION ==================== -->
+    <section class="section-spacing process_preview_section" id="process">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section-header" style="max-width: 820px; margin: 0 auto 3rem; text-align: center;">
+          <div class="ai-pill-badge">
+            <span class="pulse-dot"></span>
+            <span>OUR WORKING METHODOLOGY</span>
+          </div>
+          <h2 class="h2" style="margin-top: 1rem; margin-bottom: 1rem;">
+            How We Turn Ideas Into <span class="highlight-blue text-ai-gradient">Digital Growth.</span>
+          </h2>
+          <p class="body-md text-dim" style="font-size: 1.05rem; line-height: 1.65; color: rgba(250, 250, 250, 0.75);">
+            Every successful digital project starts with a clear process. We combine business understanding, strategic
+            planning and creative execution to build meaningful digital experiences.
+          </p>
+        </div>
+
+        <!-- Three Process Preview Cards -->
+        <div class="process_preview_grid">
+
+          <!-- CARD 01 -->
+          <div class="process_preview_card">
+            <div class="process_preview_card_top">
+              <span class="process_preview_category">DISCOVERY &amp; RESEARCH</span>
+              <span class="process_preview_number">01</span>
+            </div>
+            <h3 class="process_preview_title">First, We Understand Your Business.</h3>
+            <p class="process_preview_desc">
+              We start by learning about your business, your audience, your goals and the challenges you face.
+              Understanding your market and opportunities helps us establish the right direction before beginning any
+              creative work.
+            </p>
+            <div class="process_preview_activities">
+              <span class="process_activities_title">Key Activities</span>
+              <ul class="process_activities_list">
+                <li>Business Understanding</li>
+                <li>Target Audience Research</li>
+                <li>Competitor Analysis</li>
+                <li>Goal Identification</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CARD 02 -->
+          <div class="process_preview_card">
+            <div class="process_preview_card_top">
+              <span class="process_preview_category">STRATEGY &amp; PLANNING</span>
+              <span class="process_preview_number">02</span>
+            </div>
+            <h3 class="process_preview_title">Clarity Before Creativity.</h3>
+            <p class="process_preview_desc">
+              We turn research into a structured direction for your brand. From marketing strategy and platform
+              selection to content planning and creative direction, every decision has a clear purpose.
+            </p>
+            <div class="process_preview_activities">
+              <span class="process_activities_title">Key Activities</span>
+              <ul class="process_activities_list">
+                <li>Marketing Strategy</li>
+                <li>Platform Selection</li>
+                <li>Content Planning</li>
+                <li>Creative Direction</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CARD 03 -->
+          <div class="process_preview_card">
+            <div class="process_preview_card_top">
+              <span class="process_preview_category">CREATIVE EXECUTION</span>
+              <span class="process_preview_number">03</span>
+            </div>
+            <h3 class="process_preview_title">Turning Ideas Into Visual Experiences.</h3>
+            <p class="process_preview_desc">
+              We transform planned strategies into meaningful digital experiences through graphic design, branding,
+              social media content, video editing, website development and digital marketing creatives.
+            </p>
+            <div class="process_preview_activities">
+              <span class="process_activities_title">Key Activities</span>
+              <ul class="process_activities_list">
+                <li>Graphic Designing</li>
+                <li>Branding &amp; Visual Identity</li>
+                <li>Social Media Creatives</li>
+                <li>Video Editing</li>
+                <li>Website Development</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Main CTA Button -->
+        <div class="services_explore_all_wrap">
+          <a href="process.html" class="button_primary is-large">
+            <span>Explore All Processes</span>
+            <span class="btn_arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6 CORE SERVICES GRID ==================== -->
+    <section class="section-spacing" id="services">
+      <div class="container">
+
+        <div class="services_header_row">
+          <div>
+            <div class="ai-pill-badge">Full-Spectrum Growth</div>
+            <h2 class="h2">Our <span class="highlight-blue">Services</span>
+            </h2>
+          </div>
+          <a href="services/index.html" class="button_secondary">
+            <span>Explore All Solutions</span>
+            <span class="curvy-line">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="services_grid_3">
+
+          <!-- 1. Graphic Designing -->
+          <div class="service_card" id="service-graphic">
+            <div class="service_card_placeholder_white">
+              <img src="assets/images/service-graphic-designing.jpg" alt="Graphic Designing - Things of Kaushal"
+                loading="lazy" width="600" height="360">
+            </div>
+            <div class="service_card_body">
+              <h3 class="h5">Graphic Designing</h3>
+              <p class="service_desc">Memorable visual identities, custom packaging, 3D brand assets, and high-impact
+                marketing collateral engineered to command market authority.</p>
+              <a href="services/graphic-designing/index.html" class="service_explore_btn">
+                <span>Explore Service</span>
+                <span class="btn_arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. Performance Ads -->
+          <div class="service_card" id="service-ads">
+            <div class="service_card_placeholder_white">
+              <img src="assets/images/service-performance-ads.jpg" alt="Performance Ads - Things of Kaushal"
+                loading="lazy" width="600" height="360">
+            </div>
+            <div class="service_card_body">
+              <h3 class="h5">Performance Ads</h3>
+              <p class="service_desc">Data-backed paid ad funnels across Meta and Google Search engineered to slash
+                customer acquisition costs and amplify ROAS.</p>
+              <a href="services/performance-ads/index.html" class="service_explore_btn">
+                <span>Explore Service</span>
+                <span class="btn_arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3. Social Media Marketing -->
+          <div class="service_card" id="service-social">
+            <div class="service_card_placeholder_white">
+              <img src="assets/images/service-social-media.jpg" alt="Social Media Marketing - Things of Kaushal"
+                loading="lazy" width="600" height="360">
+            </div>
+            <div class="service_card_body">
+              <h3 class="h5">Social Media Marketing</h3>
+              <p class="service_desc">End-to-end viral reels, audience engagement algorithms, and multichannel
+                storytelling across Instagram, LinkedIn, and YouTube.</p>
+              <a href="services/social-media-marketing/index.html" class="service_explore_btn">
+                <span>Explore Service</span>
+                <span class="btn_arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Prominent Explore All Services Button Directly Centered Below Second Card -->
+        <div class="services_explore_all_wrap">
+          <a href="services/index.html" class="button_primary is-large">
+            <span>Explore All Services</span>
+            <span class="btn_arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE SOLUTIONS GRID ==================== -->
+    <section class="section-spacing">
+      <div class="container">
+        <div class="solutions_grid">
+
+          <div class="section_title_tile">
+            <h2 class="h2">More Ways to<span class="highlight-blue">Grow your business</span></h2>
+          </div>
+
+          <!-- Interactive Card: Digital Growth Strategy -->
+          <div class="sol_tile_card" onclick="openDemoModal('Digital Growth Strategy')">
+            <div>
+              <h3 class="h5">Digital Growth Strategy</h3>
+              <p>We create a clear digital plan to help your business reach the right people and grow online.</p>
+            </div>
+            <div class="tile_action_link">
+              <span>Learn more</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Card 1 -->
+          <div class="sol_tile_card" onclick="openDemoModal('E-Commerce Scaling')">
+            <div>
+              <h3 class="h5">Online Scaling</h3>
+              <p>We help businesses grow online through websites, digital marketing, and online sales.</p>
+            </div>
+            <div class="tile_action_link">
+              <span>Learn more</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Card 2 -->
+          <div class="sol_tile_card" onclick="openDemoModal('Brand Authority')">
+            <div>
+              <h3 class="h5">Offline Scaling</h3>
+              <p>We help local businesses reach more customers through better branding and marketing.
+              </p>
+            </div>
+            <div class="tile_action_link">
+              <span>Learn more</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Card 3 -->
+          <div class="sol_tile_card" onclick="openDemoModal('High-Ticket Lead Funnels')">
+            <div>
+              <h3 class="h5">Brand Building</h3>
+              <p>We help your business build a strong identity with attractive designs and clear messages.</p>
+            </div>
+            <div class="tile_action_link">
+              <span>Learn more</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Card 4 -->
+          <div class="sol_tile_card" onclick="openDemoModal('Video-First Retention')">
+            <div>
+              <h3 class="h5">Lead Generation</h3>
+              <p>We help your business get more customer inquiries through online ads and marketing campaigns.
+            </div>
+            <div class="tile_action_link">
+              <span>Learn more</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Card 5 -->
+          <div class="sol_tile_card" onclick="openDemoModal('Modern Rebranding')">
+            <div>
+              <h3 class="h5">Video & Content Marketing</h3>
+              <p>We create videos and useful content to promote your business and attract more people.</p>
+            </div>
+            <div class="tile_action_link">
+              <span>Learn more</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER STORIES AUTO-TABS ==================== -->
+    <section class="section-spacing" id="reviews">
+      <div class="container">
+
+        <div class="services_header_row">
+          <div>
+            <div class="ai-pill-badge">Client Case Studies</div>
+            <h2 class="h2">Hear from our clients</h2>
+            <p class="body-sm" style="margin-top: 0.5rem;">Clearly identified sample reviews and demonstration case
+              studies representing client partnerships.</p>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button type="button" class="button_secondary" onclick="openDemoModal('Client Testimonials')">
+              <span>Schedule a Strategy Call</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Arrows -->
+            <div class="at_arrows-holder">
+              <button class="at_nav-arrow" id="tab-prev" aria-label="Previous story">
+                <svg width="8" height="14" viewBox="0 0 8 14" fill="none">
+                  <path d="M6.75 12.75L0.75 6.75L6.75 0.75" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="at_nav-arrow" id="tab-next" aria-label="Next story">
+                <svg width="8" height="14" viewBox="0 0 8 14" fill="none">
+                  <path d="M1.25 1.25L7.25 7.25L1.25 13.25" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="at_tabs">
+          <!-- Tab Navigation with Progress Bars -->
+          <div class="at_tabs_nav_wrapper">
+            <div class="at_tabs-menu">
+              <button class="at_link active" data-tab="0">
+                <span class="client_tab_name">CA Satyajeet Maheshwari</span>
+                <div class="atl_progress-bar">
+                  <div class="atl_progress-fill"></div>
+                </div>
+              </button>
+              <button class="at_link" data-tab="1">
+                <span class="client_tab_name">Kaushal Tuition Classes</span>
+                <div class="atl_progress-bar">
+                  <div class="atl_progress-fill"></div>
+                </div>
+              </button>
+              <button class="at_link" data-tab="2">
+                <span class="client_tab_name">Handicraft Items by Meenal</span>
+                <div class="atl_progress-bar">
+                  <div class="atl_progress-fill"></div>
+                </div>
+              </button>
+              <button class="at_link" data-tab="3">
+                <span class="client_tab_name">Shree Ram Mobiles</span>
+                <div class="atl_progress-bar">
+                  <div class="atl_progress-fill"></div>
+                </div>
+              </button>
+              <button class="at_link" data-tab="4">
+                <span class="client_tab_name">Prateek Beauty Parlour</span>
+                <div class="atl_progress-bar">
+                  <div class="atl_progress-fill"></div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Panes -->
+          <div class="at_tabs-content">
+
+            <!-- Pane 1: Rajputana Heritage -->
+            <div class="at_tab-pane active" id="pane-0">
+              <div class="tp_component">
+                <div>
+                  <div class="quote_badge">BUSINESS PRESENTATION • POWERPOINT DESIGN</div>
+                  <h3 class="at_heading">“Created three professional PowerPoint presentations with well-structured
+                    content, clear information flow and visually appealing designs. The presentations effectively
+                    communicated key ideas through organised slides, professional layouts and impactful visual
+                    elements.”</h3>
+                  <div class="tp_bottom">
+                    <div class="tp_signature-wrapper">
+                      <div class="body-1 text-weight-semibold">CA Satyajeet Maheshwari</div>
+                      <div class="body-sm"></div>
+                    </div>
+                    <button type="button" class="button_secondary"
+                      onclick="openDemoModal('Rajputana Heritage Case Study')">
+                      <span>Read Full Story</span>
+                      <span class="curvy-line">
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="tp_image-wrapper">
+                  <img src="assets/images/reviews/ca-satyajeet-maheshwari.webp" alt="CA Satyajeet Maheshwari"
+                    class="review-client-image" width="386" height="391" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 2: Aurora Luxe -->
+            <div class="at_tab-pane" id="pane-1">
+              <div class="tp_component">
+                <div>
+                  <div class="quote_badge">ADVERTISING • CREATIVE DESIGN</div>
+                  <h3 class="at_heading">“Created promotional banner designs and advertising copy for Kaushal Tuition
+                    Classes' Summer Camp. The creative focused on communicating the camp's offerings, attracting parents
+                    and presenting important information in an engaging visual format.”</h3>
+                  <div class="tp_bottom">
+                    <div class="tp_signature-wrapper">
+                      <div class="body-1 text-weight-semibold">Kaushal Tuition Classes</div>
+                      <div class="body-sm">Educational Institution</div>
+                    </div>
+                    <button type="button" class="button_secondary" onclick="openDemoModal('Aurora Luxe Case Study')">
+                      <span>Read Full Story</span>
+                      <span class="curvy-line">
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="tp_image-wrapper">
+                  <img src="assets/images/reviews/02-kaushal-tuition-classes.png"
+                    alt="Kaushal Tuition Classes - Educational Creative & Promotional Banner"
+                    class="review-client-image" width="1024" height="768" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 3: Apex Digital -->
+            <div class="at_tab-pane" id="pane-2">
+              <div class="tp_component">
+                <div>
+                  <div class="quote_badge">PRODUCT ADVERTISING • GRAPHIC DESIGN</div>
+                  <h3 class="at_heading">“Designed promotional advertisements for handmade handicraft products by
+                    Meenal. The creatives focused on highlighting product details, presenting their visual appeal and
+                    creating attractive promotional materials for digital platforms.”</h3>
+                  <div class="tp_bottom">
+                    <div class="tp_signature-wrapper">
+                      <div class="body-1 text-weight-semibold">Handicraft Items by Meenal</div>
+                      <div class="body-sm">Handmade Products Business</div>
+                    </div>
+                    <button type="button" class="button_secondary" onclick="openDemoModal('Apex Digital Case Study')">
+                      <span>Read Full Story</span>
+                      <span class="curvy-line">
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="tp_image-wrapper">
+                  <img src="assets/images/reviews/03-handicraft-by-meenal.png"
+                    alt="Handicraft Items by Meenal - Handmade Products Promotional Advertising"
+                    class="review-client-image" width="1024" height="768" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4: Verve Lifestyle -->
+            <div class="at_tab-pane" id="pane-3">
+              <div class="tp_component">
+                <div>
+                  <div class="quote_badge">RETAIL ADVERTISING • PROMOTIONAL DESIGN</div>
+                  <h3 class="at_heading">“Created a promotional banner for Shree Ram Mobiles to communicate its shop
+                    offerings through an engaging visual design. The creative focused on clear messaging, attractive
+                    presentation and a professional promotional appearance.”</h3>
+                  <div class="tp_bottom">
+                    <div class="tp_signature-wrapper">
+                      <div class="body-1 text-weight-semibold">Shree Ram Mobiles</div>
+                      <div class="body-sm">Mobile Retail Store</div>
+                    </div>
+                    <button type="button" class="button_secondary"
+                      onclick="openDemoModal('Verve Lifestyle Case Study')">
+                      <span>Read Full Story</span>
+                      <span class="curvy-line">
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="tp_image-wrapper">
+                  <img src="assets/images/reviews/04-shree-ram-mobiles.png"
+                    alt="Shree Ram Mobiles - Promotional Advertising & Retail Design" class="review-client-image"
+                    width="1024" height="768" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 5: Skyline Media -->
+            <div class="at_tab-pane" id="pane-4">
+              <div class="tp_component">
+                <div>
+                  <div class="quote_badge">VIDEO EDITING • SOCIAL MEDIA MARKETING</div>
+                  <h3 class="at_heading">“Created a promotional reel for Prateek Beauty Parlour, combining video
+                    editing, visual storytelling, promotional messaging and brand-focused creative elements. The video
+                    was designed to introduce the business and present its services through engaging short-form
+                    content.”</h3>
+                  <div class="tp_bottom">
+                    <div class="tp_signature-wrapper">
+                      <div class="body-1 text-weight-semibold">Prateek Beauty Parlour</div>
+                      <div class="body-sm">Beauty & Salon Business</div>
+                    </div>
+                    <button type="button" class="button_secondary" onclick="openDemoModal('Skyline Media Case Study')">
+                      <span>Read Full Story</span>
+                      <span class="curvy-line">
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="tp_image-wrapper" style="background-color: #0c0b13;">
+                  <img src="assets/images/reviews/05-prateek-beauty-parlour.png"
+                    alt="Prateek Beauty Parlour - Video Editing & Social Media Marketing" class="review-client-image"
+                    width="575" height="471" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CALL TO ACTION BANNER ==================== -->
+    <section class="section-spacing" id="contact">
+      <div class="container">
+        <div class="cta_box">
+          <div class="cta_text_content">
+            <span class="cta_badge">LET'S CONNECT</span>
+            <h2 class="h2 cta_heading">Let's Make Smarter Decisions Together?</h2>
+            <p class="cta_subtext">Every Business Deserves Smarter Decisions.</p>
+          </div>
+          <div class="cta_button_wrapper">
+            <button type="button" class="button_primary is-large" onclick="openDemoModal('Bottom CTA')">
+              <span>Schedule a Demo</span>
+              <span class="curvy-line">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                  <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+            <a href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20digital%20marketing%20and%20creative%20services."
+              target="_blank" rel="noopener noreferrer" class="button_whatsapp"
+              aria-label="Contact Things of Kaushal on WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.55 20.16 9.09 19.76 7.82 19.01L7.52 18.83L4.4 19.65L5.23 16.61L5.03 16.29C4.2 14.98 3.76 13.47 3.76 11.91C3.76 7.35 7.48 3.63 12.04 3.63C14.25 3.63 16.33 4.49 17.89 6.06C19.46 7.62 20.32 9.7 20.32 11.92C20.32 16.47 16.6 20.16 12.04 20.16ZM16.58 14.39C16.33 14.26 15.11 13.66 14.88 13.58C14.65 13.5 14.49 13.46 14.32 13.7C14.16 13.95 13.69 14.5 13.54 14.67C13.4 14.83 13.25 14.85 13 14.73C12.75 14.61 11.94 14.34 10.99 13.49C10.25 12.83 9.75 12.01 9.61 11.76C9.46 11.51 9.59 11.38 9.72 11.25C9.83 11.14 9.97 10.96 10.09 10.82C10.22 10.67 10.26 10.57 10.34 10.41C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.77 8.65 9.57 8.15C9.37 7.67 9.17 7.73 9.02 7.72L8.55 7.71C8.38 7.71 8.12 7.77 7.89 8.02C7.67 8.27 7.03 8.87 7.03 10.08C7.03 11.29 7.91 12.46 8.03 12.62C8.16 12.79 9.77 15.27 12.23 16.33C12.82 16.58 13.27 16.73 13.63 16.85C14.22 17.03 14.76 17.01 15.18 16.94C15.66 16.87 16.64 16.34 16.85 15.76C17.05 15.18 17.05 14.69 16.99 14.59C16.93 14.49 16.76 14.43 16.58 14.39Z" />
+              </svg>
+              <span>WhatsApp Us</span>
+            </a>
+            <a href="tel:+918949681812" class="button_secondary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer_component">
+    <div class="container">
+      <div class="footer_columns_grid">
+
+        <!-- Column 1: Brand Identity -->
+        <div class="footer_col_brand">
+          <a href="#hero" class="footer_logo_link" aria-label="Things of Kaushal Home">
+            <img src="assets/images/tok-logo.png" alt="Things of Kaushal" class="footer_logo_img" width="54" height="48"
+              loading="lazy">
+          </a>
+          <div class="footer_brand_name">Things of Kaushal</div>
+          <div class="footer_tagline">Every Business Deserves Smarter Decisions.</div>
+          <div class="footer_social_icons">
+            <a href="https://www.instagram.com/thingsofkaushal/?hl=en" target="_blank" rel="noopener noreferrer"
+              class="footer_social_btn is-instagram" aria-label="Follow Things of Kaushal on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20digital%20marketing%20and%20creative%20services."
+              target="_blank" rel="noopener noreferrer" class="footer_social_btn is-whatsapp"
+              aria-label="Chat with Things of Kaushal on WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.55 20.16 9.09 19.76 7.82 19.01L7.52 18.83L4.4 19.65L5.23 16.61L5.03 16.29C4.2 14.98 3.76 13.47 3.76 11.91C3.76 7.35 7.48 3.63 12.04 3.63C14.25 3.63 16.33 4.49 17.89 6.06C19.46 7.62 20.32 9.7 20.32 11.92C20.32 16.47 16.6 20.16 12.04 20.16ZM16.58 14.39C16.33 14.26 15.11 13.66 14.88 13.58C14.65 13.5 14.49 13.46 14.32 13.7C14.16 13.95 13.69 14.5 13.54 14.67C13.4 14.83 13.25 14.85 13 14.73C12.75 14.61 11.94 14.34 10.99 13.49C10.25 12.83 9.75 12.01 9.61 11.76C9.46 11.51 9.59 11.38 9.72 11.25C9.83 11.14 9.97 10.96 10.09 10.82C10.22 10.67 10.26 10.57 10.34 10.41C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.77 8.65 9.57 8.15C9.37 7.67 9.17 7.73 9.02 7.72L8.55 7.71C8.38 7.71 8.12 7.77 7.89 8.02C7.67 8.27 7.03 8.87 7.03 10.08C7.03 11.29 7.91 12.46 8.03 12.62C8.16 12.79 9.77 15.27 12.23 16.33C12.82 16.58 13.27 16.73 13.63 16.85C14.22 17.03 14.76 17.01 15.18 16.94C15.66 16.87 16.64 16.34 16.85 15.76C17.05 15.18 17.05 14.69 16.99 14.59C16.93 14.49 16.76 14.43 16.58 14.39Z" />
+              </svg>
+            </a>
+            <a href="mailto:thingsofkaushal@gmail.com" class="footer_social_btn is-email"
+              aria-label="Send email to Things of Kaushal">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="footer_col_nav">
+          <div class="footer_col_title">NAVIGATION</div>
+          <ul class="footer_links_list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="services/index.html">All Services</a></li>
+            <li><a href="#reviews">Customer Reviews</a></li>
+            <li><a href="contact/index.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services -->
+        <div class="footer_col_services">
+          <div class="footer_col_title">SERVICES</div>
+          <ul class="footer_links_list">
+            <li><a href="services/graphic-designing/index.html">Graphic Designing</a></li>
+            <li><a href="services/social-media-marketing/index.html">Social Media Marketing</a></li>
+            <li><a href="services/performance-ads/index.html">Performance Ads</a></li>
+            <li><a href="services/content-marketing/index.html">Content Marketing</a></li>
+            <li><a href="services/web-development/index.html">Web Development</a></li>
+            <li><a href="services/video-editing/index.html">Video Editing & Motion Graphics</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Location -->
+        <div class="footer_col_contact">
+          <div class="footer_col_title">CONTACT & LOCATION</div>
+          <div class="footer_contact_block">
+            <div class="footer_biz_name">Things of Kaushal</div>
+            <p class="footer_contact_line"><span class="footer_contact_label">Email:</span> <a
+                href="mailto:thingsofkaushal@gmail.com" class="footer_link_blue">thingsofkaushal@gmail.com</a></p>
+            <p class="footer_contact_line"><span class="footer_contact_label">WhatsApp:</span> <a
+                href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20digital%20marketing%20and%20creative%20services."
+                target="_blank" rel="noopener noreferrer" class="footer_link_green">+91 89496 81812</a></p>
+            <p class="footer_contact_line"><span class="footer_contact_label">Location:</span> Udaipur, Rajasthan, India
+            </p>
+            <p class="footer_hours_line">Hours: Mon – Sat, 9:30 AM – 7:00 PM IST</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="footer_bottom_row">
+        <p class="footer_copyright">&copy; 2026 Things of Kaushal. All rights reserved. Built with AI-First
+          Architecture.</p>
+        <div class="footer_legal_links">
+          <a href="legal.html#privacy">Privacy Policy</a>
+          <a href="legal.html#terms">Terms of Service</a>
+          <a href="legal.html#cookies">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- ==================== SCHEDULE A DEMO MODAL DIALOG (AI POPUP) ==================== -->
+  <div class="demo_modal_backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="demo_modal_dialog">
+      <button class="modal_close_btn" onclick="closeDemoModal()" aria-label="Close modal" type="button">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="2" x2="12" y2="12"></line>
+          <line x1="12" y1="2" x2="2" y2="12"></line>
+        </svg>
+      </button>
+
+      <div class="modal_header">
+        <span class="badge_modal">Things of Kaushal • Strategic Demo</span>
+        <h3 class="h3 modal_title">Schedule a Strategic Demo</h3>
+        <p class="modal_sub">Discover how creative design and smarter digital decisions can elevate your brand.</p>
+      </div>
+
+      <!-- Gravity Forms Style Validation Summary -->
+      <div class="form_validation_summary" id="form-val-summary" role="alert" style="display: none;"></div>
+
+      <form class="demo_modal_form" id="demo-form" onsubmit="handleDemoSubmit(event)" novalidate>
+        <div class="form_group">
+          <label for="client-name">Your Full Name <span class="required_star" style="color: #ef4444;">*</span></label>
+          <input type="text" id="client-name" name="name" required placeholder="e.g. Kaushal Sharma"
+            autocomplete="name">
+          <span class="form-error-msg" id="error-client-name" role="alert" style="display: none;"></span>
+        </div>
+
+        <div class="form_row">
+          <div class="form_group">
+            <label for="client-email">Email Address <span class="required_star" style="color: #ef4444;">*</span></label>
+            <input type="email" id="client-email" name="email" required placeholder="name@company.com"
+              autocomplete="email">
+            <span class="form-error-msg" id="error-client-email" role="alert" style="display: none;"></span>
+          </div>
+          <div class="form_group">
+            <label for="client-phone">Phone Number <span class="required_star" style="color: #ef4444;">*</span></label>
+            <input type="tel" id="client-phone" name="phone" required placeholder="e.g. 9876543210" inputmode="numeric"
+              autocomplete="tel">
+            <span class="form-error-msg" id="error-client-phone" role="alert" style="display: none;"></span>
+          </div>
+        </div>
+
+        <div class="form_group">
+          <label for="service-interest">Service of Interest <span class="required_star"
+              style="color: #ef4444;">*</span></label>
+          <select id="service-interest" name="service" required>
+            <option value="" disabled selected>Select a Service</option>
+            <option value="All Services">All Digital Marketing &amp; Creative Services</option>
+            <option value="Graphic Designing">Graphic Designing &amp; Branding</option>
+            <option value="Social Media Marketing">Social Media Marketing &amp; Viral Content</option>
+            <option value="Performance Ads">Performance Ads (Google &amp; Meta)</option>
+            <option value="Content Marketing">Content Marketing &amp; SEO Intelligence</option>
+            <option value="Web Development">Web Development &amp; High-Speed Apps</option>
+            <option value="Video Editing">Video Editing &amp; 3D Motion Graphics</option>
+          </select>
+          <span class="form-error-msg" id="error-service-interest" role="alert" style="display: none;"></span>
+        </div>
+
+        <div class="form_group">
+          <label for="client-message">Tell us about your business goals</label>
+          <textarea id="client-message" name="message" rows="3"
+            placeholder="Briefly describe what you'd like to achieve..."></textarea>
+        </div>
+
+        <button type="submit" class="button_primary w-full">
+          <span>Confirm Demo Request</span>
+          <span class="curvy-line">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+              <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </form>
+
+      <!-- Verified Success State -->
+      <div class="modal_success_state" id="modal-success" style="display: none;">
+        <div class="success_icon">✓</div>
+        <h4>Request Received!</h4>
+        <p>Thank you. Our team from <strong>Things of Kaushal (Udaipur, Rajasthan)</strong> will review your request and
+          contact you directly via email at <strong>thingsofkaushal@gmail.com</strong> within 24 hours.</p>
+        <button type="button" class="button_secondary" style="margin-top: 1.5rem;" onclick="closeDemoModal()">Close
+          Window</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <aside class="floating_whatsapp_wrapper" aria-label="WhatsApp Contact">
+    <a href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20digital%20marketing%20and%20creative%20services."
+      class="floating_whatsapp_btn" target="_blank" rel="noopener noreferrer"
+      aria-label="Chat with Things of Kaushal on WhatsApp">
+      <span class="whatsapp_tooltip">Chat with us</span>
+      <span class="whatsapp_pulse_ring" aria-hidden="true"></span>
+      <svg class="whatsapp_icon" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.55 20.16 9.09 19.76 7.82 19.01L7.52 18.83L4.4 19.65L5.23 16.61L5.03 16.29C4.2 14.98 3.76 13.47 3.76 11.91C3.76 7.35 7.48 3.63 12.04 3.63C14.25 3.63 16.33 4.49 17.89 6.06C19.46 7.62 20.32 9.7 20.32 11.92C20.32 16.47 16.6 20.16 12.04 20.16ZM16.58 14.39C16.33 14.26 15.11 13.66 14.88 13.58C14.65 13.5 14.49 13.46 14.32 13.7C14.16 13.95 13.69 14.5 13.54 14.67C13.4 14.83 13.25 14.85 13 14.73C12.75 14.61 11.94 14.34 10.99 13.49C10.25 12.83 9.75 12.01 9.61 11.76C9.46 11.51 9.59 11.38 9.72 11.25C9.83 11.14 9.97 10.96 10.09 10.82C10.22 10.67 10.26 10.57 10.34 10.41C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.77 8.65 9.57 8.15C9.37 7.67 9.17 7.73 9.02 7.72L8.55 7.71C8.38 7.71 8.12 7.77 7.89 8.02C7.67 8.27 7.03 8.87 7.03 10.08C7.03 11.29 7.91 12.46 8.03 12.62C8.16 12.79 9.77 15.27 12.23 16.33C12.82 16.58 13.27 16.73 13.63 16.85C14.22 17.03 14.76 17.01 15.18 16.94C15.66 16.87 16.64 16.34 16.85 15.76C17.05 15.18 17.05 14.69 16.99 14.59C16.93 14.49 16.76 14.43 16.58 14.39Z" />
+      </svg>
+    </a>
+  </aside>
+
+  <!-- External Modular JavaScript -->
+  <script src="main.js" defer></script>
+</body>
+
+</html>
