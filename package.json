@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Things of Kaushal — Creative Marketing & Strategic Digital Agency Website",
   "scripts": {
-    "start": "npx serve -l 3000 .",
-    "dev": "npx serve -l 3000 ."
+    "start": "serve -l 3000 --no-port-switching .",
+    "dev": "serve -l 3000 --no-port-switching ."
   },
   "keywords": [
     "creative-agency",
@@ -13,5 +13,8 @@
     "things-of-kaushal"
   ],
   "author": "Things of Kaushal",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
 }

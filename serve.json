@@ -1,0 +1,24 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "directoryListing": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/about/our-story", "destination": "/about/our-story/index.html" },
+    { "source": "/about/why-choose-us", "destination": "/about/why-choose-us/index.html" },
+    { "source": "/about/our-creative-philosophy", "destination": "/about/our-creative-philosophy/index.html" },
+    { "source": "/about/our-approach", "destination": "/about/our-approach/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/services/graphic-designing", "destination": "/services/graphic-designing/index.html" },
+    { "source": "/services/social-media-marketing", "destination": "/services/social-media-marketing/index.html" },
+    { "source": "/services/performance-ads", "destination": "/services/performance-ads/index.html" },
+    { "source": "/services/content-marketing", "destination": "/services/content-marketing/index.html" },
+    { "source": "/services/web-development", "destination": "/services/web-development/index.html" },
+    { "source": "/services/video-editing", "destination": "/services/video-editing/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" }
+  ],
+  "redirects": [
+    { "source": "/process", "destination": "/process.html" },
+    { "source": "/legal", "destination": "/legal.html" }
+  ]
+}
