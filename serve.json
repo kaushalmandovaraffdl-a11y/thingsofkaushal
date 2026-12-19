@@ -15,7 +15,9 @@
     { "source": "/services/content-marketing", "destination": "/services/content-marketing/index.html" },
     { "source": "/services/web-development", "destination": "/services/web-development/index.html" },
     { "source": "/services/video-editing", "destination": "/services/video-editing/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" }
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/landing-page", "destination": "/landing-page/index.html" },
+    { "source": "/landing-page/", "destination": "/landing-page/index.html" }
   ],
   "redirects": [
     { "source": "/process", "destination": "/process.html" },

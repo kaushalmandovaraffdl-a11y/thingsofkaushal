@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initFormValidation();
   initScrollAnimations();
   initMagneticButtons();
+  initInstagramFeed();
+  initLandingPageInteractions();
   initPageTransitions();
 });
 
@@ -1194,11 +1196,77 @@ function initMoneyPlaneCursor() {
   `;
   document.body.appendChild(cursor);
 
+  // 2B. Lightweight Digital Wave Particle Canvas (Pointer + Motion Enabled Only)
+  let waveCanvas = null;
+  let waveCtx = null;
+  const particles = [];
+  const MAX_PARTICLES = 120;
+
+  if (!prefersReducedMotion) {
+    waveCanvas = document.createElement('canvas');
+    waveCanvas.id = 'tok-cursor-wave';
+    waveCanvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(waveCanvas);
+    waveCtx = waveCanvas.getContext('2d');
+
+    const resizeWaveCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      waveCanvas.width = Math.floor(window.innerWidth * dpr);
+      waveCanvas.height = Math.floor(window.innerHeight * dpr);
+      waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeWaveCanvas();
+    window.addEventListener('resize', resizeWaveCanvas, { passive: true });
+  }
+
   // 3. Mouse Tracking & State Management
   let mouseX = -100;
   let mouseY = -100;
   let targetX = -100;
   let targetY = -100;
+  let prevEmitX = -100;
+  let prevEmitY = -100;
+  let wavePhase = 0;
+
+  function spawnWaveParticles(x, y, vx, vy, speed) {
+    if (!waveCtx || document.hidden || document.body.classList.contains('tok-loader-active')) return;
+    const len = Math.hypot(vx, vy) || 1;
+    const dirX = vx / len;
+    const dirY = vy / len;
+    // Perpendicular vector for flowing wave oscillation
+    const perpX = -dirY;
+    const perpY = dirX;
+
+    // Emit from rear/tail behind the cursor tip (+16px, +18px offset for 52deg plane tail)
+    const tailX = x + 14;
+    const tailY = y + 17;
+
+    const count = speed > 16 ? 4 : speed > 7 ? 3 : 2;
+    for (let i = 0; i < count; i++) {
+      if (particles.length >= MAX_PARTICLES) {
+        particles.shift();
+      }
+      wavePhase += 0.48;
+      // Layered ribbon offsets create a textured multi-strand digital wave
+      const strand = (i % 3) - 1;
+      const spread = strand * 3.4 + (Math.random() - 0.5) * 2.2;
+      const isHighlight = Math.random() < 0.24;
+      particles.push({
+        x: tailX - dirX * (i * 2.4) + perpX * spread,
+        y: tailY - dirY * (i * 2.4) + perpY * spread,
+        vx: -dirX * (0.45 + Math.random() * 0.65),
+        vy: -dirY * (0.45 + Math.random() * 0.65),
+        perpX,
+        perpY,
+        phase: wavePhase + strand * 0.55 + i * 0.25,
+        amp: 0.55 + Math.random() * 0.7,
+        radius: isHighlight ? 1.65 : 1.3 + Math.random() * 1.0,
+        life: 0,
+        maxLife: 56 + Math.random() * 24,
+        highlight: isHighlight
+      });
+    }
+  }
 
   // Track Mouse Position
   window.addEventListener('mousemove', (e) => {
@@ -1209,6 +1277,18 @@ function initMoneyPlaneCursor() {
       cursor.classList.add('is-visible');
       mouseX = targetX;
       mouseY = targetY;
+      prevEmitX = targetX;
+      prevEmitY = targetY;
+      return;
+    }
+
+    const dx = targetX - prevEmitX;
+    const dy = targetY - prevEmitY;
+    const dist = Math.hypot(dx, dy);
+    if (dist >= 2.2) {
+      spawnWaveParticles(targetX, targetY, dx, dy, dist);
+      prevEmitX = targetX;
+      prevEmitY = targetY;
     }
   }, { passive: true });
 
@@ -1239,7 +1319,7 @@ function initMoneyPlaneCursor() {
     cursor.classList.remove('is-clicking');
   });
 
-  // 4. Smooth Cursor Animation Loop (requestAnimationFrame)
+  // 4. Smooth Cursor & Digital Wave Animation Loop (requestAnimationFrame)
   function animate() {
     requestAnimationFrame(animate);
 
@@ -1249,8 +1329,36 @@ function initMoneyPlaneCursor() {
     mouseX += (targetX - mouseX) * 0.65;
     mouseY += (targetY - mouseY) * 0.65;
 
-    // Hotspot aligned at the sharp tip of the nose
-    cursor.style.transform = `translate3d(${mouseX - 6}px, ${mouseY - 18}px, 0)`;
+    // Hotspot aligned at the sharp tip of the 52deg pointing plane (~10px, ~7px inside 40x40 box)
+    cursor.style.transform = `translate3d(${mouseX - 10}px, ${mouseY - 7}px, 0)`;
+
+    // Render & update Digital Wave particles
+    if (waveCtx) {
+      waveCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life++;
+        if (p.life >= p.maxLife) {
+          particles.splice(i, 1);
+          continue;
+        }
+        const progress = p.life / p.maxLife;
+        const alpha = (1 - progress) * (1 - progress * 0.5) * 0.92;
+        const waveOffset = Math.sin(p.phase + p.life * 0.24) * p.amp;
+        p.x += p.vx + p.perpX * waveOffset;
+        p.y += p.vy + p.perpY * waveOffset;
+
+        waveCtx.save();
+        waveCtx.globalAlpha = alpha;
+        waveCtx.shadowBlur = p.highlight ? 9 : 12;
+        waveCtx.shadowColor = p.highlight ? 'rgba(250, 250, 250, 0.9)' : 'rgba(104, 198, 71, 0.95)';
+        waveCtx.fillStyle = p.highlight ? '#FAFAFA' : '#56A839';
+        waveCtx.beginPath();
+        waveCtx.arc(p.x, p.y, p.radius * (1 - progress * 0.35), 0, Math.PI * 2);
+        waveCtx.fill();
+        waveCtx.restore();
+      }
+    }
   }
 
   requestAnimationFrame(animate);
@@ -1869,5 +1977,227 @@ function initPageTransitions() {
 
 window.initScrollAnimations = initScrollAnimations;
 window.initMagneticButtons = initMagneticButtons;
+window.initInstagramFeed = initInstagramFeed;
 window.initPageTransitions = initPageTransitions;
+
+/* ==========================================================================
+   12. INTERACTIVE INSTAGRAM FEED MARQUEE & POST PREVIEW MODAL
+   ========================================================================== */
+function initInstagramFeed() {
+  const track = document.getElementById('ig-marquee-track');
+  const modal = document.getElementById('ig-post-modal');
+  if (!track || !modal) return;
+
+  const modalImg = document.getElementById('ig-modal-img');
+  const modalCaption = document.getElementById('ig-modal-caption');
+  const modalDate = document.getElementById('ig-modal-date');
+  const modalLink = document.getElementById('ig-modal-link');
+  const closeBtn = document.getElementById('ig-modal-close');
+
+  const IG_POSTS = [
+    {
+      image: 'assets/images/instagram/post-1.jpg',
+      alt: 'ThingsOfKaushal — Your Vision x Our Strategy Duo',
+      url: 'https://www.instagram.com/p/DdczVP8E8Md/?hl=en',
+      date: '',
+      caption: `Feeling the buzz about the ultimate Duo? ✨
+It’s true — the right combination can change everything. 🚀
+Your Vision × Our Strategy. 💡
+A partnership where ideas meet direction, and ambition meets execution. 🤝
+Because when the right two come together,
+Same Goals. Greater Results.
+Let’s build something incredible together.
+
+#ThingsOfKaushal
+#Duo
+#MarketingStrategy
+#DigitalMarketing
+#BrandStrategy
+#GrowthMarketing`
+    },
+    {
+      image: 'assets/images/instagram/post-2.jpg',
+      alt: 'ThingsOfKaushal — Happy Ganesh Chaturthi Creative',
+      url: 'https://www.instagram.com/p/DdQnZtlEyGI/?hl=en',
+      date: '',
+      caption: `🪔 This Ganesh Chaturthi, let every obstacle become an opportunity.
+
+May Lord Ganesha remove the barriers standing between your ideas and success, and guide your business towards smarter strategies, stronger growth and better opportunities.
+
+At ThingsOfKaushal, we believe that every business deserves smarter decisions.
+
+🌱 Think smarter. Create better. Grow stronger.
+
+Wishing you and your family a blessed & prosperous Ganesh Chaturthi! 🙏
+
+#GaneshChaturthi
+#ThingsOfKaushal
+#BusinessGrowth
+#DigitalMarketing
+#MarketingStrategy
+#SmartDecisions
+#BrandGrowth`
+    },
+    {
+      image: 'assets/images/instagram/post-3.jpg',
+      alt: 'ThingsOfKaushal — Happy Janmashtami Creative',
+      url: 'https://www.instagram.com/p/Dc3YYpKEyoS/?hl=en',
+      date: '',
+      caption: `Every great victory begins with a meaningful idea. 🦚
+
+Krishna taught the world that wisdom, focus, and strategy can turn challenges into opportunities — a lesson that continues to inspire us today.
+
+At ThingsOfKaushal , we believe in turning ideas into meaningful digital growth.
+
+Every Business Deserves Smarter Decisions
+
+Happy Janmashtami! 💙
+May this festival bring wisdom, positivity, and new possibilities.`
+    },
+    {
+      image: 'assets/images/instagram/post-4.jpg',
+      alt: 'ThingsOfKaushal — Brand Identity Typography Post',
+      url: 'https://www.instagram.com/p/DcBOdhQE3Ma/?hl=en',
+      date: '',
+      caption: `New look, new vibe, same vision — bringing into the funky zone. ✨
+#ThingsOfKaushal #Typography #Branding #Design`
+    }
+  ];
+
+  function renderCaptionWithHashtags(text) {
+    modalCaption.textContent = '';
+    const parts = text.split(/(#[A-Za-z0-9_]+)/g);
+    parts.forEach(part => {
+      if (part.startsWith('#')) {
+        const span = document.createElement('span');
+        span.className = 'ig_modal_hashtag';
+        span.textContent = part;
+        modalCaption.appendChild(span);
+      } else {
+        modalCaption.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function openPostModal(index, imageOverride) {
+    const post = IG_POSTS[index];
+    if (!post) return;
+
+    track.classList.add('is-paused');
+    modalImg.src = imageOverride || post.image;
+    modalImg.alt = post.alt;
+    modalLink.href = post.url;
+
+    if (post.date) {
+      modalDate.textContent = post.date;
+      modalDate.style.display = 'block';
+    } else {
+      modalDate.style.display = 'none';
+    }
+
+    renderCaptionWithHashtags(post.caption);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closePostModal() {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    track.classList.remove('is-paused');
+  }
+
+  track.addEventListener('click', (e) => {
+    const card = e.target.closest('.ig_card');
+    if (!card) return;
+    const idx = parseInt(card.getAttribute('data-ig-index'), 10);
+    if (!Number.isNaN(idx)) {
+      const cardImg = card.querySelector('img');
+      const imgSrc = cardImg ? cardImg.getAttribute('src') : '';
+      openPostModal(idx, imgSrc);
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closePostModal);
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closePostModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closePostModal();
+    }
+  });
+}
+
+/* ==========================================================================
+   13. STANDALONE LANDING PAGE INTERACTIONS
+   ========================================================================== */
+function initLandingPageInteractions() {
+  if (!document.body.classList.contains('landing-page-body')) return;
+
+  // Smooth scroll for landing page anchor CTAs
+  document.querySelectorAll('.lp_scroll_cta').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetSel = link.getAttribute('data-scroll-target') || link.getAttribute('href');
+      if (!targetSel || !targetSel.startsWith('#')) return;
+      const targetEl = document.querySelector(targetSel);
+      if (!targetEl) return;
+      e.preventDefault();
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Service card CTA -> scroll to enquiry form & pre-select service
+  const serviceSelect = document.getElementById('contact-service');
+  const contactSection = document.getElementById('lp-contact');
+  document.querySelectorAll('.lp_service_select_btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const serviceName = btn.getAttribute('data-service');
+      if (serviceSelect && serviceName) {
+        serviceSelect.value = serviceName;
+        serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const nameInput = document.getElementById('contact-name');
+      if (nameInput) {
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+      }
+    });
+  });
+
+  // FAQ accordion toggle
+  const faqItems = document.querySelectorAll('.lp_faq_item');
+  faqItems.forEach(item => {
+    const trigger = item.querySelector('.lp_faq_trigger');
+    const panel = item.querySelector('.lp_faq_panel');
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+      faqItems.forEach(other => {
+        other.classList.remove('is-open');
+        const otherBtn = other.querySelector('.lp_faq_trigger');
+        const otherPanel = other.querySelector('.lp_faq_panel');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        if (otherPanel) otherPanel.style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+}
 
