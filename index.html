@@ -735,8 +735,8 @@
       </div>
     </section>
 
-    <!-- ==================== 6 CORE SERVICES GRID ==================== -->
-    <section class="section-spacing" id="services">
+    <!-- ==================== 6 CORE SERVICES PLAYING CARDS ==================== -->
+    <section class="section-spacing pc_services_section" id="services">
       <div class="container">
 
         <div class="services_header_row">
@@ -746,7 +746,7 @@
             </h2>
           </div>
           <a href="services/index.html" class="button_secondary">
-            <span>Explore All Solutions</span>
+            <span>Explore Our Services</span>
             <span class="curvy-line">
               <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
                 <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor" stroke-linecap="round"
@@ -757,65 +757,166 @@
           </a>
         </div>
 
-        <div class="services_grid_3">
+        <div class="pc_stage">
+          <!-- Left Side Service Navigation -->
+          <nav class="pc_side_nav pc_side_left" aria-label="Core Services Left">
+            <a href="services/graphic-designing/index.html" class="pc_side_link is-active-service" data-pc-nav="0">
+              <span class="pc_side_num">01</span>
+              <span class="pc_side_name">Graphic Designing</span>
+              <span class="pc_side_arrow">→</span>
+            </a>
+            <a href="services/social-media-marketing/index.html" class="pc_side_link" data-pc-nav="1">
+              <span class="pc_side_num">02</span>
+              <span class="pc_side_name">Social Media Marketing</span>
+              <span class="pc_side_arrow">→</span>
+            </a>
+            <a href="services/performance-ads/index.html" class="pc_side_link" data-pc-nav="2">
+              <span class="pc_side_num">03</span>
+              <span class="pc_side_name">Performance Ads</span>
+              <span class="pc_side_arrow">→</span>
+            </a>
+          </nav>
 
-          <!-- 1. Graphic Designing -->
-          <div class="service_card" id="service-graphic">
-            <div class="service_card_placeholder_white">
-              <img src="assets/images/service-graphic-designing.jpg" alt="Graphic Designing - Things of Kaushal"
-                loading="lazy" width="600" height="360">
+          <!-- Center Interactive Playing Cards Stack -->
+          <div class="pc_deck_wrap">
+            <div class="pc_depth_shadow" aria-hidden="true"></div>
+            <div class="pc_deck" id="services-playing-deck" role="region" aria-label="Interactive Services Playing Cards">
+
+              <!-- 1. Graphic Designing -->
+              <article class="service_card pc_card" id="service-graphic" data-pc-card="0">
+                <div class="service_card_placeholder_white">
+                  <img src="assets/images/service-graphic-designing.jpg" alt="Graphic Designing - Things of Kaushal"
+                    loading="lazy" width="600" height="360" draggable="false">
+                </div>
+                <div class="service_card_body">
+                  <h3 class="h5">Graphic Designing</h3>
+                  <p class="service_desc">Memorable visual identities, custom packaging, 3D brand assets, and high-impact
+                    marketing collateral engineered to command market authority.</p>
+                  <a href="services/graphic-designing/index.html" class="service_explore_btn">
+                    <span>Explore Service</span>
+                    <span class="btn_arrow">→</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- 2. Social Media Marketing -->
+              <article class="service_card pc_card" id="service-social" data-pc-card="1">
+                <div class="service_card_placeholder_white">
+                  <img src="assets/images/service-social-media.jpg" alt="Social Media Marketing - Things of Kaushal"
+                    loading="lazy" width="600" height="360" draggable="false">
+                </div>
+                <div class="service_card_body">
+                  <h3 class="h5">Social Media Marketing</h3>
+                  <p class="service_desc">End-to-end viral reels, audience engagement algorithms, and multichannel
+                    storytelling across Instagram, LinkedIn, and YouTube.</p>
+                  <a href="services/social-media-marketing/index.html" class="service_explore_btn">
+                    <span>Explore Service</span>
+                    <span class="btn_arrow">→</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- 3. Performance Ads -->
+              <article class="service_card pc_card" id="service-ads" data-pc-card="2">
+                <div class="service_card_placeholder_white">
+                  <img src="assets/images/service-performance-ads.jpg" alt="Performance Ads - Things of Kaushal"
+                    loading="lazy" width="600" height="360" draggable="false">
+                </div>
+                <div class="service_card_body">
+                  <h3 class="h5">Performance Ads</h3>
+                  <p class="service_desc">Data-backed paid ad funnels across Meta and Google Search engineered to slash
+                    customer acquisition costs and amplify ROAS.</p>
+                  <a href="services/performance-ads/index.html" class="service_explore_btn">
+                    <span>Explore Service</span>
+                    <span class="btn_arrow">→</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- 4. Content Marketing & SEO -->
+              <article class="service_card pc_card" id="service-content" data-pc-card="3">
+                <div class="service_card_placeholder_white">
+                  <img src="assets/images/service-content-marketing.jpg"
+                    alt="Content Marketing &amp; SEO - Things of Kaushal" loading="lazy" width="600" height="360"
+                    draggable="false">
+                </div>
+                <div class="service_card_body">
+                  <h3 class="h5">Content Marketing &amp; SEO</h3>
+                  <p class="service_desc">Thought leadership, semantic SEO content, automated newsletters, and
+                    conversion-focused copy that ranks #1 and converts qualified leads.</p>
+                  <a href="services/content-marketing/index.html" class="service_explore_btn">
+                    <span>Explore Service</span>
+                    <span class="btn_arrow">→</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- 5. Web Development -->
+              <article class="service_card pc_card" id="service-web" data-pc-card="4">
+                <div class="service_card_placeholder_white">
+                  <img src="assets/images/service-web-development.jpg" alt="Web Development - Things of Kaushal"
+                    loading="lazy" width="600" height="360" draggable="false">
+                </div>
+                <div class="service_card_body">
+                  <h3 class="h5">Web Development</h3>
+                  <p class="service_desc">Bespoke responsive websites, landing pages, and web applications built for
+                    sub-second speeds, smooth animations, and high conversions.</p>
+                  <a href="services/web-development/index.html" class="service_explore_btn">
+                    <span>Explore Service</span>
+                    <span class="btn_arrow">→</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- 6. Video Editing & Motion Graphics -->
+              <article class="service_card pc_card" id="service-video" data-pc-card="5">
+                <div class="service_card_placeholder_white">
+                  <img src="assets/images/service-video-editing.jpg"
+                    alt="Video Editing &amp; Motion Graphics - Things of Kaushal" loading="lazy" width="600"
+                    height="360" draggable="false">
+                </div>
+                <div class="service_card_body">
+                  <h3 class="h5">Video Editing &amp; Motion Graphics</h3>
+                  <p class="service_desc">High-retention short-form Reels, commercial YouTube video edits, 3D motion
+                    graphics, and CGI polish crafted for maximum viewer retention.</p>
+                  <a href="services/video-editing/index.html" class="service_explore_btn">
+                    <span>Explore Service</span>
+                    <span class="btn_arrow">→</span>
+                  </a>
+                </div>
+              </article>
+
             </div>
-            <div class="service_card_body">
-              <h3 class="h5">Graphic Designing</h3>
-              <p class="service_desc">Memorable visual identities, custom packaging, 3D brand assets, and high-impact
-                marketing collateral engineered to command market authority.</p>
-              <a href="services/graphic-designing/index.html" class="service_explore_btn">
-                <span>Explore Service</span>
-                <span class="btn_arrow">→</span>
-              </a>
+            <div class="pc_hint_bar">
+              <span class="pc_hint_text">Drag or swipe card to flip</span>
+              <span class="pc_counter" id="pc-counter">1 / 6</span>
             </div>
           </div>
 
-          <!-- 2. Performance Ads -->
-          <div class="service_card" id="service-ads">
-            <div class="service_card_placeholder_white">
-              <img src="assets/images/service-performance-ads.jpg" alt="Performance Ads - Things of Kaushal"
-                loading="lazy" width="600" height="360">
-            </div>
-            <div class="service_card_body">
-              <h3 class="h5">Performance Ads</h3>
-              <p class="service_desc">Data-backed paid ad funnels across Meta and Google Search engineered to slash
-                customer acquisition costs and amplify ROAS.</p>
-              <a href="services/performance-ads/index.html" class="service_explore_btn">
-                <span>Explore Service</span>
-                <span class="btn_arrow">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- 3. Social Media Marketing -->
-          <div class="service_card" id="service-social">
-            <div class="service_card_placeholder_white">
-              <img src="assets/images/service-social-media.jpg" alt="Social Media Marketing - Things of Kaushal"
-                loading="lazy" width="600" height="360">
-            </div>
-            <div class="service_card_body">
-              <h3 class="h5">Social Media Marketing</h3>
-              <p class="service_desc">End-to-end viral reels, audience engagement algorithms, and multichannel
-                storytelling across Instagram, LinkedIn, and YouTube.</p>
-              <a href="services/social-media-marketing/index.html" class="service_explore_btn">
-                <span>Explore Service</span>
-                <span class="btn_arrow">→</span>
-              </a>
-            </div>
-          </div>
-
+          <!-- Right Side Service Navigation -->
+          <nav class="pc_side_nav pc_side_right" aria-label="Core Services Right">
+            <a href="services/content-marketing/index.html" class="pc_side_link" data-pc-nav="3">
+              <span class="pc_side_num">04</span>
+              <span class="pc_side_name">Content Marketing &amp; SEO</span>
+              <span class="pc_side_arrow">→</span>
+            </a>
+            <a href="services/web-development/index.html" class="pc_side_link" data-pc-nav="4">
+              <span class="pc_side_num">05</span>
+              <span class="pc_side_name">Web Development</span>
+              <span class="pc_side_arrow">→</span>
+            </a>
+            <a href="services/video-editing/index.html" class="pc_side_link" data-pc-nav="5">
+              <span class="pc_side_num">06</span>
+              <span class="pc_side_name">Video Editing &amp; Motion Graphics</span>
+              <span class="pc_side_arrow">→</span>
+            </a>
+          </nav>
         </div>
 
-        <!-- Prominent Explore All Services Button Directly Centered Below Second Card -->
+        <!-- Prominent Explore Our Services Button -->
         <div class="services_explore_all_wrap">
           <a href="services/index.html" class="button_primary is-large">
-            <span>Explore All Services</span>
+            <span>Explore Our Services</span>
             <span class="btn_arrow">→</span>
           </a>
         </div>
@@ -824,9 +925,9 @@
     </section>
 
     <!-- ==================== INTERACTIVE SOLUTIONS GRID ==================== -->
-    <section class="section-spacing">
+    <section class="section-spacing fg_section">
       <div class="container">
-        <div class="solutions_grid">
+        <div class="solutions_grid fg_gallery" id="floating-solutions-gallery">
 
           <div class="section_title_tile">
             <h2 class="h2">More Ways to<span class="highlight-blue">Grow your business</span></h2>
@@ -1059,219 +1160,108 @@
           </div>
         </div>
 
-        <div class="at_tabs">
-          <!-- Tab Navigation with Progress Bars -->
-          <div class="at_tabs_nav_wrapper">
-            <div class="at_tabs-menu">
-              <button class="at_link active" data-tab="0">
-                <span class="client_tab_name">CA Satyajeet Maheshwari</span>
-                <div class="atl_progress-bar">
-                  <div class="atl_progress-fill"></div>
+        <div class="dc_carousel" id="reviews-diagonal-carousel" role="region" aria-roledescription="carousel"
+          aria-label="Client Case Studies">
+          <div class="dc_viewport">
+            <div class="dc_track">
+
+              <!-- Card 1: CA Satyajeet Maheshwari -->
+              <article class="dc_card is-active" data-dc-index="0">
+                <div class="dc_card_content">
+                  <h3 class="dc_service_heading">Video Editing</h3>
+                  <p class="dc_quote">“Structured three professional presentation decks with clear information flow and
+                    Video Editing motion visuals to communicate key ideas effectively.”</p>
+                  <div class="dc_client_meta">
+                    <div class="dc_client_name">CA Satyajeet Maheshwari</div>
+                  </div>
                 </div>
-              </button>
-              <button class="at_link" data-tab="1">
-                <span class="client_tab_name">Kaushal Tuition Classes</span>
-                <div class="atl_progress-bar">
-                  <div class="atl_progress-fill"></div>
+                <div class="dc_card_media">
+                  <img src="assets/images/reviews/ca-satyajeet-maheshwari.webp" alt="CA Satyajeet Maheshwari"
+                    class="dc_card_image" width="270" height="274" loading="lazy">
                 </div>
-              </button>
-              <button class="at_link" data-tab="2">
-                <span class="client_tab_name">Handicraft Items by Meenal</span>
-                <div class="atl_progress-bar">
-                  <div class="atl_progress-fill"></div>
+              </article>
+
+              <!-- Card 2: Kaushal Tuition Classes -->
+              <article class="dc_card is-next" data-dc-index="1">
+                <div class="dc_card_content">
+                  <h3 class="dc_service_heading">Video Editing</h3>
+                  <p class="dc_quote">“Crafted Summer Camp promotional creatives, ad copy, and Video Editing reels to
+                    highlight camp offerings and attract parents in an engaging visual format.”</p>
+                  <div class="dc_client_meta">
+                    <div class="dc_client_name">Kaushal Tuition Classes</div>
+                    <div class="dc_client_role">Educational Institution</div>
+                  </div>
                 </div>
-              </button>
-              <button class="at_link" data-tab="3">
-                <span class="client_tab_name">Shree Ram Mobiles</span>
-                <div class="atl_progress-bar">
-                  <div class="atl_progress-fill"></div>
+                <div class="dc_card_media">
+                  <img src="assets/images/reviews/02-kaushal-tuition-classes.png"
+                    alt="Kaushal Tuition Classes - Promotional Creative and Video Editing" class="dc_card_image"
+                    width="320" height="240" loading="lazy">
                 </div>
-              </button>
-              <button class="at_link" data-tab="4">
-                <span class="client_tab_name">Prateek Beauty Parlour</span>
-                <div class="atl_progress-bar">
-                  <div class="atl_progress-fill"></div>
+              </article>
+
+              <!-- Card 3: Handicraft Items by Meenal -->
+              <article class="dc_card is-far-next" data-dc-index="2">
+                <div class="dc_card_content">
+                  <h3 class="dc_service_heading">Video Editing</h3>
+                  <p class="dc_quote">“Designed digital product promotions and Video Editing showcases highlighting
+                    handmade handicraft details and visual appeal for online platforms.”</p>
+                  <div class="dc_client_meta">
+                    <div class="dc_client_name">Handicraft Items by Meenal</div>
+                    <div class="dc_client_role">Handmade Products Business</div>
+                  </div>
                 </div>
-              </button>
+                <div class="dc_card_media">
+                  <img src="assets/images/reviews/03-handicraft-by-meenal.png"
+                    alt="Handicraft Items by Meenal - Product Advertising and Video Editing" class="dc_card_image"
+                    width="320" height="240" loading="lazy">
+                </div>
+              </article>
+
+              <!-- Card 4: Shree Ram Mobiles -->
+              <article class="dc_card is-far-prev" data-dc-index="3">
+                <div class="dc_card_content">
+                  <h3 class="dc_service_heading">Video Editing</h3>
+                  <p class="dc_quote">“Created retail promotional banners and Video Editing visuals for Shree Ram Mobiles
+                    with clear messaging and a professional shop presentation.”</p>
+                  <div class="dc_client_meta">
+                    <div class="dc_client_name">Shree Ram Mobiles</div>
+                    <div class="dc_client_role">Mobile Retail Store</div>
+                  </div>
+                </div>
+                <div class="dc_card_media">
+                  <img src="assets/images/reviews/04-shree-ram-mobiles.png"
+                    alt="Shree Ram Mobiles - Promotional Retail Design and Video Editing" class="dc_card_image"
+                    width="320" height="240" loading="lazy">
+                </div>
+              </article>
+
+              <!-- Card 5: Prateek Beauty Parlour -->
+              <article class="dc_card is-prev" data-dc-index="4">
+                <div class="dc_card_content">
+                  <h3 class="dc_service_heading">Video Editing</h3>
+                  <p class="dc_quote">“Produced a promotional reel combining Video Editing, visual storytelling, and
+                    brand messaging to introduce the salon’s services in short-form content.”</p>
+                  <div class="dc_client_meta">
+                    <div class="dc_client_name">Prateek Beauty Parlour</div>
+                    <div class="dc_client_role">Beauty &amp; Salon Business</div>
+                  </div>
+                </div>
+                <div class="dc_card_media" style="background-color: #0c0b13;">
+                  <img src="assets/images/reviews/05-prateek-beauty-parlour.png"
+                    alt="Prateek Beauty Parlour - Video Editing and Social Media Marketing" class="dc_card_image"
+                    width="280" height="230" loading="lazy">
+                </div>
+              </article>
+
             </div>
           </div>
 
-          <!-- Tab Panes -->
-          <div class="at_tabs-content">
-
-            <!-- Pane 1: Rajputana Heritage -->
-            <div class="at_tab-pane active" id="pane-0">
-              <div class="tp_component">
-                <div>
-                  <div class="quote_badge">BUSINESS PRESENTATION • POWERPOINT DESIGN</div>
-                  <h3 class="at_heading">“Created three professional PowerPoint presentations with well-structured
-                    content, clear information flow and visually appealing designs. The presentations effectively
-                    communicated key ideas through organised slides, professional layouts and impactful visual
-                    elements.”</h3>
-                  <div class="tp_bottom">
-                    <div class="tp_signature-wrapper">
-                      <div class="body-1 text-weight-semibold">CA Satyajeet Maheshwari</div>
-                      <div class="body-sm"></div>
-                    </div>
-                    <button type="button" class="button_secondary"
-                      onclick="openDemoModal('Rajputana Heritage Case Study')">
-                      <span>Read Full Story</span>
-                      <span class="curvy-line">
-                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                <div class="tp_image-wrapper">
-                  <img src="assets/images/reviews/ca-satyajeet-maheshwari.webp" alt="CA Satyajeet Maheshwari"
-                    class="review-client-image" width="386" height="391" loading="lazy">
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 2: Aurora Luxe -->
-            <div class="at_tab-pane" id="pane-1">
-              <div class="tp_component">
-                <div>
-                  <div class="quote_badge">ADVERTISING • CREATIVE DESIGN</div>
-                  <h3 class="at_heading">“Created promotional banner designs and advertising copy for Kaushal Tuition
-                    Classes' Summer Camp. The creative focused on communicating the camp's offerings, attracting parents
-                    and presenting important information in an engaging visual format.”</h3>
-                  <div class="tp_bottom">
-                    <div class="tp_signature-wrapper">
-                      <div class="body-1 text-weight-semibold">Kaushal Tuition Classes</div>
-                      <div class="body-sm">Educational Institution</div>
-                    </div>
-                    <button type="button" class="button_secondary" onclick="openDemoModal('Aurora Luxe Case Study')">
-                      <span>Read Full Story</span>
-                      <span class="curvy-line">
-                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                <div class="tp_image-wrapper">
-                  <img src="assets/images/reviews/02-kaushal-tuition-classes.png"
-                    alt="Kaushal Tuition Classes - Educational Creative & Promotional Banner"
-                    class="review-client-image" width="1024" height="768" loading="lazy">
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 3: Apex Digital -->
-            <div class="at_tab-pane" id="pane-2">
-              <div class="tp_component">
-                <div>
-                  <div class="quote_badge">PRODUCT ADVERTISING • GRAPHIC DESIGN</div>
-                  <h3 class="at_heading">“Designed promotional advertisements for handmade handicraft products by
-                    Meenal. The creatives focused on highlighting product details, presenting their visual appeal and
-                    creating attractive promotional materials for digital platforms.”</h3>
-                  <div class="tp_bottom">
-                    <div class="tp_signature-wrapper">
-                      <div class="body-1 text-weight-semibold">Handicraft Items by Meenal</div>
-                      <div class="body-sm">Handmade Products Business</div>
-                    </div>
-                    <button type="button" class="button_secondary" onclick="openDemoModal('Apex Digital Case Study')">
-                      <span>Read Full Story</span>
-                      <span class="curvy-line">
-                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                <div class="tp_image-wrapper">
-                  <img src="assets/images/reviews/03-handicraft-by-meenal.png"
-                    alt="Handicraft Items by Meenal - Handmade Products Promotional Advertising"
-                    class="review-client-image" width="1024" height="768" loading="lazy">
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 4: Verve Lifestyle -->
-            <div class="at_tab-pane" id="pane-3">
-              <div class="tp_component">
-                <div>
-                  <div class="quote_badge">RETAIL ADVERTISING • PROMOTIONAL DESIGN</div>
-                  <h3 class="at_heading">“Created a promotional banner for Shree Ram Mobiles to communicate its shop
-                    offerings through an engaging visual design. The creative focused on clear messaging, attractive
-                    presentation and a professional promotional appearance.”</h3>
-                  <div class="tp_bottom">
-                    <div class="tp_signature-wrapper">
-                      <div class="body-1 text-weight-semibold">Shree Ram Mobiles</div>
-                      <div class="body-sm">Mobile Retail Store</div>
-                    </div>
-                    <button type="button" class="button_secondary"
-                      onclick="openDemoModal('Verve Lifestyle Case Study')">
-                      <span>Read Full Story</span>
-                      <span class="curvy-line">
-                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                <div class="tp_image-wrapper">
-                  <img src="assets/images/reviews/04-shree-ram-mobiles.png"
-                    alt="Shree Ram Mobiles - Promotional Advertising & Retail Design" class="review-client-image"
-                    width="1024" height="768" loading="lazy">
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 5: Skyline Media -->
-            <div class="at_tab-pane" id="pane-4">
-              <div class="tp_component">
-                <div>
-                  <div class="quote_badge">VIDEO EDITING • SOCIAL MEDIA MARKETING</div>
-                  <h3 class="at_heading">“Created a promotional reel for Prateek Beauty Parlour, combining video
-                    editing, visual storytelling, promotional messaging and brand-focused creative elements. The video
-                    was designed to introduce the business and present its services through engaging short-form
-                    content.”</h3>
-                  <div class="tp_bottom">
-                    <div class="tp_signature-wrapper">
-                      <div class="body-1 text-weight-semibold">Prateek Beauty Parlour</div>
-                      <div class="body-sm">Beauty & Salon Business</div>
-                    </div>
-                    <button type="button" class="button_secondary" onclick="openDemoModal('Skyline Media Case Study')">
-                      <span>Read Full Story</span>
-                      <span class="curvy-line">
-                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                          <path d="M1 2.5L1 3.5C1 5.15685 2.34315 6.5 4 6.5L9.5 6.5" stroke="currentColor"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M7 3.5L10 6.5L7 9.5" stroke="currentColor" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        </svg>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                <div class="tp_image-wrapper" style="background-color: #0c0b13;">
-                  <img src="assets/images/reviews/05-prateek-beauty-parlour.png"
-                    alt="Prateek Beauty Parlour - Video Editing & Social Media Marketing" class="review-client-image"
-                    width="575" height="471" loading="lazy">
-                </div>
-              </div>
-            </div>
-
+          <div class="dc_dots" role="tablist" aria-label="Select client review">
+            <button type="button" class="dc_dot active" data-dc-dot="0" aria-label="Review 1: CA Satyajeet Maheshwari"></button>
+            <button type="button" class="dc_dot" data-dc-dot="1" aria-label="Review 2: Kaushal Tuition Classes"></button>
+            <button type="button" class="dc_dot" data-dc-dot="2" aria-label="Review 3: Handicraft Items by Meenal"></button>
+            <button type="button" class="dc_dot" data-dc-dot="3" aria-label="Review 4: Shree Ram Mobiles"></button>
+            <button type="button" class="dc_dot" data-dc-dot="4" aria-label="Review 5: Prateek Beauty Parlour"></button>
           </div>
         </div>
 
@@ -1547,6 +1537,20 @@
     </div>
   </div>
 
+  <!-- ==================== FLOATING INSTAGRAM BUTTON ==================== -->
+  <aside class="floating_instagram_wrapper" aria-label="Instagram Visit">
+    <a href="https://www.instagram.com/thingsofkaushal/?hl=en"
+      class="floating_instagram_btn" target="_blank" rel="noopener noreferrer"
+      aria-label="Visit Things of Kaushal on Instagram">
+      <span class="instagram_tooltip">Visit Instagram</span>
+      <span class="instagram_pulse_ring" aria-hidden="true"></span>
+      <svg class="instagram_icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+  </aside>
   <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
   <aside class="floating_whatsapp_wrapper" aria-label="WhatsApp Contact">
     <a href="https://wa.me/918949681812?text=Hello%20Things%20of%20Kaushal!%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20digital%20marketing%20and%20creative%20services."
@@ -1563,6 +1567,36 @@
 
   <!-- External Modular JavaScript -->
   <script src="main.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var modal = document.getElementById('demo-modal');
+      if (!modal) return;
+
+      var userInteracted = false;
+      var observer = new MutationObserver(function () {
+        if (modal.classList.contains('is-open')) {
+          userInteracted = true;
+          observer.disconnect();
+        }
+      });
+      observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+      function startPopupTimer() {
+        setTimeout(function () {
+          observer.disconnect();
+          if (!userInteracted && !modal.classList.contains('is-open') && !document.body.classList.contains('tok-loader-active') && typeof window.openDemoModal === 'function') {
+            window.openDemoModal();
+          }
+        }, 3000);
+      }
+
+      if (window.__tokLoaderDone && !document.body.classList.contains('tok-loader-active')) {
+        startPopupTimer();
+      } else {
+        window.addEventListener('tok:loaderDone', startPopupTimer, { once: true });
+      }
+    });
+  </script>
 </body>
 
 </html>

@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initServicesDropdown();
   initCustomerTabs();
+  initPlayingCardsServices();
+  initFloatingSolutionsGallery();
   initModalSystem();
   initAboutMenu();
   initFaqSystem();
@@ -379,84 +381,336 @@ function closeMobileMenu() {
 }
 
 /* ==========================================================================
-   3. CUSTOMER STORIES AUTO-TABS
+   3. DIAGONAL REVIEWS CAROUSEL — CONTINUOUS MARQUEE (MAIN WEBSITE & LP)
    ========================================================================== */
 function initCustomerTabs() {
-  const tabLinks = document.querySelectorAll('.at_link');
-  const panes = document.querySelectorAll('.at_tab-pane');
+  const carousel = document.getElementById('reviews-diagonal-carousel');
+  const cards = carousel ? Array.from(carousel.querySelectorAll('.dc_card')) : [];
+  const dots = carousel ? Array.from(carousel.querySelectorAll('.dc_dot')) : [];
   const prevBtn = document.getElementById('tab-prev');
   const nextBtn = document.getElementById('tab-next');
 
-  if (!tabLinks.length || !panes.length) return;
+  if (!carousel || !cards.length) return;
 
-  let currentIndex = 0;
-  let autoplayTimer;
-  let isHovered = false;
-  const AUTOPLAY_DURATION = 6500;
+  const total = cards.length;
+  const SPEED_CARDS_PER_SEC = 0.198; // Moderate, smooth continuous speed (10% slower)
+  let progress = 0; // Continuous float index [0, total)
+  let isPaused = false;
+  let lastTime = null;
+  let rafId = null;
 
-  function switchTab(index) {
-    if (index < 0) index = tabLinks.length - 1;
-    if (index >= tabLinks.length) index = 0;
-
-    currentIndex = index;
-
-    tabLinks.forEach((link, i) => {
-      if (i === currentIndex) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
-
-    panes.forEach((pane, i) => {
-      if (i === currentIndex) {
-        pane.classList.add('active');
-      } else {
-        pane.classList.remove('active');
-      }
-    });
-
-    resetAutoplay();
+  function getGeometry() {
+    const w = window.innerWidth;
+    if (w <= 768) {
+      return { xPct: 22, yPx: 38, minScale: 0.88, sideOpacity: 0.38 };
+    }
+    if (w <= 991) {
+      return { xPct: 48, yPx: 46, minScale: 0.85, sideOpacity: 0.5 };
+    }
+    return { xPct: 62, yPx: 58, minScale: 0.82, sideOpacity: 0.52 };
   }
 
-  tabLinks.forEach((link, i) => {
-    link.addEventListener('click', () => switchTab(i));
+  function updateFrame() {
+    const { xPct, yPx, minScale, sideOpacity } = getGeometry();
+    const activeIdx = ((Math.round(progress) % total) + total) % total;
+
+    cards.forEach((card, i) => {
+      let diff = i - progress;
+      while (diff > total / 2) diff -= total;
+      while (diff < -total / 2) diff += total;
+
+      const absDiff = Math.abs(diff);
+      const tx = diff * xPct;
+      const ty = diff * yPx;
+      const scale = Math.max(0.68, 1 - absDiff * (1 - minScale));
+
+      let opacity = 0;
+      if (absDiff <= 1) {
+        opacity = 1 - absDiff * (1 - sideOpacity);
+      } else if (absDiff < 1.85) {
+        opacity = sideOpacity * (1 - (absDiff - 1) / 0.85);
+      }
+
+      const zIndex = Math.max(1, Math.round(10 - absDiff * 3));
+      const isActive = absDiff < 0.45;
+
+      card.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      card.style.opacity = opacity.toFixed(3);
+      card.style.zIndex = String(zIndex);
+      card.style.pointerEvents = opacity > 0.12 ? 'auto' : 'none';
+
+      card.classList.toggle('is-active', isActive);
+      card.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+    });
+
+    dots.forEach((dot, i) => {
+      const isActiveDot = i === activeIdx;
+      dot.classList.toggle('active', isActiveDot);
+      dot.setAttribute('aria-selected', isActiveDot ? 'true' : 'false');
+    });
+  }
+
+  function tick(now) {
+    if (lastTime === null) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    if (!isPaused) {
+      progress = (progress + SPEED_CARDS_PER_SEC * dt) % total;
+    }
+
+    updateFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function jumpTo(targetIndex) {
+    progress = ((targetIndex % total) + total) % total;
+    updateFrame();
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (Math.round(progress) % total !== i) jumpTo(i);
+    });
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => jumpTo(i));
   });
 
   if (prevBtn) {
-    prevBtn.addEventListener('click', () => switchTab(currentIndex - 1));
+    prevBtn.addEventListener('click', () => jumpTo(Math.round(progress) - 1));
   }
   if (nextBtn) {
-    nextBtn.addEventListener('click', () => switchTab(currentIndex + 1));
+    nextBtn.addEventListener('click', () => jumpTo(Math.round(progress) + 1));
   }
 
-  function startAutoplay() {
-    clearInterval(autoplayTimer);
-    if (isHovered) return;
-    autoplayTimer = setInterval(() => {
-      switchTab(currentIndex + 1);
-    }, AUTOPLAY_DURATION);
-  }
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') jumpTo(Math.round(progress) - 1);
+    if (e.key === 'ArrowRight') jumpTo(Math.round(progress) + 1);
+  });
 
-  function resetAutoplay() {
-    clearInterval(autoplayTimer);
-    startAutoplay();
-  }
+  // Touch swipe support
+  let touchStartX = 0;
+  carousel.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+    isPaused = true;
+  }, { passive: true });
+  carousel.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) {
+      jumpTo(Math.round(progress) + (dx < 0 ? 1 : -1));
+    }
+    isPaused = false;
+  }, { passive: true });
 
-  // Problem 6: Pause on hover
-  const tabsContainer = document.querySelector('.at_tabs') || document.querySelector('.feedback_section');
-  if (tabsContainer) {
-    tabsContainer.addEventListener('mouseenter', () => {
-      isHovered = true;
-      clearInterval(autoplayTimer);
+  // Pause on hover, resume on leave
+  carousel.addEventListener('mouseenter', () => {
+    isPaused = true;
+  });
+  carousel.addEventListener('mouseleave', () => {
+    isPaused = false;
+  });
+
+  updateFrame();
+  rafId = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(rafId);
+}
+
+/* ==========================================================================
+   3B. INTERACTIVE PLAYING CARDS — OUR SERVICES (HOMEPAGE)
+   ========================================================================== */
+function initPlayingCardsServices() {
+  const deck = document.getElementById('services-playing-deck');
+  if (!deck) return;
+
+  const cards = Array.from(deck.querySelectorAll('.pc_card'));
+  const sideLinks = Array.from(document.querySelectorAll('.pc_side_link'));
+  const counterEl = document.getElementById('pc-counter');
+  if (!cards.length) return;
+
+  const total = cards.length;
+  const order = cards.map((_, idx) => idx);
+
+  const stackTransforms = [
+    { x: 0, y: 0, rot: 0, scale: 1, opacity: 1 },
+    { x: 18, y: 14, rot: 3.2, scale: 0.96, opacity: 0.92 },
+    { x: -16, y: 26, rot: -3.0, scale: 0.92, opacity: 0.82 },
+    { x: 12, y: 36, rot: 2.0, scale: 0.88, opacity: 0.65 },
+    { x: -10, y: 44, rot: -1.6, scale: 0.85, opacity: 0.45 },
+    { x: 0, y: 50, rot: 0, scale: 0.82, opacity: 0.25 }
+  ];
+
+  function renderStack() {
+    const frontCardIdx = order[0];
+
+    order.forEach((cardIdx, stackPos) => {
+      const card = cards[cardIdx];
+      const cfg = stackTransforms[Math.min(stackPos, stackTransforms.length - 1)];
+
+      card.classList.remove('is-front', 'is-dragging', 'is-flipping');
+      card.style.transform = `translate3d(${cfg.x}px, ${cfg.y}px, 0) rotate(${cfg.rot}deg) scale(${cfg.scale})`;
+      card.style.opacity = String(cfg.opacity);
+      card.style.zIndex = String(total - stackPos + 4);
+      card.style.pointerEvents = stackPos === 0 ? 'auto' : 'none';
+
+      if (stackPos === 0) {
+        card.classList.add('is-front');
+      }
+      card.setAttribute('aria-hidden', stackPos === 0 ? 'false' : 'true');
     });
-    tabsContainer.addEventListener('mouseleave', () => {
-      isHovered = false;
-      startAutoplay();
+
+    sideLinks.forEach((link) => {
+      const navIdx = Number(link.getAttribute('data-pc-nav'));
+      link.classList.toggle('is-active-service', navIdx === frontCardIdx);
+    });
+
+    if (counterEl) {
+      counterEl.textContent = `${frontCardIdx + 1} / ${total}`;
+    }
+  }
+
+  let dragState = null;
+
+  deck.addEventListener('pointerdown', (e) => {
+    const frontCard = cards[order[0]];
+    if (!frontCard) return;
+    if (e.target.closest('a, button')) return;
+    if (e.button !== undefined && e.button !== 0) return;
+
+    dragState = {
+      card: frontCard,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      dx: 0,
+      dy: 0,
+      active: false
+    };
+    frontCard.setPointerCapture(e.pointerId);
+  });
+
+  deck.addEventListener('pointermove', (e) => {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+
+    if (!dragState.active && Math.hypot(dx, dy) > 6) {
+      dragState.active = true;
+      dragState.card.classList.add('is-dragging');
+    }
+
+    if (dragState.active) {
+      dragState.dx = dx;
+      dragState.dy = dy;
+      const rot = dx * 0.065;
+      dragState.card.style.transform = `translate3d(${dx}px, ${dy * 0.35}px, 0) rotate(${rot.toFixed(2)}deg) scale(1.01)`;
+    }
+  });
+
+  function endDrag(e) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    const { card, dx, dy, active } = dragState;
+    dragState = null;
+
+    card.classList.remove('is-dragging');
+
+    if (active && (Math.abs(dx) > 75 || Math.abs(dy) > 95)) {
+      const dir = dx >= 0 ? 1 : -1;
+      card.classList.add('is-flipping');
+      card.style.transform = `translate3d(${dir * 380}px, ${dy * 0.4 - 24}px, 0) rotate(${dir * 22}deg) scale(0.86)`;
+      card.style.opacity = '0.15';
+
+      setTimeout(() => {
+        order.push(order.shift());
+        renderStack();
+      }, 240);
+    } else {
+      renderStack();
+    }
+  }
+
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', endDrag);
+
+  renderStack();
+}
+
+/* ==========================================================================
+   3C. FLOATING GALLERY — MORE WAYS TO GROW YOUR BUSINESS (HOMEPAGE)
+   ========================================================================== */
+function initFloatingSolutionsGallery() {
+  const gallery = document.getElementById('floating-solutions-gallery');
+  if (!gallery) return;
+
+  const cards = Array.from(gallery.querySelectorAll('.sol_tile_card'));
+  if (!cards.length) return;
+
+  const total = cards.length;
+  const ORBIT_SPEED = 0.16; // Smooth, moderate orbital speed (rad/sec)
+  let baseAngle = -Math.PI / 2;
+  let isPaused = false;
+  let lastTime = null;
+
+  function getRadii() {
+    const w = window.innerWidth;
+    if (w <= 768) return null;
+    if (w <= 1099) return { rx: 280, ry: 235 };
+    return { rx: 405, ry: 265 };
+  }
+
+  function updateOrbit() {
+    const radii = getRadii();
+    if (!radii) {
+      cards.forEach((card) => {
+        card.style.transform = '';
+        card.style.zIndex = '';
+      });
+      return;
+    }
+
+    cards.forEach((card, i) => {
+      const angle = baseAngle + (i * Math.PI * 2) / total;
+      const x = Math.cos(angle) * radii.rx;
+      const y = Math.sin(angle) * radii.ry;
+      const depth = (Math.sin(angle) + 1) / 2; // 0 (top/back) -> 1 (bottom/front)
+      const scale = 0.93 + depth * 0.08;
+      const zIndex = Math.round(2 + depth * 6);
+
+      card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
+      card.style.zIndex = String(zIndex);
     });
   }
 
-  // Problem 8: Mobile tab navigation scroll-end detector
+  function tick(now) {
+    if (lastTime === null) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    if (!isPaused && getRadii()) {
+      baseAngle += ORBIT_SPEED * dt;
+    }
+
+    updateOrbit();
+    requestAnimationFrame(tick);
+  }
+
+  gallery.addEventListener('mouseenter', () => {
+    isPaused = true;
+  });
+  gallery.addEventListener('mouseleave', () => {
+    isPaused = false;
+  });
+
+  window.addEventListener('resize', updateOrbit, { passive: true });
+  updateOrbit();
+  requestAnimationFrame(tick);
+}
+
+/* ==========================================================================
+   3B. LEGACY TAB MENU SCROLL HELPER (NO-OP WHEN DIAGONAL CAROUSEL ACTIVE)
+   ========================================================================== */
+function _unusedLegacyTabsCheck() {
   const tabsMenu = document.querySelector('.at_tabs-menu');
   const tabsNavWrapper = document.querySelector('.at_tabs_nav_wrapper');
   if (tabsMenu && tabsNavWrapper) {
@@ -1643,12 +1897,20 @@ function initScrollAnimations() {
     splitElementText(h, 'words');
   });
 
-  // Selected Short Supporting Subheadings -> Subtle fade-in (300–500ms); normal paragraphs remain static
+  // Selected Short Supporting Subheadings & Content Paragraphs -> Bidirectional reveal
   const subtitles = document.querySelectorAll(
-    '.hero_description, .hero_tagline, .service_hero_desc, .page_hero_subtitle, .about_hero_subtitle, .service_hero_subtitle, .section_desc, .process_preview_section .section-header p'
+    '.hero_description, .hero_tagline, .service_hero_desc, .page_hero_subtitle, .about_hero_subtitle, .service_hero_subtitle, .section_desc, .process_preview_section .section-header p, .body-1, .body-2, .body-sm, .service_desc, .process_preview_desc, .faq_answer p, .about_story_text p, .legal_card p, .cta_box p, .section-header p'
   );
   subtitles.forEach(sub => {
-    if (sub.closest('.nav_dropdown_menu') || sub.closest('.demo_modal_dialog')) return;
+    if (
+      sub.closest('.nav_dropdown_menu') ||
+      sub.closest('.mobile_nav_drawer') ||
+      sub.closest('.demo_modal_dialog') ||
+      sub.closest('.ig_modal_dialog') ||
+      sub.closest('.dc_carousel') ||
+      sub.closest('.tok-anim-heading') ||
+      sub.closest('footer')
+    ) return;
     sub.classList.add('tok-anim', 'tok-anim-subtitle');
   });
 
@@ -1680,9 +1942,9 @@ function initScrollAnimations() {
     });
   });
 
-  // Loose cards
+  // Loose cards & showcase containers
   const looseCards = document.querySelectorAll(
-    '.service_card:not(.tok-anim), .feedback_card:not(.tok-anim), .process_step_card:not(.tok-anim), .review_card:not(.tok-anim), .about_feature_card:not(.tok-anim), .about_principle_card:not(.tok-anim), .contact_info_card:not(.tok-anim), .contact_hero_card:not(.tok-anim), .tp_component:not(.tok-anim), .legal_card:not(.tok-anim)'
+    '.service_card:not(.tok-anim):not(.pc_card), .feedback_card:not(.tok-anim), .process_step_card:not(.tok-anim), .review_card:not(.tok-anim), .about_feature_card:not(.tok-anim), .about_principle_card:not(.tok-anim), .about_capabilities_card:not(.tok-anim), .process_feature_card:not(.tok-anim), .service_step_card:not(.tok-anim), .contact_info_card:not(.tok-anim), .contact_hero_card:not(.tok-anim), .contact_hero_form_card:not(.tok-anim), .tp_component:not(.tok-anim), .legal_card:not(.tok-anim), .faq_item:not(.tok-anim), .cta_box:not(.tok-anim), .dc_carousel:not(.tok-anim)'
   );
   looseCards.forEach((card, idx) => {
     card.classList.add('tok-anim', 'tok-anim-card');
@@ -1691,9 +1953,10 @@ function initScrollAnimations() {
 
   // Images & visual showcase containers
   const images = document.querySelectorAll(
-    '.hero_photo_card, .hero_visual_wrapper, .service_hero_placeholder, .about_feature_visual, .process_feature_img, .contact_hero_visual, .tp_image-wrapper'
+    '.hero_photo_card, .hero_visual_wrapper, .service_hero_placeholder, .about_feature_visual, .process_feature_img, .contact_hero_visual, .tp_image-wrapper, .service_card_img, .service_visual_box, .about_story_visual'
   );
   images.forEach(img => {
+    if (img.closest('.demo_modal_dialog') || img.closest('.ig_modal_dialog') || img.closest('.dc_carousel')) return;
     img.classList.add('tok-anim', 'tok-anim-image');
   });
 
@@ -1746,33 +2009,26 @@ function initScrollAnimations() {
     entries.forEach(entry => {
       const el = entry.target;
       if (entry.isIntersecting) {
-        // Element enters viewport: trigger entrance matching scroll direction
+        // Element enters viewport: trigger entrance matching scroll direction (both downward & upward)
         el.setAttribute('data-state', 'in-view');
         el.setAttribute('data-dir', scrollDir);
-        // One-time reveal for headings and supporting subheadings
-        if (el.classList.contains('tok-anim-heading') || el.classList.contains('tok-anim-subtitle')) {
-          observer.unobserve(el);
-        }
         if (el.classList.contains('tok-anim-card') && !el.classList.contains('tok-card-ready')) {
           setTimeout(() => el.classList.add('tok-card-ready'), 950);
         }
       } else {
-        if (el.classList.contains('tok-anim-heading') || el.classList.contains('tok-anim-subtitle')) {
-          return;
-        }
-        // Element left viewport: track whether it is above or below for seamless re-entry
+        // Element left viewport: always reset above/below so repeated scrolling replays animations
         const rect = entry.boundingClientRect;
-        if (rect.bottom < 0) {
+        if (rect.top < window.innerHeight * 0.5) {
           el.setAttribute('data-state', 'above');
-        } else if (rect.top > window.innerHeight) {
+        } else {
           el.setAttribute('data-state', 'below');
         }
       }
     });
   }, {
     root: null,
-    rootMargin: '20px 0px -40px 0px',
-    threshold: [0, 0.12]
+    rootMargin: '0px 0px -24px 0px',
+    threshold: [0, 0.08]
   });
 
   // Initial Viewport State Setup
@@ -1781,9 +2037,6 @@ function initScrollAnimations() {
     setTimeout(() => {
       el.setAttribute('data-state', 'in-view');
       el.setAttribute('data-dir', 'down');
-      if (el.classList.contains('tok-anim-heading') || el.classList.contains('tok-anim-subtitle')) {
-        observer.unobserve(el);
-      }
       if (el.classList.contains('tok-anim-card') && !el.classList.contains('tok-card-ready')) {
         setTimeout(() => el.classList.add('tok-card-ready'), 950);
       }
@@ -1934,6 +2187,23 @@ function initMagneticButtons() {
    11. SUBTLE SMOOTH PAGE TRANSITION SYSTEM
    ========================================================================== */
 function initPageTransitions() {
+  const clearLeavingState = (e) => {
+    document.body.classList.remove('tok-page-leaving');
+    if (e && e.persisted) {
+      document.body.classList.remove('tok-loader-active');
+      if (!document.querySelector('.demo_modal_backdrop.is-open, .ig_modal_backdrop.is-open')) {
+        document.body.style.overflow = '';
+      }
+    }
+  };
+
+  // Reset transition state when restored from Chrome bfcache (Back/Forward) or on pageshow/popstate
+  window.addEventListener('pageshow', clearLeavingState);
+  window.addEventListener('popstate', clearLeavingState);
+  window.addEventListener('pagehide', () => {
+    document.body.classList.remove('tok-page-leaving');
+  });
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   document.addEventListener('click', (e) => {
