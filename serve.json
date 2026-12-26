@@ -16,11 +16,15 @@
     { "source": "/services/web-development", "destination": "/services/web-development/index.html" },
     { "source": "/services/video-editing", "destination": "/services/video-editing/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
+    { "source": "/privacy-policy/", "destination": "/privacy-policy/index.html" },
+    { "source": "/terms-and-conditions", "destination": "/terms-and-conditions/index.html" },
+    { "source": "/terms-and-conditions/", "destination": "/terms-and-conditions/index.html" },
     { "source": "/landing-page", "destination": "/landing-page/index.html" },
     { "source": "/landing-page/", "destination": "/landing-page/index.html" }
   ],
   "redirects": [
     { "source": "/process", "destination": "/process.html" },
-    { "source": "/legal", "destination": "/legal.html" }
+    { "source": "/legal", "destination": "/terms-and-conditions/" }
   ]
 }

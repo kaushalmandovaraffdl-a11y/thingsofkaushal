@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initDelegatedEventHandlers();
   initTokLoadingScreen();
   initNeuralCanvas();
   initNavbarScroll();
@@ -20,9 +21,55 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initMagneticButtons();
   initInstagramFeed();
+  initHeroServiceOrbit();
+  initScoutMascot();
   initLandingPageInteractions();
   initPageTransitions();
 });
+
+/* ==========================================================================
+   0. DELEGATED EVENT HANDLERS (REPLACES INLINE HTML HANDLERS FOR XSS HARDENING)
+   ========================================================================== */
+function initDelegatedEventHandlers() {
+  document.addEventListener('click', (e) => {
+    const closeMobileEl = e.target.closest('[data-close-mobile]');
+    if (closeMobileEl && typeof closeMobileMenu === 'function') {
+      closeMobileMenu();
+    }
+
+    const openDemoEl = e.target.closest('[data-open-demo]');
+    if (openDemoEl && typeof openDemoModal === 'function') {
+      openDemoModal(openDemoEl.getAttribute('data-open-demo') || '');
+      return;
+    }
+
+    if (e.target.closest('[data-open-about]') && typeof openAboutMenu === 'function') {
+      openAboutMenu();
+      return;
+    }
+
+    if (e.target.closest('[data-close-demo]') && typeof closeDemoModal === 'function') {
+      closeDemoModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target.closest('[data-open-demo][role="button"]');
+    if (target && typeof openDemoModal === 'function') {
+      e.preventDefault();
+      openDemoModal(target.getAttribute('data-open-demo') || '');
+    }
+  });
+
+  document.querySelectorAll('form[data-demo-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      if (typeof handleDemoSubmit === 'function') {
+        handleDemoSubmit(e);
+      }
+    });
+  });
+}
 
 /* ==========================================================================
    1. PRO LIVE VISUAL: INTERACTIVE NEURAL NETWORK CANVAS (HIGH-PERFORMANCE 60FPS)
@@ -655,8 +702,8 @@ function initFloatingSolutionsGallery() {
   function getRadii() {
     const w = window.innerWidth;
     if (w <= 768) return null;
-    if (w <= 1099) return { rx: 280, ry: 235 };
-    return { rx: 405, ry: 265 };
+    if (w <= 1099) return { rx: 295, ry: 248 };
+    return { rx: 420, ry: 280 };
   }
 
   function updateOrbit() {
@@ -801,6 +848,9 @@ function closeDemoModal() {
   const modal = document.getElementById('demo-modal');
   if (!modal) return;
 
+  if (modal.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
@@ -2044,6 +2094,13 @@ function initScrollAnimations() {
   };
 
   animElements.forEach(el => {
+    // Keep hero LCP elements immediately painted (prevents Lighthouse NO_LCP while loader plays)
+    if (el.closest('.hero_section, .lp_hero')) {
+      el.setAttribute('data-state', 'in-view');
+      el.setAttribute('data-dir', 'down');
+      observer.observe(el);
+      return;
+    }
     const rect = el.getBoundingClientRect();
     if (rect.top < vh && rect.bottom > 0) {
       el.setAttribute('data-state', 'below');
@@ -2471,3 +2528,646 @@ function initLandingPageInteractions() {
   });
 }
 
+/* ==========================================================================
+   13. SCOUT — WEBSITE-WIDE INTERACTIVE WOLF MASCOT COMPANION
+   ========================================================================== */
+function getScoutBasePath() {
+  const path = window.location.pathname.toLowerCase();
+  if (path.includes('/about/') || /\/services\/[^/]+/.test(path)) {
+    return '../../';
+  }
+  if (
+    path.includes('/services') ||
+    path.includes('/contact') ||
+    path.includes('/privacy-policy') ||
+    path.includes('/terms-and-conditions')
+  ) {
+    return '../';
+  }
+  return '';
+}
+
+function getScoutPageContext(base) {
+  const path = window.location.pathname.toLowerCase();
+
+  // Legal pages: minimal, non-promotional interaction
+  if (path.includes('/privacy-policy') || path.includes('/terms-and-conditions')) {
+    return {
+      key: 'legal',
+      quietMode: true,
+      welcome: '',
+      panelPrompt: 'Quick navigation links:',
+      actions: [
+        { label: 'Homepage', href: base + 'index.html' },
+        { label: 'About Us', href: base + 'about/our-story/index.html' },
+        { label: 'Contact Us', href: base + 'contact/index.html' }
+      ]
+    };
+  }
+
+  // Contact page: avoid distracting visitors filling out the form
+  if (path.includes('/contact')) {
+    return {
+      key: 'contact',
+      quietMode: false,
+      welcome: 'Ready to discuss your next project?',
+      panelPrompt: 'Ready to discuss your next project?',
+      actions: [
+        { label: 'Explore Services', href: base + 'services/index.html' },
+        { label: 'About Us', href: base + 'about/our-story/index.html' },
+        { label: 'View Portfolio', href: 'https://www.behance.net/kaushalmandova', external: true }
+      ]
+    };
+  }
+
+  // About Us & Process pages: suggest the other About pages
+  const aboutPages = [
+    { key: 'our-story', label: 'Our Story', href: base + 'about/our-story/index.html' },
+    { key: 'why-choose-us', label: 'Why Choose Us', href: base + 'about/why-choose-us/index.html' },
+    { key: 'process', label: 'Our Approach & Process', href: base + 'process.html' },
+    { key: 'our-creative-philosophy', label: 'Our Creative Philosophy', href: base + 'about/our-creative-philosophy/index.html' }
+  ];
+
+  if (path.includes('/about/') || path.includes('process.html')) {
+    const filteredAbout = aboutPages.filter((p) => !path.includes(p.key));
+    return {
+      key: 'about',
+      quietMode: false,
+      welcome: 'Enjoying our story? There is more to explore!',
+      panelPrompt: 'Enjoying our story? There is more to explore!',
+      actions: filteredAbout.slice(0, 4)
+    };
+  }
+
+  // Individual Service pages & Services overview: exclude current service
+  const servicePages = [
+    { key: 'graphic-designing', label: 'Graphic Designing', href: base + 'services/graphic-designing/index.html' },
+    { key: 'social-media-marketing', label: 'Social Media Marketing', href: base + 'services/social-media-marketing/index.html' },
+    { key: 'performance-ads', label: 'Performance Advertising', href: base + 'services/performance-ads/index.html' },
+    { key: 'content-marketing', label: 'Content Marketing & SEO', href: base + 'services/content-marketing/index.html' },
+    { key: 'web-development', label: 'Website Development', href: base + 'services/web-development/index.html' },
+    { key: 'video-editing', label: 'Video Editing & Motion', href: base + 'services/video-editing/index.html' }
+  ];
+
+  if (path.includes('/services')) {
+    const filteredServices = servicePages.filter((s) => !path.includes(s.key));
+    return {
+      key: 'services',
+      quietMode: false,
+      welcome: 'Looking for more ways to grow your brand?',
+      panelPrompt: 'Looking for more ways to grow your brand?',
+      actions: filteredServices.slice(0, 4)
+    };
+  }
+
+  // Default: Homepage
+  return {
+    key: 'home',
+    quietMode: false,
+    welcome: "Hey there! 👋 I'm Scout, your guide at ThingsOfKaushal. Want to explore what we do?",
+    panelPrompt: 'Want to explore what we do?',
+    actions: [
+      { label: 'Explore Services', href: '#services' },
+      { label: 'About Us', href: base + 'about/our-story/index.html' },
+      { label: 'View Portfolio', href: 'https://www.behance.net/kaushalmandova', external: true },
+      { label: 'Contact Us', href: base + 'contact/index.html' }
+    ]
+  };
+}
+
+function ensureScoutDom(base) {
+  if (document.getElementById('scout-companion')) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'scout_companion is-hidden';
+  wrapper.id = 'scout-companion';
+  wrapper.setAttribute('aria-live', 'polite');
+  wrapper.innerHTML =
+    '<div class="scout_bubble" id="scout-bubble" role="region" aria-label="Scout companion message" hidden>' +
+      '<div class="scout_bubble_header">' +
+        '<span class="scout_bubble_name">Scout <span class="scout_badge_dot" aria-hidden="true"></span></span>' +
+        '<button type="button" class="scout_bubble_close" id="scout-bubble-close" aria-label="Dismiss Scout message">×</button>' +
+      '</div>' +
+      '<p class="scout_bubble_text" id="scout-bubble-text"></p>' +
+      '<div class="scout_quick_actions" id="scout-quick-actions" hidden></div>' +
+    '</div>' +
+    '<div class="scout_actor_wrap">' +
+      '<button type="button" class="scout_hide_btn" id="scout-hide-btn" aria-label="Hide Scout mascot" title="Hide Scout">−</button>' +
+      '<span class="scout_pause_badge" id="scout-pause-badge" hidden aria-hidden="true">Paused</span>' +
+      '<button type="button" class="scout_actor" id="scout-actor" aria-label="Scout mascot companion — click to pause or resume">' +
+        '<span class="scout_aura" aria-hidden="true"></span>' +
+        '<span class="scout_head" id="scout-head">' +
+          '<img src="' + base + 'assets/images/scout-mascot.webp" alt="Scout — ThingsOfKaushal Wolf Mascot" class="scout_img" width="84" height="84" loading="lazy" decoding="async" draggable="false">' +
+          '<span class="scout_eye_glint scout_eye_left" aria-hidden="true"></span>' +
+          '<span class="scout_eye_glint scout_eye_right" aria-hidden="true"></span>' +
+          '<span class="scout_eyelid scout_eyelid_left" aria-hidden="true"></span>' +
+          '<span class="scout_eyelid scout_eyelid_right" aria-hidden="true"></span>' +
+        '</span>' +
+      '</button>' +
+    '</div>';
+
+  const restore = document.createElement('button');
+  restore.type = 'button';
+  restore.className = 'scout_restore_btn';
+  restore.id = 'scout-restore-btn';
+  restore.hidden = true;
+  restore.setAttribute('aria-label', 'Bring Scout mascot back');
+  restore.innerHTML =
+    '<img src="' + base + 'assets/images/scout-mascot.webp" alt="" width="24" height="24" decoding="async" aria-hidden="true">' +
+    '<span>Bring Scout Back</span>';
+
+  document.body.appendChild(wrapper);
+  document.body.appendChild(restore);
+}
+
+function initScoutMascot() {
+  if (window.__tokScoutInitialized) return;
+  if (document.body.classList.contains('landing-page-body')) return;
+
+  const isMobile = () => window.innerWidth <= 768;
+  if (isMobile()) return;
+
+  const base = getScoutBasePath();
+  ensureScoutDom(base);
+
+  const companion = document.getElementById('scout-companion');
+  const actor = document.getElementById('scout-actor');
+  const head = document.getElementById('scout-head');
+  const eyeLeft = document.querySelector('.scout_eye_left');
+  const eyeRight = document.querySelector('.scout_eye_right');
+  const bubble = document.getElementById('scout-bubble');
+  const bubbleText = document.getElementById('scout-bubble-text');
+  const quickActions = document.getElementById('scout-quick-actions');
+  const bubbleClose = document.getElementById('scout-bubble-close');
+  const hideBtn = document.getElementById('scout-hide-btn');
+  const restoreBtn = document.getElementById('scout-restore-btn');
+  const pauseBadge = document.getElementById('scout-pause-badge');
+
+  if (!companion || !actor || !head || !bubble || !bubbleText) return;
+  window.__tokScoutInitialized = true;
+
+  const pageCtx = getScoutPageContext(base);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (quickActions && pageCtx.actions.length) {
+    quickActions.innerHTML = '';
+    pageCtx.actions.forEach((act) => {
+      const a = document.createElement('a');
+      a.className = 'scout_action_pill';
+      a.href = act.href;
+      a.textContent = act.label;
+      if (act.external) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      quickActions.appendChild(a);
+    });
+  }
+
+  let isHidden = sessionStorage.getItem('tok_scout_hidden') === '1';
+  let isHoverPaused = false;
+  let isClickPaused = false;
+  let bubbleTimer = null;
+  let lastMessageAt = 0;
+  let lastIdleCheck = performance.now();
+  let lastActivityAt = Date.now();
+  let mouseX = window.innerWidth * 0.5;
+  let mouseY = window.innerHeight * 0.5;
+  let hasMouseMoved = false;
+  let walkPhase = 0;
+  let smoothPitch = 0;
+  let smoothYaw = 0;
+  let smoothNeckX = 0;
+  let smoothNeckY = 0;
+
+  function getBounds() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const actorW = actor.offsetWidth || 84;
+    const actorH = actor.offsetHeight || 84;
+    return {
+      minX: 16,
+      maxX: Math.max(16, w - actorW - 16),
+      minY: 96,
+      maxY: Math.max(96, h - actorH - 104)
+    };
+  }
+
+  function clampCoords(x, y) {
+    const b = getBounds();
+    return {
+      x: Math.min(Math.max(x, b.minX), b.maxX),
+      y: Math.min(Math.max(y, b.minY), b.maxY)
+    };
+  }
+
+  function getInitialSpawn() {
+    return clampCoords(window.innerWidth - 135, window.innerHeight - 210);
+  }
+
+  const initPos = getInitialSpawn();
+  let posX = initPos.x;
+  let posY = initPos.y;
+  let velX = 0;
+  let velY = 0;
+  let lastTick = null;
+
+  function updateBubblePlacement() {
+    const w = window.innerWidth;
+    const actorW = actor.offsetWidth || 84;
+    const centerX = posX + actorW / 2;
+
+    bubble.classList.toggle('is-left', centerX > w * 0.5);
+    bubble.classList.toggle('is-right', centerX <= w * 0.5);
+    bubble.classList.toggle('is-below', posY < 240);
+  }
+
+  function showBubble(text, showActions = false, durationMs = 6500) {
+    if (isHidden) return;
+    clearTimeout(bubbleTimer);
+    bubbleText.textContent = text;
+    if (quickActions) {
+      quickActions.hidden = !showActions;
+    }
+    updateBubblePlacement();
+    bubble.hidden = false;
+    lastMessageAt = Date.now();
+
+    if (durationMs > 0) {
+      bubbleTimer = setTimeout(() => {
+        bubble.hidden = true;
+      }, durationMs);
+    }
+  }
+
+  function hideBubble() {
+    clearTimeout(bubbleTimer);
+    bubble.hidden = true;
+  }
+
+  function setScoutVisibility(hidden) {
+    isHidden = hidden;
+    sessionStorage.setItem('tok_scout_hidden', hidden ? '1' : '0');
+    companion.classList.toggle('is-hidden', hidden);
+    if (restoreBtn) {
+      restoreBtn.hidden = !hidden;
+    }
+    if (hidden) hideBubble();
+  }
+
+  function updatePauseVisuals() {
+    actor.classList.toggle('is-paused', isClickPaused);
+    if (pauseBadge) {
+      pauseBadge.hidden = !isClickPaused;
+    }
+  }
+
+  actor.addEventListener('mouseenter', () => {
+    isHoverPaused = true;
+    velX = 0;
+    velY = 0;
+  });
+
+  actor.addEventListener('mouseleave', () => {
+    isHoverPaused = false;
+  });
+
+  actor.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lastActivityAt = Date.now();
+    isClickPaused = !isClickPaused;
+    updatePauseVisuals();
+
+    actor.classList.remove('is-happy');
+    void actor.offsetWidth;
+    actor.classList.add('is-happy');
+
+    if (isClickPaused) {
+      velX = 0;
+      velY = 0;
+      showBubble(pageCtx.panelPrompt, true, 0);
+    } else {
+      showBubble('Resumed! Following your lead.', false, 3200);
+    }
+  });
+
+  if (bubbleClose) {
+    bubbleClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideBubble();
+    });
+  }
+
+  if (hideBtn) {
+    hideBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setScoutVisibility(true);
+    });
+  }
+
+  if (restoreBtn) {
+    restoreBtn.addEventListener('click', () => {
+      setScoutVisibility(false);
+      showBubble("I'm back! Click me anytime for quick links.", false, 4500);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!bubble.hidden && !companion.contains(e.target)) {
+      hideBubble();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !bubble.hidden) {
+      hideBubble();
+    }
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    hasMouseMoved = true;
+    lastActivityAt = Date.now();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    lastActivityAt = Date.now();
+  }, { passive: true });
+
+  function scheduleBlink() {
+    const delay = 2600 + Math.random() * 3800;
+    setTimeout(() => {
+      if (!document.hidden && !isHidden && !reducedMotion) {
+        actor.classList.add('is-blinking');
+        setTimeout(() => actor.classList.remove('is-blinking'), 130);
+      }
+      scheduleBlink();
+    }, delay);
+  }
+
+  function scheduleEarTwitch() {
+    const delay = 4500 + Math.random() * 5500;
+    setTimeout(() => {
+      if (!document.hidden && !isHidden && !reducedMotion) {
+        actor.classList.add('is-ear-twitch');
+        setTimeout(() => actor.classList.remove('is-ear-twitch'), 480);
+      }
+      scheduleEarTwitch();
+    }, delay);
+  }
+
+  if (pageCtx.key === 'home') {
+    const servicesEl = document.getElementById('services');
+    if (servicesEl) {
+      servicesEl.addEventListener('mouseenter', () => {
+        if (Date.now() - lastMessageAt > 15000 && !isClickPaused) {
+          showBubble('Want to know what we do? Explore our services!', false, 5000);
+        }
+      });
+    }
+
+    document.querySelectorAll('a[href*="behance.net"]').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        if (Date.now() - lastMessageAt > 15000 && !isClickPaused) {
+          showBubble('Curious about what else we can do? Check our portfolio!', false, 5000);
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const shownSections = new Set();
+      const secObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || isHidden || isClickPaused) return;
+          const id = entry.target.id;
+          if (shownSections.has(id) || Date.now() - lastMessageAt < 14000) return;
+          shownSections.add(id);
+
+          if (id === 'reviews') {
+            showBubble('Want to see how we can help your business too?', false, 5000);
+          } else if (id === 'contact') {
+            showBubble("Need help growing your business? Let's connect!", false, 5500);
+          }
+        });
+      }, { threshold: 0.35 });
+
+      ['reviews', 'contact'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) secObs.observe(el);
+      });
+    }
+  }
+
+  function tick(now) {
+    if (lastTick === null) lastTick = now;
+    const dt = Math.min((now - lastTick) / 1000, 0.05);
+    lastTick = now;
+
+    if (!document.hidden && !isHidden && !isMobile()) {
+      const actorW = actor.offsetWidth || 84;
+      const actorH = actor.offsetHeight || 84;
+      const centerX = posX + actorW / 2;
+      const centerY = posY + actorH / 2;
+
+      const mdx = mouseX - centerX;
+      const mdy = mouseY - centerY;
+      const mDist = Math.hypot(mdx, mdy);
+      const isNearCenter = mDist < 54;
+
+      if (!reducedMotion && hasMouseMoved && !isHoverPaused && !isClickPaused && !isNearCenter) {
+        const followGap = 95;
+        if (mDist > followGap) {
+          const desiredX = mouseX - (mdx / mDist) * followGap - actorW / 2;
+          const desiredY = mouseY - (mdy / mDist) * followGap - actorH / 2;
+          const clampedTarget = clampCoords(desiredX, desiredY);
+
+          const toTargetX = clampedTarget.x - posX;
+          const toTargetY = clampedTarget.y - posY;
+          const targetDist = Math.hypot(toTargetX, toTargetY);
+
+          if (targetDist > 2) {
+            const maxSpeed = 235;
+            const desiredVelX = (toTargetX / targetDist) * Math.min(maxSpeed, targetDist * 3.2);
+            const desiredVelY = (toTargetY / targetDist) * Math.min(maxSpeed, targetDist * 3.2);
+            const accel = Math.min(1, dt * 6.5);
+
+            velX += (desiredVelX - velX) * accel;
+            velY += (desiredVelY - velY) * accel;
+
+            const nextPos = clampCoords(posX + velX * dt, posY + velY * dt);
+            posX = nextPos.x;
+            posY = nextPos.y;
+          } else {
+            velX *= 0.75;
+            velY *= 0.75;
+          }
+        } else {
+          velX *= 0.8;
+          velY *= 0.8;
+        }
+      } else {
+        velX = 0;
+        velY = 0;
+      }
+
+      const bodyLean = Math.max(-5, Math.min(5, velX * 0.025));
+      companion.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0) rotate(${bodyLean.toFixed(1)}deg)`;
+      if (!bubble.hidden) updateBubblePlacement();
+
+      if (hasMouseMoved && !reducedMotion) {
+        const rect = actor.getBoundingClientRect();
+        const rcx = rect.left + rect.width / 2;
+        const rcy = rect.top + rect.height / 2;
+        const hdx = mouseX - rcx;
+        const hdy = mouseY - rcy;
+        const hDist = Math.hypot(hdx, hdy);
+
+        const targetYaw = Math.max(-16, Math.min(16, (hdx / 250) * 16));
+        const targetPitch = Math.max(-12, Math.min(12, (-hdy / 250) * 12));
+        const targetNeckX = Math.max(-4.5, Math.min(4.5, hdx / 80));
+        const targetNeckY = Math.max(-3.5, Math.min(3.5, hdy / 80));
+
+        const lerpFactor = Math.min(1, dt * 11);
+        smoothYaw += (targetYaw - smoothYaw) * lerpFactor;
+        smoothPitch += (targetPitch - smoothPitch) * lerpFactor;
+        smoothNeckX += (targetNeckX - smoothNeckX) * lerpFactor;
+        smoothNeckY += (targetNeckY - smoothNeckY) * lerpFactor;
+
+        head.style.transform = `perspective(420px) translate3d(${smoothNeckX.toFixed(1)}px, ${smoothNeckY.toFixed(1)}px, 0) rotateY(${smoothYaw.toFixed(1)}deg) rotateX(${smoothPitch.toFixed(1)}deg)`;
+
+        if (eyeLeft && eyeRight) {
+          const ex = Math.max(-2.4, Math.min(2.4, hdx / 115));
+          const ey = Math.max(-2.0, Math.min(2.0, hdy / 115));
+          const eyeTx = `translate3d(${ex.toFixed(1)}px, ${ey.toFixed(1)}px, 0)`;
+          eyeLeft.style.transform = eyeTx;
+          eyeRight.style.transform = eyeTx;
+        }
+
+        actor.classList.toggle('is-curious', hDist < 170);
+      }
+
+      const isTypingInForm = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/i.test(document.activeElement.tagName);
+      if (!pageCtx.quietMode && !isTypingInForm && now - lastIdleCheck > 5000) {
+        lastIdleCheck = now;
+        if (Date.now() - lastActivityAt > 20000 && Date.now() - lastMessageAt > 26000 && bubble.hidden) {
+          showBubble(pageCtx.panelPrompt, false, 5000);
+        }
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function startScout() {
+    setScoutVisibility(isHidden);
+    updatePauseVisuals();
+    if (!isMobile()) {
+      const start = getInitialSpawn();
+      posX = start.x;
+      posY = start.y;
+      companion.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0)`;
+    }
+    if (!isHidden && !pageCtx.quietMode && pageCtx.welcome) {
+      setTimeout(() => {
+        showBubble(pageCtx.welcome, false, 5500);
+      }, 900);
+    }
+    scheduleBlink();
+    scheduleEarTwitch();
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => {
+    if (!isMobile()) {
+      const clamped = clampCoords(posX, posY);
+      posX = clamped.x;
+      posY = clamped.y;
+      companion.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0)`;
+      if (!bubble.hidden) updateBubblePlacement();
+    }
+  }, { passive: true });
+
+  if (window.__tokLoaderDone && !document.body.classList.contains('tok-loader-active')) {
+    startScout();
+  } else {
+    window.addEventListener('tok:loaderDone', startScout, { once: true });
+  }
+}
+
+/* ==========================================================================
+   14. HERO INVISIBLE INTERACTIVE SERVICE ORBIT (DESKTOP & LAPTOP ONLY)
+   ========================================================================== */
+function initHeroServiceOrbit() {
+  const orbit = document.getElementById('hero-service-orbit');
+  if (!orbit) return;
+
+  const pills = Array.from(orbit.querySelectorAll('.hero_orbit_pill'));
+  if (!pills.length) return;
+
+  const isMobile = () => window.innerWidth <= 768;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isMobile()) return;
+
+  const total = pills.length;
+  const ORBIT_SPEED = 0.22; // Smooth clockwise rotation (rad/sec)
+  let baseAngle = -Math.PI / 2;
+  let isPaused = false;
+  let lastTime = null;
+  let rafId = null;
+
+  function getRadii() {
+    const w = window.innerWidth;
+    if (w <= 1024) return { rx: 215, ry: 175 };
+    return { rx: 265, ry: 205 };
+  }
+
+  function renderOrbit() {
+    if (isMobile()) return;
+    const { rx, ry } = getRadii();
+    pills.forEach((pill, i) => {
+      const angle = baseAngle + (i * Math.PI * 2) / total;
+      const x = Math.cos(angle) * rx;
+      const y = Math.sin(angle) * ry;
+      pill.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0)`;
+    });
+  }
+
+  function tick(now) {
+    if (isMobile()) {
+      rafId = null;
+      return;
+    }
+    if (lastTime === null) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    if (!document.hidden && !isPaused && !reducedMotion) {
+      baseAngle += ORBIT_SPEED * dt;
+      renderOrbit();
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener('mouseenter', () => { isPaused = true; });
+    pill.addEventListener('mouseleave', () => { isPaused = false; });
+    pill.addEventListener('focusin', () => { isPaused = true; });
+    pill.addEventListener('focusout', () => { isPaused = false; });
+  });
+
+  window.addEventListener('resize', () => {
+    if (isMobile()) return;
+    renderOrbit();
+    if (rafId === null) {
+      lastTime = null;
+      rafId = requestAnimationFrame(tick);
+    }
+  }, { passive: true });
+
+  renderOrbit();
+  if (!reducedMotion) {
+    rafId = requestAnimationFrame(tick);
+  }
+}

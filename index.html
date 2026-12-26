@@ -17,6 +17,10 @@
 
   <!-- External Modular Stylesheet -->
   <link rel="stylesheet" href="style.css">
+  <!-- Preload Above-the-Fold LCP Hero Image -->
+  <link rel="preload" as="image" href="assets/images/hero-team-reference.webp"
+    imagesrcset="assets/images/hero-team-reference-500.webp 500w, assets/images/hero-team-reference.webp 900w"
+    imagesizes="(max-width: 768px) 92vw, 600px" fetchpriority="high">
 
   <!-- Immediate Session Check (Prevents Flash on Internal Navigation) -->
   <script>
@@ -119,8 +123,8 @@
 
       <!-- Brand Logo -->
       <a href="#hero" class="nav_brand" aria-label="Things of Kaushal Home">
-        <img src="assets/images/tok-logo.png" alt="Things of Kaushal Official Logo" class="brand-logo-img" width="40"
-          height="37">
+        <img src="assets/images/tok-logo.webp" alt="Things of Kaushal Official Logo" class="brand-logo-img" width="40"
+          height="37" decoding="async">
         <span class="brand-text">
           <span class="brand-name">Things of Kaushal <span class="brand-dot"></span></span>
         </span>
@@ -227,7 +231,7 @@
                     <div class="item_icon">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
                         <polyline points="2 17 12 22 22 17"></polyline>
                         <polyline points="2 12 12 17 22 12"></polyline>
                       </svg>
@@ -301,7 +305,7 @@
                     <div class="item_icon">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2">
-                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                        <path d="M23 7l-7 5 7 5V7z"></path>
                         <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
                       </svg>
                     </div>
@@ -324,7 +328,7 @@
 
       <!-- Nav Action CTAs -->
       <div class="nav_actions">
-        <button type="button" class="button_primary is-nav" onclick="openDemoModal()">
+        <button type="button" class="button_primary is-nav" data-open-demo="">
           <span>Schedule a Demo</span>
           <span class="btn_arrow">→</span>
         </button>
@@ -345,35 +349,35 @@
     <!-- Mobile Drawer Navigation -->
     <div class="mobile_nav_drawer" id="mobile-nav-drawer">
       <div class="mobile_nav_links">
-        <a href="#hero" class="mobile_nav_link" onclick="closeMobileMenu()">Home</a>
-        <a href="about/our-story/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">About Us</a>
+        <a href="#hero" class="mobile_nav_link" data-close-mobile>Home</a>
+        <a href="about/our-story/index.html" class="mobile_nav_link" data-close-mobile>About Us</a>
         <div class="mobile_services_sublinks" style="margin-bottom: 0.5rem;">
-          <a href="about/our-story/index.html" onclick="closeMobileMenu()">•
+          <a href="about/our-story/index.html" data-close-mobile>•
             Our Story</a>
-          <a href="process.html" onclick="closeMobileMenu()">• Our Process</a>
-          <a href="about/why-choose-us/index.html" onclick="closeMobileMenu()">• Why Choose Us</a>
-          <a href="about/our-creative-philosophy/index.html" onclick="closeMobileMenu()">• Our Creative Philosophy</a>
+          <a href="process.html" data-close-mobile>• Our Process</a>
+          <a href="about/why-choose-us/index.html" data-close-mobile>• Why Choose Us</a>
+          <a href="about/our-creative-philosophy/index.html" data-close-mobile>• Our Creative Philosophy</a>
         </div>
-        <a href="services/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">Services</a>
+        <a href="services/index.html" class="mobile_nav_link" data-close-mobile>Services</a>
         <div class="mobile_services_sublinks">
-          <a href="services/graphic-designing/index.html" onclick="closeMobileMenu()">• Graphic Designing</a>
-          <a href="services/social-media-marketing/index.html" onclick="closeMobileMenu()">• Social Media Marketing</a>
-          <a href="services/performance-ads/index.html" onclick="closeMobileMenu()">• Performance Ads</a>
-          <a href="services/content-marketing/index.html" onclick="closeMobileMenu()">• Content Marketing</a>
-          <a href="services/web-development/index.html" onclick="closeMobileMenu()">• Web Development</a>
-          <a href="services/video-editing/index.html" onclick="closeMobileMenu()">• Video Editing & Motion Graphics</a>
+          <a href="services/graphic-designing/index.html" data-close-mobile>• Graphic Designing</a>
+          <a href="services/social-media-marketing/index.html" data-close-mobile>• Social Media Marketing</a>
+          <a href="services/performance-ads/index.html" data-close-mobile>• Performance Ads</a>
+          <a href="services/content-marketing/index.html" data-close-mobile>• Content Marketing</a>
+          <a href="services/web-development/index.html" data-close-mobile>• Web Development</a>
+          <a href="services/video-editing/index.html" data-close-mobile>• Video Editing & Motion Graphics</a>
         </div>
-        <a href="#reviews" class="mobile_nav_link" onclick="closeMobileMenu()">Customer Reviews</a>
+        <a href="#reviews" class="mobile_nav_link" data-close-mobile>Customer Reviews</a>
         <a href="https://www.behance.net/kaushalmandova" target="_blank" rel="noopener noreferrer"
-          class="mobile_nav_link" onclick="closeMobileMenu()">Portfolio</a>
-        <a href="contact/index.html" class="mobile_nav_link" onclick="closeMobileMenu()">Contact</a>
+          class="mobile_nav_link" data-close-mobile>Portfolio</a>
+        <a href="contact/index.html" class="mobile_nav_link" data-close-mobile>Contact</a>
 
         <div class="mobile_drawer_ctas">
-          <button type="button" class="button_primary w-full" onclick="closeMobileMenu(); openDemoModal();">
+          <button type="button" class="button_primary w-full" data-close-mobile data-open-demo="">
             <span>Schedule a Demo</span>
             <span class="btn_arrow">→</span>
           </button>
-          <a href="tel:+918949681812" class="button_secondary w-full" onclick="closeMobileMenu()">
+          <a href="tel:+918949681812" class="button_secondary w-full" data-close-mobile>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path
                 d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -406,12 +410,12 @@
             </div>
 
             <p class="hero_description">
-              We help businesses build their online presence through creative design, digital marketing, and websites
-              that bring more customers.
+              Helping businesses grow online through professional digital marketing and web design services. Let the
+              experts help you drive customer engagement &amp; business growth.
             </p>
 
             <div class="hero_button_group">
-              <button type="button" class="button_primary" onclick="openDemoModal('Hero CTA')">
+              <button type="button" class="button_primary" data-open-demo="Hero CTA">
                 <span>Schedule a Demo</span>
                 <span class="btn_arrow">→</span>
               </button>
@@ -429,8 +433,70 @@
           <div class="hero_photo_container">
             <div class="hero_photo_backdrop"></div>
             <div class="hero_photo_card">
-              <img src="assets/images/hero-team-reference.jpg" alt="Things of Kaushal Creative Strategy Team"
-                class="hero_photo_img" width="600" height="380" fetchpriority="high">
+              <img src="assets/images/hero-team-reference.webp"
+                srcset="assets/images/hero-team-reference-500.webp 500w, assets/images/hero-team-reference.webp 900w"
+                sizes="(max-width: 768px) 92vw, 600px" alt="Things of Kaushal Creative Strategy Team"
+                class="hero_photo_img" width="600" height="380" fetchpriority="high" decoding="async">
+            </div>
+
+            <!-- Invisible Interactive Service Orbit (Desktop & Laptop Only) -->
+            <div class="hero_orbit_layer" id="hero-service-orbit" aria-label="Services Quick Orbit">
+              <a href="services/graphic-designing/index.html" class="hero_orbit_pill">
+                <span class="hero_orbit_pill_inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                  <span>Graphic Design</span>
+                </span>
+              </a>
+              <a href="services/performance-ads/index.html" class="hero_orbit_pill">
+                <span class="hero_orbit_pill_inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                  <span>Performance Ads</span>
+                </span>
+              </a>
+              <a href="services/content-marketing/index.html" class="hero_orbit_pill">
+                <span class="hero_orbit_pill_inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span>Content &amp; SEO</span>
+                </span>
+              </a>
+              <a href="services/web-development/index.html" class="hero_orbit_pill">
+                <span class="hero_orbit_pill_inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                  <span>Website Development</span>
+                </span>
+              </a>
+              <a href="services/video-editing/index.html" class="hero_orbit_pill">
+                <span class="hero_orbit_pill_inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M23 7l-7 5 7 5V7z"></path>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                  </svg>
+                  <span>Video Editing</span>
+                </span>
+              </a>
+              <a href="services/social-media-marketing/index.html" class="hero_orbit_pill">
+                <span class="hero_orbit_pill_inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  </svg>
+                  <span>Social Media Management</span>
+                </span>
+              </a>
             </div>
           </div>
 
@@ -614,16 +680,17 @@
             <span>Sample Verified Client Feedback</span>
           </div>
           <h2 class="h2 feedback_quote">
-            “Things of Kaushal has been <span class="text-ai-gradient">one of the best creative partners</span> we’ve
-            worked with — helping us eliminate guesswork and make smarter digital marketing decisions.”
+            “Things of Kaushal has been <span class="text-ai-gradient">one of the best digital marketing agencies in
+              Udaipur</span>. Their SEO services helped us eliminate guesswork and make smarter decisions about our
+            online growth.”
           </h2>
           <div class="feedback_button_group">
             <button type="button" class="button_secondary feedback_btn_discuss"
-              onclick="openDemoModal('Client Growth Discussion')">
+              data-open-demo="Client Growth Discussion">
               <span class="btn_play_icon">►</span>
               <span>Discuss Your Brand's Growth</span>
             </button>
-            <button type="button" class="button_primary feedback_btn_about" onclick="openAboutMenu()">
+            <button type="button" class="button_primary feedback_btn_about" data-open-about>
               <span>About Us</span>
               <span class="btn_arrow">→</span>
             </button>
@@ -646,8 +713,8 @@
             How We Turn Ideas Into <span class="highlight-blue text-ai-gradient">Digital Growth.</span>
           </h2>
           <p class="body-md text-dim" style="font-size: 1.05rem; line-height: 1.65; color: rgba(250, 250, 250, 0.75);">
-            Every successful digital project starts with a clear process. We combine business understanding, strategic
-            planning and creative execution to build meaningful digital experiences.
+            Every successful project starts with a clear plan. We use creative ideas and digital marketing services to
+            help businesses reach more people and grow online.
           </p>
         </div>
 
@@ -662,17 +729,16 @@
             </div>
             <h3 class="process_preview_title">First, We Understand Your Business.</h3>
             <p class="process_preview_desc">
-              We start by learning about your business, your audience, your goals and the challenges you face.
-              Understanding your market and opportunities helps us establish the right direction before beginning any
-              creative work.
+              We learn about your business, your customers, your goals and your needs. We also study your market and
+              use search engine optimization to help your business reach the right people.
             </p>
             <div class="process_preview_activities">
               <span class="process_activities_title">Key Activities</span>
               <ul class="process_activities_list">
                 <li>Business Understanding</li>
+                <li>SEO Services</li>
                 <li>Target Audience Research</li>
-                <li>Competitor Analysis</li>
-                <li>Goal Identification</li>
+                <li>Market Analysis</li>
               </ul>
             </div>
           </div>
@@ -683,18 +749,18 @@
               <span class="process_preview_category">STRATEGY &amp; PLANNING</span>
               <span class="process_preview_number">02</span>
             </div>
-            <h3 class="process_preview_title">Clarity Before Creativity.</h3>
+            <h3 class="process_preview_title">A Clear Plan for Better Growth.</h3>
             <p class="process_preview_desc">
-              We turn research into a structured direction for your brand. From marketing strategy and platform
-              selection to content planning and creative direction, every decision has a clear purpose.
+              Our digital marketing agency creates simple plans to help businesses grow. We use content writing services
+              and copywriting services to share clear messages with the right audience.
             </p>
             <div class="process_preview_activities">
               <span class="process_activities_title">Key Activities</span>
               <ul class="process_activities_list">
-                <li>Marketing Strategy</li>
-                <li>Platform Selection</li>
-                <li>Content Planning</li>
-                <li>Creative Direction</li>
+                <li>Digital Marketing Strategy</li>
+                <li>Content Writing Service</li>
+                <li>Copywriting Service</li>
+                <li>Campaign Planning</li>
               </ul>
             </div>
           </div>
@@ -705,19 +771,19 @@
               <span class="process_preview_category">CREATIVE EXECUTION</span>
               <span class="process_preview_number">03</span>
             </div>
-            <h3 class="process_preview_title">Turning Ideas Into Visual Experiences.</h3>
+            <h3 class="process_preview_title">Turning Ideas Into Digital Experiences.</h3>
             <p class="process_preview_desc">
-              We transform planned strategies into meaningful digital experiences through graphic design, branding,
-              social media content, video editing, website development and digital marketing creatives.
+              We turn our plans into real work through graphic design, social media management, website development, and
+              online advertising. Our digital marketing company helps businesses connect with more customers.
             </p>
             <div class="process_preview_activities">
               <span class="process_activities_title">Key Activities</span>
               <ul class="process_activities_list">
                 <li>Graphic Designing</li>
-                <li>Branding &amp; Visual Identity</li>
-                <li>Social Media Creatives</li>
+                <li>Social Media Management</li>
+                <li>Google Ads &amp; Meta Ads</li>
                 <li>Video Editing</li>
-                <li>Website Development</li>
+                <li>Professional Website Design</li>
               </ul>
             </div>
           </div>
@@ -742,7 +808,7 @@
         <div class="services_header_row">
           <div>
             <div class="ai-pill-badge">Full-Spectrum Growth</div>
-            <h2 class="h2">Our <span class="highlight-blue">Services</span>
+            <h2 class="h2">Our <span class="highlight-blue">Digital Marketing Services</span>
             </h2>
           </div>
           <a href="services/index.html" class="button_secondary">
@@ -785,13 +851,13 @@
               <!-- 1. Graphic Designing -->
               <article class="service_card pc_card" id="service-graphic" data-pc-card="0">
                 <div class="service_card_placeholder_white">
-                  <img src="assets/images/service-graphic-designing.jpg" alt="Graphic Designing - Things of Kaushal"
-                    loading="lazy" width="600" height="360" draggable="false">
+                  <img src="assets/images/service-graphic-designing.webp" alt="Graphic Designing - Things of Kaushal"
+                    loading="lazy" decoding="async" width="600" height="360" draggable="false">
                 </div>
                 <div class="service_card_body">
                   <h3 class="h5">Graphic Designing</h3>
-                  <p class="service_desc">Memorable visual identities, custom packaging, 3D brand assets, and high-impact
-                    marketing collateral engineered to command market authority.</p>
+                  <p class="service_desc">We create professional logos, brand visuals, promotional designs, and custom
+                    graphics that help businesses build a strong identity and connect with customers.</p>
                   <a href="services/graphic-designing/index.html" class="service_explore_btn">
                     <span>Explore Service</span>
                     <span class="btn_arrow">→</span>
@@ -802,8 +868,8 @@
               <!-- 2. Social Media Marketing -->
               <article class="service_card pc_card" id="service-social" data-pc-card="1">
                 <div class="service_card_placeholder_white">
-                  <img src="assets/images/service-social-media.jpg" alt="Social Media Marketing - Things of Kaushal"
-                    loading="lazy" width="600" height="360" draggable="false">
+                  <img src="assets/images/service-social-media.webp" alt="Social Media Marketing - Things of Kaushal"
+                    loading="lazy" decoding="async" width="600" height="360" draggable="false">
                 </div>
                 <div class="service_card_body">
                   <h3 class="h5">Social Media Marketing</h3>
@@ -819,8 +885,8 @@
               <!-- 3. Performance Ads -->
               <article class="service_card pc_card" id="service-ads" data-pc-card="2">
                 <div class="service_card_placeholder_white">
-                  <img src="assets/images/service-performance-ads.jpg" alt="Performance Ads - Things of Kaushal"
-                    loading="lazy" width="600" height="360" draggable="false">
+                  <img src="assets/images/service-performance-ads.webp" alt="Performance Ads - Things of Kaushal"
+                    loading="lazy" decoding="async" width="600" height="360" draggable="false">
                 </div>
                 <div class="service_card_body">
                   <h3 class="h5">Performance Ads</h3>
@@ -836,9 +902,9 @@
               <!-- 4. Content Marketing & SEO -->
               <article class="service_card pc_card" id="service-content" data-pc-card="3">
                 <div class="service_card_placeholder_white">
-                  <img src="assets/images/service-content-marketing.jpg"
-                    alt="Content Marketing &amp; SEO - Things of Kaushal" loading="lazy" width="600" height="360"
-                    draggable="false">
+                  <img src="assets/images/service-content-marketing.webp"
+                    alt="Content Marketing &amp; SEO - Things of Kaushal" loading="lazy" decoding="async" width="600"
+                    height="360" draggable="false">
                 </div>
                 <div class="service_card_body">
                   <h3 class="h5">Content Marketing &amp; SEO</h3>
@@ -854,8 +920,8 @@
               <!-- 5. Web Development -->
               <article class="service_card pc_card" id="service-web" data-pc-card="4">
                 <div class="service_card_placeholder_white">
-                  <img src="assets/images/service-web-development.jpg" alt="Web Development - Things of Kaushal"
-                    loading="lazy" width="600" height="360" draggable="false">
+                  <img src="assets/images/service-web-development.webp" alt="Web Development - Things of Kaushal"
+                    loading="lazy" decoding="async" width="600" height="360" draggable="false">
                 </div>
                 <div class="service_card_body">
                   <h3 class="h5">Web Development</h3>
@@ -871,9 +937,9 @@
               <!-- 6. Video Editing & Motion Graphics -->
               <article class="service_card pc_card" id="service-video" data-pc-card="5">
                 <div class="service_card_placeholder_white">
-                  <img src="assets/images/service-video-editing.jpg"
-                    alt="Video Editing &amp; Motion Graphics - Things of Kaushal" loading="lazy" width="600"
-                    height="360" draggable="false">
+                  <img src="assets/images/service-video-editing.webp"
+                    alt="Video Editing &amp; Motion Graphics - Things of Kaushal" loading="lazy" decoding="async"
+                    width="600" height="360" draggable="false">
                 </div>
                 <div class="service_card_body">
                   <h3 class="h5">Video Editing &amp; Motion Graphics</h3>
@@ -930,14 +996,15 @@
         <div class="solutions_grid fg_gallery" id="floating-solutions-gallery">
 
           <div class="section_title_tile">
-            <h2 class="h2">More Ways to<span class="highlight-blue">Grow your business</span></h2>
+            <h2 class="h2 fg_center_heading">More Ways to <span class="highlight-blue">Grow Your Business</span></h2>
           </div>
 
           <!-- Interactive Card: Digital Growth Strategy -->
-          <div class="sol_tile_card" onclick="openDemoModal('Digital Growth Strategy')">
+          <div class="sol_tile_card" role="button" tabindex="0" data-open-demo="Digital Growth Strategy">
             <div>
               <h3 class="h5">Digital Growth Strategy</h3>
-              <p>We create a clear digital plan to help your business reach the right people and grow online.</p>
+              <p>Our digital marketing agency creates simple growth plans to help businesses reach the right people
+                through online marketing and SEO.</p>
             </div>
             <div class="tile_action_link">
               <span>Learn more</span>
@@ -952,10 +1019,11 @@
           </div>
 
           <!-- Interactive Card 1 -->
-          <div class="sol_tile_card" onclick="openDemoModal('E-Commerce Scaling')">
+          <div class="sol_tile_card" role="button" tabindex="0" data-open-demo="E-Commerce Scaling">
             <div>
               <h3 class="h5">Online Scaling</h3>
-              <p>We help businesses grow online through websites, digital marketing, and online sales.</p>
+              <p>We help businesses grow online through digital marketing services in India, professional websites, and
+                smart online plans that bring more customers.</p>
             </div>
             <div class="tile_action_link">
               <span>Learn more</span>
@@ -970,11 +1038,11 @@
           </div>
 
           <!-- Interactive Card 2 -->
-          <div class="sol_tile_card" onclick="openDemoModal('Brand Authority')">
+          <div class="sol_tile_card" role="button" tabindex="0" data-open-demo="Brand Authority">
             <div>
               <h3 class="h5">Offline Scaling</h3>
-              <p>We help local businesses reach more customers through better branding and marketing.
-              </p>
+              <p>We help local businesses grow through digital marketing services in Udaipur and across Rajasthan with
+                better branding and creative marketing ideas.</p>
             </div>
             <div class="tile_action_link">
               <span>Learn more</span>
@@ -989,10 +1057,11 @@
           </div>
 
           <!-- Interactive Card 3 -->
-          <div class="sol_tile_card" onclick="openDemoModal('High-Ticket Lead Funnels')">
+          <div class="sol_tile_card" role="button" tabindex="0" data-open-demo="High-Ticket Lead Funnels">
             <div>
               <h3 class="h5">Brand Building</h3>
-              <p>We help your business build a strong identity with attractive designs and clear messages.</p>
+              <p>Our digital marketing company helps businesses build a strong identity through attractive designs,
+                clear messages and creative branding.</p>
             </div>
             <div class="tile_action_link">
               <span>Learn more</span>
@@ -1007,10 +1076,11 @@
           </div>
 
           <!-- Interactive Card 4 -->
-          <div class="sol_tile_card" onclick="openDemoModal('Video-First Retention')">
+          <div class="sol_tile_card" role="button" tabindex="0" data-open-demo="Video-First Retention">
             <div>
               <h3 class="h5">Lead Generation</h3>
-              <p>We help your business get more customer inquiries through online ads and marketing campaigns.
+              <p>We help businesses get more customer inquiries through Google Ads, Meta Ads and smart online advertising
+                campaigns.</p>
             </div>
             <div class="tile_action_link">
               <span>Learn more</span>
@@ -1025,10 +1095,11 @@
           </div>
 
           <!-- Interactive Card 5 -->
-          <div class="sol_tile_card" onclick="openDemoModal('Modern Rebranding')">
+          <div class="sol_tile_card" role="button" tabindex="0" data-open-demo="Modern Rebranding">
             <div>
               <h3 class="h5">Video & Content Marketing</h3>
-              <p>We create videos and useful content to promote your business and attract more people.</p>
+              <p>Our content writing service and copywriting service help businesses share useful information through
+                videos, blogs, and social media content.</p>
             </div>
             <div class="tile_action_link">
               <span>Learn more</span>
@@ -1062,56 +1133,56 @@
           <!-- Group 1 (2x4 = 8 cards to ensure seamless coverage on wide screens) -->
           <div class="ig_marquee_group">
             <button type="button" class="ig_card" data-ig-index="0" aria-label="View Instagram Post 1">
-              <img src="assets/images/instagram/post-1.jpg" alt="ThingsOfKaushal — Your Vision x Our Strategy Duo">
+              <img src="assets/images/instagram/post-1.webp" alt="ThingsOfKaushal — Your Vision x Our Strategy Duo" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="1" aria-label="View Instagram Post 2">
-              <img src="assets/images/instagram/post-2.jpg" alt="ThingsOfKaushal — Happy Ganesh Chaturthi Creative">
+              <img src="assets/images/instagram/post-2.webp" alt="ThingsOfKaushal — Happy Ganesh Chaturthi Creative" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="2" aria-label="View Instagram Post 3">
-              <img src="assets/images/instagram/post-3.jpg" alt="ThingsOfKaushal — Happy Janmashtami Creative">
+              <img src="assets/images/instagram/post-3.webp" alt="ThingsOfKaushal — Happy Janmashtami Creative" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="3" aria-label="View Instagram Post 4">
-              <img src="assets/images/instagram/post-4.jpg" alt="ThingsOfKaushal — Brand Identity Typography Post">
+              <img src="assets/images/instagram/post-4.webp" alt="ThingsOfKaushal — Brand Identity Typography Post" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="0" aria-label="View Instagram Post 1">
-              <img src="assets/images/instagram/post-1.jpg" alt="ThingsOfKaushal — Your Vision x Our Strategy Duo">
+              <img src="assets/images/instagram/post-1.webp" alt="ThingsOfKaushal — Your Vision x Our Strategy Duo" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="1" aria-label="View Instagram Post 2">
-              <img src="assets/images/instagram/post-2.jpg" alt="ThingsOfKaushal — Happy Ganesh Chaturthi Creative">
+              <img src="assets/images/instagram/post-2.webp" alt="ThingsOfKaushal — Happy Ganesh Chaturthi Creative" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="2" aria-label="View Instagram Post 3">
-              <img src="assets/images/instagram/post-3.jpg" alt="ThingsOfKaushal — Happy Janmashtami Creative">
+              <img src="assets/images/instagram/post-3.webp" alt="ThingsOfKaushal — Happy Janmashtami Creative" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="3" aria-label="View Instagram Post 4">
-              <img src="assets/images/instagram/post-4.jpg" alt="ThingsOfKaushal — Brand Identity Typography Post">
+              <img src="assets/images/instagram/post-4.webp" alt="ThingsOfKaushal — Brand Identity Typography Post" width="280" height="350" loading="lazy" decoding="async">
             </button>
           </div>
 
           <!-- Group 2 (Identical duplicate for seamless -50% infinite loop) -->
           <div class="ig_marquee_group" aria-hidden="true">
             <button type="button" class="ig_card" data-ig-index="0" tabindex="-1">
-              <img src="assets/images/instagram/post-1.jpg" alt="">
+              <img src="assets/images/instagram/post-1.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="1" tabindex="-1">
-              <img src="assets/images/instagram/post-2.jpg" alt="">
+              <img src="assets/images/instagram/post-2.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="2" tabindex="-1">
-              <img src="assets/images/instagram/post-3.jpg" alt="">
+              <img src="assets/images/instagram/post-3.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="3" tabindex="-1">
-              <img src="assets/images/instagram/post-4.jpg" alt="">
+              <img src="assets/images/instagram/post-4.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="0" tabindex="-1">
-              <img src="assets/images/instagram/post-1.jpg" alt="">
+              <img src="assets/images/instagram/post-1.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="1" tabindex="-1">
-              <img src="assets/images/instagram/post-2.jpg" alt="">
+              <img src="assets/images/instagram/post-2.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="2" tabindex="-1">
-              <img src="assets/images/instagram/post-3.jpg" alt="">
+              <img src="assets/images/instagram/post-3.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
             <button type="button" class="ig_card" data-ig-index="3" tabindex="-1">
-              <img src="assets/images/instagram/post-4.jpg" alt="">
+              <img src="assets/images/instagram/post-4.webp" alt="" width="280" height="350" loading="lazy" decoding="async">
             </button>
           </div>
         </div>
@@ -1131,7 +1202,7 @@
           </div>
 
           <div style="display: flex; align-items: center; gap: 1rem;">
-            <button type="button" class="button_secondary" onclick="openDemoModal('Client Testimonials')">
+            <button type="button" class="button_secondary" data-open-demo="Client Testimonials">
               <span>Schedule a Strategy Call</span>
               <span class="curvy-line">
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
@@ -1193,9 +1264,9 @@
                   </div>
                 </div>
                 <div class="dc_card_media">
-                  <img src="assets/images/reviews/02-kaushal-tuition-classes.png"
+                  <img src="assets/images/reviews/02-kaushal-tuition-classes.webp"
                     alt="Kaushal Tuition Classes - Promotional Creative and Video Editing" class="dc_card_image"
-                    width="320" height="240" loading="lazy">
+                    width="320" height="240" loading="lazy" decoding="async">
                 </div>
               </article>
 
@@ -1211,9 +1282,9 @@
                   </div>
                 </div>
                 <div class="dc_card_media">
-                  <img src="assets/images/reviews/03-handicraft-by-meenal.png"
+                  <img src="assets/images/reviews/03-handicraft-by-meenal.webp"
                     alt="Handicraft Items by Meenal - Product Advertising and Video Editing" class="dc_card_image"
-                    width="320" height="240" loading="lazy">
+                    width="320" height="240" loading="lazy" decoding="async">
                 </div>
               </article>
 
@@ -1229,9 +1300,9 @@
                   </div>
                 </div>
                 <div class="dc_card_media">
-                  <img src="assets/images/reviews/04-shree-ram-mobiles.png"
+                  <img src="assets/images/reviews/04-shree-ram-mobiles.webp"
                     alt="Shree Ram Mobiles - Promotional Retail Design and Video Editing" class="dc_card_image"
-                    width="320" height="240" loading="lazy">
+                    width="320" height="240" loading="lazy" decoding="async">
                 </div>
               </article>
 
@@ -1247,9 +1318,9 @@
                   </div>
                 </div>
                 <div class="dc_card_media" style="background-color: #0c0b13;">
-                  <img src="assets/images/reviews/05-prateek-beauty-parlour.png"
+                  <img src="assets/images/reviews/05-prateek-beauty-parlour.webp"
                     alt="Prateek Beauty Parlour - Video Editing and Social Media Marketing" class="dc_card_image"
-                    width="280" height="230" loading="lazy">
+                    width="280" height="230" loading="lazy" decoding="async">
                 </div>
               </article>
 
@@ -1257,11 +1328,11 @@
           </div>
 
           <div class="dc_dots" role="tablist" aria-label="Select client review">
-            <button type="button" class="dc_dot active" data-dc-dot="0" aria-label="Review 1: CA Satyajeet Maheshwari"></button>
-            <button type="button" class="dc_dot" data-dc-dot="1" aria-label="Review 2: Kaushal Tuition Classes"></button>
-            <button type="button" class="dc_dot" data-dc-dot="2" aria-label="Review 3: Handicraft Items by Meenal"></button>
-            <button type="button" class="dc_dot" data-dc-dot="3" aria-label="Review 4: Shree Ram Mobiles"></button>
-            <button type="button" class="dc_dot" data-dc-dot="4" aria-label="Review 5: Prateek Beauty Parlour"></button>
+            <button type="button" class="dc_dot active" role="tab" aria-selected="true" data-dc-dot="0" aria-label="Review 1: CA Satyajeet Maheshwari"></button>
+            <button type="button" class="dc_dot" role="tab" aria-selected="false" data-dc-dot="1" aria-label="Review 2: Kaushal Tuition Classes"></button>
+            <button type="button" class="dc_dot" role="tab" aria-selected="false" data-dc-dot="2" aria-label="Review 3: Handicraft Items by Meenal"></button>
+            <button type="button" class="dc_dot" role="tab" aria-selected="false" data-dc-dot="3" aria-label="Review 4: Shree Ram Mobiles"></button>
+            <button type="button" class="dc_dot" role="tab" aria-selected="false" data-dc-dot="4" aria-label="Review 5: Prateek Beauty Parlour"></button>
           </div>
         </div>
 
@@ -1278,7 +1349,7 @@
             <p class="cta_subtext">Every Business Deserves Smarter Decisions.</p>
           </div>
           <div class="cta_button_wrapper">
-            <button type="button" class="button_primary is-large" onclick="openDemoModal('Bottom CTA')">
+            <button type="button" class="button_primary is-large" data-open-demo="Bottom CTA">
               <span>Schedule a Demo</span>
               <span class="curvy-line">
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
@@ -1319,8 +1390,8 @@
         <!-- Column 1: Brand Identity -->
         <div class="footer_col_brand">
           <a href="#hero" class="footer_logo_link" aria-label="Things of Kaushal Home">
-            <img src="assets/images/tok-logo.png" alt="Things of Kaushal" class="footer_logo_img" width="54" height="48"
-              loading="lazy">
+            <img src="assets/images/tok-logo.webp" alt="Things of Kaushal" class="footer_logo_img" width="54" height="48"
+              loading="lazy" decoding="async">
           </a>
           <div class="footer_brand_name">Things of Kaushal</div>
           <div class="footer_tagline">Every Business Deserves Smarter Decisions.</div>
@@ -1398,9 +1469,8 @@
         <p class="footer_copyright">&copy; 2026 Things of Kaushal. All rights reserved. Built with AI-First
           Architecture.</p>
         <div class="footer_legal_links">
-          <a href="legal.html#privacy">Privacy Policy</a>
-          <a href="legal.html#terms">Terms of Service</a>
-          <a href="legal.html#cookies">Cookie Policy</a>
+          <a href="privacy-policy/index.html">Privacy Policy</a>
+          <a href="terms-and-conditions/index.html">Terms and Conditions</a>
         </div>
       </div>
     </div>
@@ -1409,9 +1479,10 @@
 
 
   <!-- ==================== SCHEDULE A DEMO MODAL DIALOG (AI POPUP) ==================== -->
-  <div class="demo_modal_backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="demo_modal_backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title"
+    aria-hidden="true">
     <div class="demo_modal_dialog">
-      <button class="modal_close_btn" onclick="closeDemoModal()" aria-label="Close modal" type="button">
+      <button class="modal_close_btn" data-close-demo aria-label="Close modal" type="button">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="2" x2="12" y2="12"></line>
@@ -1421,14 +1492,14 @@
 
       <div class="modal_header">
         <span class="badge_modal">Things of Kaushal • Strategic Demo</span>
-        <h3 class="h3 modal_title">Schedule a Strategic Demo</h3>
+        <h3 class="h3 modal_title" id="demo-modal-title">Schedule a Strategic Demo</h3>
         <p class="modal_sub">Discover how creative design and smarter digital decisions can elevate your brand.</p>
       </div>
 
       <!-- Gravity Forms Style Validation Summary -->
       <div class="form_validation_summary" id="form-val-summary" role="alert" style="display: none;"></div>
 
-      <form class="demo_modal_form" id="demo-form" onsubmit="handleDemoSubmit(event)" novalidate>
+      <form class="demo_modal_form" id="demo-form" data-demo-form novalidate>
         <div class="form_group">
           <label for="client-name">Your Full Name <span class="required_star" style="color: #ef4444;">*</span></label>
           <input type="text" id="client-name" name="name" required placeholder="e.g. Kaushal Sharma"
@@ -1491,7 +1562,7 @@
         <h4>Request Received!</h4>
         <p>Thank you. Our team from <strong>Things of Kaushal (Udaipur, Rajasthan)</strong> will review your request and
           contact you directly via email at <strong>thingsofkaushal@gmail.com</strong> within 24 hours.</p>
-        <button type="button" class="button_secondary" style="margin-top: 1.5rem;" onclick="closeDemoModal()">Close
+        <button type="button" class="button_secondary" style="margin-top: 1.5rem;" data-close-demo>Close
           Window</button>
       </div>
 
@@ -1564,6 +1635,48 @@
       </svg>
     </a>
   </aside>
+
+  <!-- ==================== SCOUT INTERACTIVE MASCOT (HOMEPAGE ONLY) ==================== -->
+  <div class="scout_companion is-hidden" id="scout-companion" aria-live="polite">
+    <div class="scout_bubble" id="scout-bubble" role="region" aria-label="Scout companion message" hidden>
+      <div class="scout_bubble_header">
+        <span class="scout_bubble_name">Scout <span class="scout_badge_dot" aria-hidden="true"></span></span>
+        <button type="button" class="scout_bubble_close" id="scout-bubble-close" aria-label="Dismiss Scout message">×</button>
+      </div>
+      <p class="scout_bubble_text" id="scout-bubble-text"></p>
+      <div class="scout_quick_actions" id="scout-quick-actions" hidden>
+        <a href="#services" class="scout_action_pill">Explore Services</a>
+        <a href="https://www.behance.net/kaushalmandova" target="_blank" rel="noopener noreferrer"
+          class="scout_action_pill">View Portfolio</a>
+        <a href="about/our-story/index.html" class="scout_action_pill">About Us</a>
+        <a href="contact/index.html" class="scout_action_pill">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="scout_actor_wrap">
+      <button type="button" class="scout_hide_btn" id="scout-hide-btn" aria-label="Hide Scout mascot"
+        title="Hide Scout">−</button>
+      <span class="scout_pause_badge" id="scout-pause-badge" hidden aria-hidden="true">Paused</span>
+      <button type="button" class="scout_actor" id="scout-actor"
+        aria-label="Scout mascot companion — click to pause or resume">
+        <span class="scout_aura" aria-hidden="true"></span>
+        <span class="scout_head" id="scout-head">
+          <img src="assets/images/scout-mascot.webp" alt="Scout — ThingsOfKaushal Wolf Mascot"
+            class="scout_img" width="84" height="84" loading="lazy" decoding="async" draggable="false">
+          <span class="scout_eye_glint scout_eye_left" aria-hidden="true"></span>
+          <span class="scout_eye_glint scout_eye_right" aria-hidden="true"></span>
+          <span class="scout_eyelid scout_eyelid_left" aria-hidden="true"></span>
+          <span class="scout_eyelid scout_eyelid_right" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="scout_restore_btn" id="scout-restore-btn" hidden
+    aria-label="Bring Scout mascot back">
+    <img src="assets/images/scout-mascot.webp" alt="" width="24" height="24" decoding="async" aria-hidden="true">
+    <span>Bring Scout Back</span>
+  </button>
 
   <!-- External Modular JavaScript -->
   <script src="main.js" defer></script>
